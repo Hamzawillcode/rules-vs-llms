@@ -45,3 +45,5 @@ INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/
 WARNING Gemini attempt 3 failed (status=503); retrying in 8.4s
 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 429 Too Many Requests"
 WARNING Gemini attempt 4 failed (status=429); retrying in 28.2s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 5 failed (status=503); retrying in 32.3s
