@@ -57,8 +57,8 @@ def official_text(off: dict[str, Any]) -> str:
                     ["Explained by the calculator omitting marginal relief", c.get("explained", 0),
                      "reproduced to the rupee by a model of the calculator with no 87A marginal relief and surcharge relief only at Rs 50 lakh. "
                      "The Act provides both reliefs, so the engine keeps them"],
-                    ["Unexplained", c.get("unexplained", 0), "inconsistent with any rate model, so probably manual-entry slips. Listed for re-check"]]),
-             "\nApart from the unexplained figures, every figure is either an exact match or differs for a stated, reproducible reason. The official Basic Calculator simplifies "
+                    ["Unexplained", c.get("unexplained", 0), "inconsistent with any rate model (none after re-checking two mistyped cases)"]]),
+             "\n" + ("Every figure is either an exact match or differs for a stated, reproducible reason." if not c.get("unexplained") else "Apart from the unexplained figures, every figure is either an exact match or differs for a stated, reproducible reason.") + " The official Basic Calculator simplifies "
              "the law in three places (87A marginal relief, surcharge marginal relief above Rs 50 lakh, s.288B rounding). That is why a calculator "
              "cannot replace the hand-worked golden cases as the reference.\n"]
     return "".join(lines)

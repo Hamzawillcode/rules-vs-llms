@@ -21,7 +21,7 @@ Scope to cover: standard deduction · HRA exemption · 80C · 80CCD(1B) · 80D i
 |---|---|---|---|
 | A1a | ≥200 test cases with expected tax under **both** regimes | 3 | [x] 275 (FY24-25) + 270 (FY25-26), independent oracle |
 | A1b | Edge cases around **every** threshold (slabs, 87A, surcharge tiers, marginal relief, deduction caps) | 3 | [x] -10/0/+10 at every threshold |
-| A1c | ≥30 cases checked against the **official IT Dept calculator** (manual; record evidence) | 3 | [x] 29 cases / 58 figures checked on the e-filing portal: 39 exact, 6 rounding, 10 explained (calculator omits marginal relief), 3 probable entry slips |
+| A1c | ≥30 cases checked against the **official IT Dept calculator** (manual; record evidence) | 3 | [x] 29 cases / 58 figures checked on the e-filing portal: 39 exact, 9 rounding (s.288B), 10 explained (calculator omits marginal relief), 0 unexplained |
 | A1d | 50 plain-language descriptions: varied styles, **Hinglish, incomplete, contradictory** | 3 | [x] nl_descriptions.json |
 | A2a | Implementation 1: hand-coded rules (code/config) | 2 | [x] `tax_engine/` + `rules/fy2024_25.json`; 8/8 golden |
 | A2b | Implementation 2: LLM at query time reads rule text and computes | 2 | [x] `llm_engine/`; live 7/8 golden (smoke) |

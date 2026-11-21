@@ -55,11 +55,11 @@ The free tier allows about 20 requests per model per day (measured: `gemini-2.5-
 | Outcome | Figures | Meaning |
 |---|---|---|
 | Exact match | 39 | same tax to the rupee |
-| Rounding only (Rs 1-5) | 6 | the calculator shows exact rupees; the engine rounds to Rs 10 as s.288B requires |
+| Rounding only (Rs 1-5) | 9 | the calculator shows exact rupees; the engine rounds to Rs 10 as s.288B requires |
 | Explained by the calculator omitting marginal relief | 10 | reproduced to the rupee by a model of the calculator with no 87A marginal relief and surcharge relief only at Rs 50 lakh. The Act provides both reliefs, so the engine keeps them |
-| Unexplained | 3 | inconsistent with any rate model, so probably manual-entry slips. Listed for re-check |
+| Unexplained | 0 | inconsistent with any rate model (none after re-checking two mistyped cases) |
 
-Apart from the unexplained figures, every figure is either an exact match or differs for a stated, reproducible reason. The official Basic Calculator simplifies the law in three places (87A marginal relief, surcharge marginal relief above Rs 50 lakh, s.288B rounding). That is why a calculator cannot replace the hand-worked golden cases as the reference.
+Every figure is either an exact match or differs for a stated, reproducible reason. The official Basic Calculator simplifies the law in three places (87A marginal relief, surcharge marginal relief above Rs 50 lakh, s.288B rounding). That is why a calculator cannot replace the hand-worked golden cases as the reference.
 
 * **50 plain-language descriptions** (`project_a/data/nl_descriptions.json`): English, formal, informal, Hinglish, incomplete, contradictory and tricky (crore, lakh, typos, take-home vs gross).
 

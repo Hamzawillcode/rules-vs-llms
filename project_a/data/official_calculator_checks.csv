@@ -10,7 +10,7 @@ id,fy,gross_salary,age_category,basic_salary,hra_received,rent_paid,metro_city,s
 2024-25:old_slab_60_to_79_500000_+0,2024-25,550000,60_to_79,0,0,0,False,0,0,0,0,False,0,0,0,0,0,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
 2024-25:old_slab_80_plus_1000000_+10,2024-25,1050010,80_plus,0,0,0,False,0,0,0,0,False,0,104000,49400,104003,49401,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
 2024-25:87A_new_727780,2024-25,802780,below_60,0,0,0,False,0,0,0,0,False,0,65580,23690,65578,23689,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
-2024-25:87A_old_below_60_500010,2024-25,550010,below_60,0,0,0,False,0,0,0,0,False,0,13000,0,0,0,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
+2024-25:87A_old_below_60_500010,2024-25,550010,below_60,0,0,0,False,0,0,0,0,False,0,13000,0,13002,0,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered; re-checked after first entry slip"
 2024-25:surcharge_20000000_+5000,2024-25,20080000,below_60,0,0,0,False,0,0,0,0,False,0,6982950,6810440,7567950,7398950,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
 2024-25:surcharge_old_50000000_+5000,2024-25,50055000,below_60,0,0,0,False,0,0,0,0,False,0,19261450,19089200,21106987,19089200,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
 2024-25:80c_150010,2024-25,1200000,below_60,0,0,0,False,150010,0,0,0,False,0,117000,71500,117000,71500,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
@@ -18,7 +18,7 @@ id,fy,gross_salary,age_category,basic_salary,hra_received,rent_paid,metro_city,s
 2024-25:80d_self_60_to_79_60000,2024-25,1200000,60_to_79,0,0,0,False,0,0,60000,0,False,0,145600,71500,145600,71500,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
 2024-25:homeloan_250000,2024-25,1500000,below_60,0,0,0,False,0,0,0,0,False,250000,195000,130000,195000,130000,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
 2024-25:sd_small_salary_50000,2024-25,50000,below_60,0,0,0,False,0,0,0,0,False,0,0,0,,,skipped (zero taxable income)
-2024-25:rounding_1234565,2024-25,1234565,below_60,0,0,0,False,0,0,0,0,False,0,174590,76890,17458,166785,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
+2024-25:rounding_1234565,2024-25,1234565,below_60,0,0,0,False,0,0,0,0,False,0,174590,76890,174585,76892,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered; re-checked after first entry slip"
 2025-26:87A_new_1200000,2025-26,1275000,below_60,0,0,0,False,0,0,0,0,False,0,187200,0,187200,0,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
 2025-26:87A_new_1210000,2025-26,1285000,below_60,0,0,0,False,0,0,0,0,False,0,190320,10400,190320,63960,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"
 2025-26:87A_new_1270580,2025-26,1345580,below_60,0,0,0,False,0,0,0,0,False,0,209220,73400,209220,73410,"official e-filing Basic Calculator (Income Tax Act 1961), taxable income entered"

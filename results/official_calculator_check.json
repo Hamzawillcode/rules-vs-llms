@@ -5,8 +5,7 @@
  "counts": {
   "match": 39,
   "explained": 10,
-  "rounding": 6,
-  "unexplained": 3
+  "rounding": 9
  },
  "detail": [
   {
@@ -167,8 +166,8 @@
    "id": "2024-25:87A_old_below_60_500010",
    "regime": "old",
    "ours": 13000,
-   "official": 0,
-   "class": "unexplained: likely data-entry slip - re-check"
+   "official": 13002,
+   "class": "rounding: calculator does not apply s.288B (nearest Rs 10)"
   },
   {
    "id": "2024-25:87A_old_below_60_500010",
@@ -265,15 +264,15 @@
    "id": "2024-25:rounding_1234565",
    "regime": "old",
    "ours": 174590,
-   "official": 17458,
-   "class": "unexplained: likely data-entry slip - re-check"
+   "official": 174585,
+   "class": "rounding: calculator does not apply s.288B (nearest Rs 10)"
   },
   {
    "id": "2024-25:rounding_1234565",
    "regime": "new",
    "ours": 76890,
-   "official": 166785,
-   "class": "unexplained: likely data-entry slip - re-check"
+   "official": 76892,
+   "class": "rounding: calculator does not apply s.288B (nearest Rs 10)"
   },
   {
    "id": "2025-26:87A_new_1200000",
