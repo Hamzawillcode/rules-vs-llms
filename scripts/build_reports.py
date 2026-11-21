@@ -33,9 +33,14 @@ def num(x: float | None, d: int = 0) -> str:
     return "n/a" if x is None else f"{x:,.{d}f}"
 
 
+def _cell(v: Any) -> str:
+    # a literal '|' would end the markdown cell early; bold inside cells does not render everywhere
+    return str(v).replace("|", "/").replace("**", "")
+
+
 def table(rows: list[list[Any]]) -> str:
-    head = "| " + " | ".join(map(str, rows[0])) + " |\n|" + "---|" * len(rows[0]) + "\n"
-    return head + "\n".join("| " + " | ".join(map(str, r)) + " |" for r in rows[1:]) + "\n"
+    head = "| " + " | ".join(map(_cell, rows[0])) + " |\n|" + "---|" * len(rows[0]) + "\n"
+    return head + "\n".join("| " + " | ".join(map(_cell, r)) + " |" for r in rows[1:]) + "\n"
 
 
 def official() -> dict[str, Any]:

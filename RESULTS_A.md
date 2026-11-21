@@ -75,10 +75,10 @@ Change applied: new-regime slabs 0-4L nil / 4-8L 5% / 8-12L 10% / 12-16L 15% / 1
 
 |  | A. Rules | B. LLM at query time | C. LLM-compiled rules |
 |---|---|---|---|
-| What had to change | New data file `rules/fy2025_26.json` (slabs, 87A). **0 lines of code.** | New provisions text `data/provisions/fy2025_26.md`. 0 code. | New provisions text, then regenerate the module with an LLM, review it, fix it, re-approve it |
+| What had to change | New data file `rules/fy2025_26.json` (slabs, 87A). 0 lines of code. | New provisions text `data/provisions/fy2025_26.md`. 0 code. | New provisions text, then regenerate the module with an LLM, review it, fix it, re-approve it |
 | Effort (agent wall-clock, measured) | ~1 min edit + 270-case verification | ~2 min text edit | 3 failed compile attempts (503/504, one 27-min hang that exposed a missing timeout), 1 success (30 s), ~10 min review |
 | What broke | Nothing. All 270 FY 2025-26 cases exact on first run | Nothing structurally. Correctness is only as good as the model on each request; FY25-26 sample 2/2 | Raw module (gemini-3.1-flash-lite): surcharge hard-coded to 0; 288A/288B rounding to the rupee instead of to ten; floats; no clauses |
-| Silent failures (wrong answer, no error) | **207/270** new-regime answers wrong if last year's engine is reused. Asking for FY 2025-26 without a rule file fails loudly (FileNotFoundError) | Would compute last year's law if given last year's text. Errors are self-consistent (G5 in Phase 2) | Raw module: **164/270** total tax wrong (106/270 right) and passed the static check. Golden validation (4/6) **blocked approval**. The runtime refuses unapproved or modified files |
+| Silent failures (wrong answer, no error) | 207/270 new-regime answers wrong if last year's engine is reused. Asking for FY 2025-26 without a rule file fails loudly (FileNotFoundError) | Would compute last year's law if given last year's text. Errors are self-consistent (G5 in Phase 2) | Raw module: 164/270 total tax wrong (106/270 right) and passed the static check. Golden validation (4/6) blocked approval. The runtime refuses unapproved or modified files |
 | After the fix | 270/270 | sample above | 270/270 after review |
 
 
