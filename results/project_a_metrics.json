@@ -26,7 +26,7 @@
     "random profile": "100/100"
    },
    "deterministic_10x": "20/20 inputs",
-   "latency_us_per_request": 42.59606188332492,
+   "latency_us_per_request": 44.45197103037076,
    "llm_calls_per_request": 0,
    "cost_per_1000_usd": 0.0,
    "traceability": 1.0
@@ -56,7 +56,7 @@
     "random profile": "100/100"
    },
    "deterministic_10x": "20/20 inputs",
-   "latency_us_per_request": 41.153240966162194,
+   "latency_us_per_request": 42.21620339969242,
    "llm_calls_per_request": 0,
    "cost_per_1000_usd": 0.0,
    "traceability": 1.0
@@ -237,7 +237,7 @@
     "random profile": "100/100"
    },
    "deterministic_10x": "20/20 inputs",
-   "latency_us_per_request": 29.537425461140547,
+   "latency_us_per_request": 30.783636241473936,
    "llm_calls_per_request": 0,
    "cost_per_1000_usd": 0.0,
    "traceability": 1.0
@@ -413,7 +413,7 @@
     "random profile": "100/100"
    },
    "deterministic_10x": "20/20 inputs",
-   "latency_us_per_request": 18.997684862740613,
+   "latency_us_per_request": 20.53086300966916,
    "llm_calls_per_request": 0,
    "cost_per_1000_usd": 0.0,
    "traceability": 1.0
@@ -2272,5 +2272,232 @@
    }
   ],
   "note": "v1: before error analysis (no negation rule)"
+ },
+ "llm_query_time": {
+  "implementation": "llm_query_time",
+  "per_fy": {
+   "2024-25": {
+    "model": "gemini-3-flash-preview",
+    "n": 5,
+    "total_tax_exact": 5,
+    "errors": 0,
+    "cases": [
+     {
+      "id": "2024-25:G1_basic_12L",
+      "total_tax_exact": true,
+      "all_fields_exact": true,
+      "mismatches": [],
+      "consistency_issues": [],
+      "traceability": 0.0,
+      "got_total": {
+       "old": 163800,
+       "new": 71500
+      },
+      "expected_total": {
+       "old": 163800,
+       "new": 71500
+      }
+     },
+     {
+      "id": "2024-25:G3_new_87A_marginal_relief",
+      "total_tax_exact": true,
+      "all_fields_exact": true,
+      "mismatches": [],
+      "consistency_issues": [],
+      "traceability": 0.0,
+      "got_total": {
+       "old": 61880,
+       "new": 10400
+      },
+      "expected_total": {
+       "new": 10400
+      }
+     },
+     {
+      "id": "2024-25:G4_old_all_deductions",
+      "total_tax_exact": true,
+      "all_fields_exact": true,
+      "mismatches": [],
+      "consistency_issues": [],
+      "traceability": 0.0,
+      "got_total": {
+       "old": 0,
+       "new": 44200
+      },
+      "expected_total": {
+       "old": 0,
+       "new": 44200
+      }
+     },
+     {
+      "id": "2024-25:G5_surcharge_marginal_relief_50L",
+      "total_tax_exact": true,
+      "all_fields_exact": true,
+      "mismatches": [],
+      "consistency_issues": [],
+      "traceability": 0.0,
+      "got_total": {
+       "old": 1401400,
+       "new": 1248000
+      },
+      "expected_total": {
+       "old": 1401400,
+       "new": 1248000
+      }
+     },
+     {
+      "id": "2024-25:G6_super_senior_old",
+      "total_tax_exact": true,
+      "all_fields_exact": true,
+      "mismatches": [],
+      "consistency_issues": [],
+      "traceability": 0.0,
+      "got_total": {
+       "old": 10400,
+       "new": 0
+      },
+      "expected_total": {
+       "old": 10400,
+       "new": 0
+      }
+     }
+    ]
+   },
+   "2025-26": {
+    "model": "gemini-3-flash-preview",
+    "n": 2,
+    "total_tax_exact": 2,
+    "errors": 0,
+    "cases": [
+     {
+      "id": "2025-26:87A_new_1210000",
+      "total_tax_exact": true,
+      "all_fields_exact": true,
+      "mismatches": [],
+      "consistency_issues": [],
+      "traceability": 0.0,
+      "got_total": {
+       "old": 190320,
+       "new": 10400
+      },
+      "expected_total": {
+       "old": 190320,
+       "new": 10400
+      }
+     },
+     {
+      "id": "2025-26:surcharge_5000000_+5000",
+      "total_tax_exact": true,
+      "all_fields_exact": true,
+      "mismatches": [],
+      "consistency_issues": [],
+      "traceability": 0.0,
+      "got_total": {
+       "old": 1396200,
+       "new": 1128400
+      },
+      "expected_total": {
+       "old": 1396200,
+       "new": 1128400
+      }
+     }
+    ]
+   }
+  },
+  "determinism": {
+   "case": "2024-25:G3_new_87A_marginal_relief",
+   "runs": 10,
+   "distinct_outputs": 2,
+   "correct_runs": 7,
+   "detail": [
+    {
+     "total_tax": {
+      "old": 61880,
+      "new": 10400
+     },
+     "total_tax_exact": true,
+     "all_fields_exact": true,
+     "mismatches": []
+    },
+    {
+     "total_tax": {
+      "old": 61880,
+      "new": 10400
+     },
+     "total_tax_exact": true,
+     "all_fields_exact": true,
+     "mismatches": []
+    },
+    {
+     "total_tax": {
+      "old": 61880,
+      "new": 10400
+     },
+     "total_tax_exact": true,
+     "all_fields_exact": true,
+     "mismatches": []
+    },
+    {
+     "total_tax": {
+      "old": 61880,
+      "new": 10400
+     },
+     "total_tax_exact": true,
+     "all_fields_exact": true,
+     "mismatches": []
+    },
+    {
+     "total_tax": {
+      "old": 61880,
+      "new": 10400
+     },
+     "total_tax_exact": true,
+     "all_fields_exact": true,
+     "mismatches": []
+    },
+    {
+     "error": "GeminiCacheMiss: no recorded response for this gemini-3-flash-preview request (LLM_MODE=replay)"
+    },
+    {
+     "error": "GeminiCacheMiss: no recorded response for this gemini-3-flash-preview request (LLM_MODE=replay)"
+    },
+    {
+     "total_tax": {
+      "old": 61880,
+      "new": 10400
+     },
+     "total_tax_exact": true,
+     "all_fields_exact": true,
+     "mismatches": []
+    },
+    {
+     "error": "GeminiCacheMiss: no recorded response for this gemini-3-flash-preview request (LLM_MODE=replay)"
+    },
+    {
+     "total_tax": {
+      "old": 61880,
+      "new": 10400
+     },
+     "total_tax_exact": true,
+     "all_fields_exact": true,
+     "mismatches": []
+    }
+   ]
+  },
+  "calls_measured": 14,
+  "latency_s": {
+   "n": 14,
+   "mean_ms": 117865.84139592014,
+   "p50_ms": 185325.890875014,
+   "p95_ms": 197502.87220894825,
+   "max_ms": 198934.75524999667
+  },
+  "mean_tokens": {
+   "input_tokens": 2549.0,
+   "output_tokens": 1165.642857142857,
+   "thinking_tokens": 37668.71428571428
+  },
+  "ref_cost_per_1000_usd": 97.85059285714286,
+  "traceability_note": "clauses are model-written 'workings'; mapped to fields by step name only, not verified"
  }
 }

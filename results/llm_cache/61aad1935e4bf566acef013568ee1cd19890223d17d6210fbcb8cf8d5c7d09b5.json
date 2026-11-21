@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [], \"row_issues\": [{\"row_id\": 506, \"type\": \"complaint_descriptor_mismatch\", \"explanation\": \"Descriptor 'WINDOW FRAME' does not belong to complaint_type 'Illegal Parking'.\"}, {\"row_id\": 623, \"type\": \"complaint_descriptor_mismatch\", \"explanation\": \"Descriptor 'FLOOR' does not belong to complaint_type 'Illegal Parking'.\"}, {\"row_id\": 625, \"type\": \"complaint_descriptor_mismatch\", \"explanation\": \"Descriptor 'Branch Cracked and Will Fall' does not belong to complaint_type 'FLOORING/STAIRS'.\"}, {\"row_id\": 734, \"type\": \"complaint_descriptor_mismatch\", \"explanation\": \"Descriptor 'Mouse Sighting' does not belong to complaint_type 'Illegal Parking'.\"}, {\"row_id\": 764, \"type\": \"complaint_descriptor_mismatch\", \"explanation\": \"complaint_type 'Noise - Residential' has an unrelated descriptor 'Pothole'.\"}, {\"row_id\": 1260, \"type\": \"complaint_descriptor_mismatch\", \"explanation\": \"Descriptor 'Mattress or Box Spring Uncovered' does not belong to complaint_type 'HEAT/HOT WATER'.\"}, {\"row_id\": 1379, \"type\": \"complaint_descriptor_mismatch\", \"explanation\": \"Descriptor 'COOKING GAS' does not belong to complaint_type 'Water System'.\"}]}",
+ "latency_s": 27.924883499974385,
+ "total_latency_s": 145.3137421659194,
+ "attempts": 5,
+ "input_tokens": 6743,
+ "output_tokens": 333,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "complaint_descriptor_mismatch-0",
+ "prompt_sha256": "61aad1935e4bf566acef013568ee1cd19890223d17d6210fbcb8cf8d5c7d09b5"
+}

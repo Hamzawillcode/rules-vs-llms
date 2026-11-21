@@ -1,64 +1,7 @@
 {
  "batch_rows": 2000,
- "per_type": {
-  "lat_lon_swap": {
-   "detection_rate": 1.0,
-   "false_alarms_in_mixed_batch": 0,
-   "unconfirmed": 0,
-   "owner": "rule",
-   "example_alerts": [
-    "latitude/longitude swapped (values fit the NYC box only when exchanged) [20 rows, e.g. index [159, 231, 363]]"
-   ]
-  },
-  "closed_before_created": {
-   "detection_rate": 1.0,
-   "false_alarms_in_mixed_batch": 0,
-   "unconfirmed": 0,
-   "owner": "rule",
-   "example_alerts": [
-    "closed_date earlier than created_date [20 rows, e.g. index [99, 292, 346]]"
-   ]
-  },
-  "zip_borough_mismatch": {
-   "detection_rate": 1.0,
-   "false_alarms_in_mixed_batch": 0,
-   "unconfirmed": 0,
-   "owner": "rule",
-   "example_alerts": [
-    "ZIP prefix belongs to a different borough than the borough column [20 rows, e.g. index [41, 160, 240]]"
-   ]
-  },
-  "complaint_descriptor_mismatch": {
-   "detection_rate": 1.0,
-   "false_alarms_in_mixed_batch": 1,
-   "unconfirmed": 0,
-   "owner": "stat",
-   "example_alerts": [
-    "P(descriptor | complaint_type) < 0.1% in reference data [21 rows, e.g. index [17, 116, 334]]"
-   ]
-  },
-  "resolution_status_contradiction": {
-   "detection_rate": 0.15,
-   "false_alarms_in_mixed_batch": 0,
-   "unconfirmed": 0,
-   "owner": "stat->llm",
-   "example_alerts": [
-    "LLM: Row 971 has status 'In Progress' but resolution_description states the Police Department responded and took action. [1 rows, e.g. index [971]]",
-    "LLM: Row 1251 has status 'In Progress' but resolution_description states the Police Department responded and took action to fix the condition. [1 rows, e.g. index [1251]]"
-   ]
-  },
-  "pii_in_text": {
-   "detection_rate": 1.0,
-   "false_alarms_in_mixed_batch": 0,
-   "unconfirmed": 0,
-   "owner": "rule+stat",
-   "example_alerts": [
-    "possible personal data (phone) in resolution_description [7 rows, e.g. index [87, 476, 681]]",
-    "possible personal data (email) in resolution_description [4 rows, e.g. index [745, 1049, 1291]]"
-   ]
-  }
- },
- "clean_batch_flags_per_check": {
+ "mix": "6 row-level problem types at 1% each (disjoint rows)",
+ "clean_batch_flags_per_check_stage3_off": {
   "renamed_or_dropped_column": 0,
   "type_change": 0,
   "date_format_switch": 0,
@@ -72,18 +15,164 @@
   "pii_in_text": 0,
   "resolution_status_contradiction": 47
  },
- "clean_batch_rows_flagged_any": 49,
- "timings_s": {
-  "stage1_rules": 0.02204329101368785,
-  "stage2_stats": 0.04607854189816862,
-  "stage3_llm": 13.338155708042905
+ "variants": {
+  "v1_generic_review": {
+   "per_type": {
+    "lat_lon_swap": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "rule",
+     "example_alerts": [
+      "latitude/longitude swapped (values fit the NYC box only when exchanged) [20 rows, e.g. index [159, 231, 363]]"
+     ]
+    },
+    "closed_before_created": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "rule",
+     "example_alerts": [
+      "closed_date earlier than created_date [20 rows, e.g. index [99, 292, 346]]"
+     ]
+    },
+    "zip_borough_mismatch": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "rule",
+     "example_alerts": [
+      "ZIP prefix belongs to a different borough than the borough column [20 rows, e.g. index [41, 160, 240]]"
+     ]
+    },
+    "complaint_descriptor_mismatch": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 1,
+     "unconfirmed": 0,
+     "owner": "stat",
+     "example_alerts": [
+      "P(descriptor | complaint_type) < 0.1% in reference data [21 rows, e.g. index [17, 116, 334]]"
+     ]
+    },
+    "resolution_status_contradiction": {
+     "detection_rate": 0.15,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "stat->llm",
+     "example_alerts": [
+      "LLM: Row 971 has status 'In Progress' but resolution_description states the Police Department responded and took action. [1 rows, e.g. index [971]]",
+      "LLM: Row 1251 has status 'In Progress' but resolution_description states the Police Department responded and took action to fix the condition. [1 rows, e.g. index [1251]]"
+     ]
+    },
+    "pii_in_text": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "rule+stat",
+     "example_alerts": [
+      "possible personal data (phone) in resolution_description [7 rows, e.g. index [87, 476, 681]]",
+      "possible personal data (email) in resolution_description [4 rows, e.g. index [745, 1049, 1291]]"
+     ]
+    }
+   },
+   "timings_s": {
+    "stage1_rules": 0.019955291994847357,
+    "stage2_stats": 0.04470304201822728,
+    "stage3_llm": 0.005494249984622002
+   },
+   "wall_s": 0.0701737500494346,
+   "llm": {
+    "calls": 3,
+    "rows_sent_to_llm": 79,
+    "candidates": 79,
+    "model": "gemini-3.5-flash-lite",
+    "latency_s": 5.5794408759102225,
+    "tokens": 19032,
+    "ref_cost_usd": 0.006809599999999999
+   },
+   "rows_per_s_rules_and_stats": 30931.8207857873,
+   "share_of_rows_sent_to_llm": 0.0395
+  },
+  "v2_targeted_confirmation": {
+   "per_type": {
+    "lat_lon_swap": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "rule",
+     "example_alerts": [
+      "latitude/longitude swapped (values fit the NYC box only when exchanged) [20 rows, e.g. index [159, 231, 363]]"
+     ]
+    },
+    "closed_before_created": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "rule",
+     "example_alerts": [
+      "closed_date earlier than created_date [20 rows, e.g. index [99, 292, 346]]"
+     ]
+    },
+    "zip_borough_mismatch": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "rule",
+     "example_alerts": [
+      "ZIP prefix belongs to a different borough than the borough column [20 rows, e.g. index [41, 160, 240]]"
+     ]
+    },
+    "complaint_descriptor_mismatch": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 1,
+     "unconfirmed": 0,
+     "owner": "stat",
+     "example_alerts": [
+      "P(descriptor | complaint_type) < 0.1% in reference data [21 rows, e.g. index [17, 116, 334]]"
+     ]
+    },
+    "resolution_status_contradiction": {
+     "detection_rate": 0.95,
+     "false_alarms_in_mixed_batch": 30,
+     "unconfirmed": 40,
+     "owner": "stat->llm",
+     "example_alerts": [
+      "LLM: row 1216: Status is Closed but text says 'complaint conditions are still open'.",
+      "LLM: row 1251: Status is In Progress but text says 'took action to fix the condition'."
+     ]
+    },
+    "pii_in_text": {
+     "detection_rate": 1.0,
+     "false_alarms_in_mixed_batch": 0,
+     "unconfirmed": 0,
+     "owner": "rule+stat",
+     "example_alerts": [
+      "possible personal data (phone) in resolution_description [7 rows, e.g. index [87, 476, 681]]",
+      "possible personal data (email) in resolution_description [4 rows, e.g. index [745, 1049, 1291]]"
+     ]
+    }
+   },
+   "timings_s": {
+    "stage1_rules": 0.01994012505747378,
+    "stage2_stats": 0.04496700002346188,
+    "stage3_llm": 0.002513832994736731
+   },
+   "wall_s": 0.0674429580103606,
+   "llm": {
+    "calls": 1,
+    "rows_sent_to_llm": 39,
+    "candidates": 79,
+    "model": "gemma-4-31b-it",
+    "latency_s": 63.12719654093962,
+    "tokens": 4635,
+    "ref_cost_usd": 0.0054275
+   },
+   "rows_per_s_rules_and_stats": 30813.258136238645,
+   "share_of_rows_sent_to_llm": 0.0195
+  }
  },
- "wall_s": 13.406352916033939,
- "llm": {
-  "calls": 3,
-  "rows_sent_to_llm": 79,
-  "candidates": 79
- },
- "rows_per_s_rules_and_stats": 29359.163054050823,
- "share_of_rows_sent_to_llm": 0.0395
+ "stage2_only_status": {
+  "detection_rate": 1.0,
+  "false_alarms_in_mixed_batch": 59
+ }
 }

@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [], \"row_issues\": [{\"row_id\": 7, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -73.866635039132 and Longitude 40.85600140794536 are swapped for NYC coordinates.\"}, {\"row_id\": 60, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -73.8095260418184 and Longitude 40.72238703289527 are swapped for NYC coordinates.\"}, {\"row_id\": 660, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -74.1582918613776 and Longitude 40.62295123243563 are swapped for NYC coordinates.\"}, {\"row_id\": 817, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -74.0176399286072 and Longitude 40.64839598556385 are swapped for NYC coordinates.\"}, {\"row_id\": 921, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -74.11818742733689 and Longitude 40.606618515407824 are swapped for NYC coordinates.\"}, {\"row_id\": 998, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -73.86920068822464 and Longitude 40.83258373587881 are swapped for NYC coordinates.\"}, {\"row_id\": 1041, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -73.79990230606968 and Longitude 40.762729626933314 are swapped for NYC coordinates.\"}, {\"row_id\": 1698, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -73.80829954965037 and Longitude 40.698516484752226 are swapped for NYC coordinates.\"}, {\"row_id\": 1726, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -73.9684777479651 and Longitude 40.757327255064126 are swapped for NYC coordinates.\"}, {\"row_id\": 1785, \"type\": \"lat_lon_swap\", \"explanation\": \"Latitude -73.88956134294422 and Longitude 40.757723278548255 are swapped for NYC coordinates.\"}]}",
+ "latency_s": 40.8480275409529,
+ "total_latency_s": 46.85309537500143,
+ "attempts": 2,
+ "input_tokens": 6793,
+ "output_tokens": 712,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "lat_lon_swap-0",
+ "prompt_sha256": "b914a2fa3770f259e78237ff0f80793172993c1b6f6ed55050df21badde919b7"
+}

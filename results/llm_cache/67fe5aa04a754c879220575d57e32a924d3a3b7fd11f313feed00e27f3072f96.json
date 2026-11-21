@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [], \"row_issues\": [{\"row_id\": 250, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Open' but resolution_description says 'NYC Parks visited the location' implying action was taken.\"}, {\"row_id\": 721, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Closed' but resolution_description says 'The request is still open.'\"}, {\"row_id\": 799, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Open' but resolution_description describes a completed police response.\"}, {\"row_id\": 1060, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Closed' but resolution_description says 'The request is still open.'\"}, {\"row_id\": 1501, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Open' but resolution_description says 'The Department of Buildings investigated this complaint and determined that no further action was necessary.'\"}, {\"row_id\": 1545, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Open' but resolution_description describes a completed police response.\"}, {\"row_id\": 1555, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Closed' but resolution_description says 'This complaint has been received and is pending review by the agency.'\"}, {\"row_id\": 1755, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Closed' but resolution_description says 'The request is still open.'\"}, {\"row_id\": 1836, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Open' but resolution_description describes a completed police response.\"}, {\"row_id\": 1839, \"type\": \"resolution_status_contradiction\", \"explanation\": \"Status is 'Open' but resolution_description describes a completed police response.\"}]}",
+ "latency_s": 44.926004958106205,
+ "total_latency_s": 44.926018917001784,
+ "attempts": 1,
+ "input_tokens": 6727,
+ "output_tokens": 461,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "resolution_status_contradiction-0",
+ "prompt_sha256": "67fe5aa04a754c879220575d57e32a924d3a3b7fd11f313feed00e27f3072f96"
+}

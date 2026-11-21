@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [], \"row_issues\": [{\"row_id\": 529, \"type\": \"pii_in_text\", \"explanation\": \"resolution_description contains a phone number: (909) 555-8159\"}, {\"row_id\": 613, \"type\": \"pii_in_text\", \"explanation\": \"resolution_description contains an email address: kevin.patel44@gmail.com\"}, {\"row_id\": 1005, \"type\": \"pii_in_text\", \"explanation\": \"resolution_description contains an email address: wei.patel20@gmail.com\"}, {\"row_id\": 1116, \"type\": \"pii_in_text\", \"explanation\": \"resolution_description contains a phone number: (444) 555-9274\"}, {\"row_id\": 1408, \"type\": \"pii_in_text\", \"explanation\": \"resolution_description contains an email address: david.chen54@gmail.com\"}, {\"row_id\": 1824, \"type\": \"pii_in_text\", \"explanation\": \"resolution_description contains an email address: carlos.johnson34@gmail.com\"}, {\"row_id\": 1832, \"type\": \"pii_in_text\", \"explanation\": \"resolution_description contains a person's name: Aisha Chen\"}]}",
+ "latency_s": 34.77133387501817,
+ "total_latency_s": 44.99030008295085,
+ "attempts": 2,
+ "input_tokens": 6850,
+ "output_tokens": 327,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "pii_in_text-0",
+ "prompt_sha256": "95feddd6349c74ba9ce299f11e08fe0f7382a5960326d9d9e42be1eea1396117"
+}

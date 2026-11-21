@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": " {\n  \"batch_issues\": [],\n  \"row_issues\": [\n    {\n      \"row_id\": 2009,\n      \"type\": \"exact_duplicates\",\n      \"explanation\": \"Row 2009 is an exact duplicate of row 9, sharing the same unique_key 58374231 and all other values.\"\n    }\n  ]\n}\n```",
+ "latency_s": 26.188605041941628,
+ "total_latency_s": 32.192982624983415,
+ "attempts": 2,
+ "input_tokens": 6761,
+ "output_tokens": 94,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "exact_duplicates-0",
+ "prompt_sha256": "48597737226326821eb9e3d06216002ffc1b1a8306a93508dd6b13411b6827b7"
+}

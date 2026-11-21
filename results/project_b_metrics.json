@@ -14,7 +14,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 52430346.71229518,
+   "throughput_rows_per_s": 54319317.126998454,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -28,7 +28,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 54196595.65393412,
+   "throughput_rows_per_s": 51742593.74727054,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -42,7 +42,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 3568598.0473028403,
+   "throughput_rows_per_s": 3709522.028477672,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -56,7 +56,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 5377748.218463868,
+   "throughput_rows_per_s": 5531970.832960794,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -70,7 +70,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 689416.7879345916,
+   "throughput_rows_per_s": 679118.7228441956,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -84,7 +84,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.00016666666666666666,
    "clean_batches_with_any_alert": "1/3",
-   "throughput_rows_per_s": 547836.42878508,
+   "throughput_rows_per_s": 534394.4066687379,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -98,7 +98,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 2728539.0577537487,
+   "throughput_rows_per_s": 2885888.3967393246,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -112,7 +112,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 3829480.960725565,
+   "throughput_rows_per_s": 3639488.0648915637,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -126,7 +126,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 3673046.1958560967,
+   "throughput_rows_per_s": 3497011.016788122,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -140,7 +140,7 @@
    "detection_rate": 0.9966666666666667,
    "false_alarm_rate": 0.0013333333333333333,
    "clean_batches_with_any_alert": "3/3",
-   "throughput_rows_per_s": 1106097.0167570144,
+   "throughput_rows_per_s": 1118876.8499273832,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -154,7 +154,7 @@
    "detection_rate": 0.62,
    "false_alarm_rate": 0.025666666666666667,
    "clean_batches_with_any_alert": "3/3",
-   "throughput_rows_per_s": 193751.77078070716,
+   "throughput_rows_per_s": 195152.35715058638,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -168,7 +168,7 @@
    "detection_rate": 0.6866666666666666,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 169669.35947663325,
+   "throughput_rows_per_s": 173132.06759290642,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -184,7 +184,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 1492978.1638114545,
+   "throughput_rows_per_s": 1375029.8953091113,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -198,7 +198,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 473323.00208474474,
+   "throughput_rows_per_s": 473510.57535675465,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -212,7 +212,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 985002.5163623178,
+   "throughput_rows_per_s": 1062495.3439868784,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -226,7 +226,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 8553862.242103197,
+   "throughput_rows_per_s": 8878195.544176465,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -240,7 +240,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 554817.3532406685,
+   "throughput_rows_per_s": 565451.2065020389,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -254,7 +254,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0005,
    "clean_batches_with_any_alert": "2/3",
-   "throughput_rows_per_s": 35369.593116065276,
+   "throughput_rows_per_s": 34545.93233771192,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -268,7 +268,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 3818260.778751106,
+   "throughput_rows_per_s": 3894523.762348668,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -282,7 +282,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0006666666666666666,
    "clean_batches_with_any_alert": "3/3",
-   "throughput_rows_per_s": 2613644.583821853,
+   "throughput_rows_per_s": 2529777.077379888,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -296,7 +296,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 4812909.785829486,
+   "throughput_rows_per_s": 4868649.611274949,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -310,7 +310,7 @@
    "detection_rate": 0.9966666666666667,
    "false_alarm_rate": 0.0008333333333333334,
    "clean_batches_with_any_alert": "3/3",
-   "throughput_rows_per_s": 3725551.1142963185,
+   "throughput_rows_per_s": 3528287.842296244,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -324,7 +324,7 @@
    "detection_rate": 0.4766666666666667,
    "false_alarm_rate": 0.0016666666666666668,
    "clean_batches_with_any_alert": "2/3",
-   "throughput_rows_per_s": 90202.19271579194,
+   "throughput_rows_per_s": 92119.58551619003,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -338,7 +338,7 @@
    "detection_rate": 1.0,
    "false_alarm_rate": 0.0,
    "clean_batches_with_any_alert": "0/3",
-   "throughput_rows_per_s": 145923.56494629197,
+   "throughput_rows_per_s": 148110.28126654009,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -354,7 +354,7 @@
    "detection_rate": 0.0,
    "false_alarm_rate": 0.0016666666666666668,
    "clean_batches_with_any_alert": "3/3",
-   "throughput_rows_per_s": 223329.04497136996,
+   "throughput_rows_per_s": 224871.40358612934,
    "cost_per_million_rows_usd": 0.0,
    "crashes": 0,
    "example_alerts": [
@@ -372,28 +372,128 @@
    "example_alerts": [
     "LLM (batch): The column 'Borough Name' is non-standard; it should be 'borough'."
    ],
-   "cost_per_million_rows_usd": 69.23,
-   "throughput_rows_per_s": 0.6777690176920881
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
   },
   "type_change": {
    "level": "batch",
    "detection_rate": 0.0,
    "false_alarm_rate": 0.0,
    "example_alerts": [],
-   "cost_per_million_rows_usd": 69.23,
-   "throughput_rows_per_s": 0.6777690176920881
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
   },
   "date_format_switch": {
-   "error": "GeminiCallFailed: gave up after 6 attempts (status=503): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand a"
+   "error": "GeminiCacheMiss: no recorded response for this gemma-4-31b-it request (LLM_MODE=replay)"
+  },
+  "lat_lon_swap": {
+   "level": "row",
+   "bad_rows_in_sample": 10,
+   "detection_rate": 1.0,
+   "other_types_flagged_on_clean_rows_in_sample": 0,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [
+    "LLM: Latitude -73.866635039132 and Longitude 40.85600140794536 are swapped for NYC coordinates. [1 rows, e.g. index [7]]",
+    "LLM: Latitude -73.8095260418184 and Longitude 40.72238703289527 are swapped for NYC coordinates. [1 rows, e.g. index [60]]",
+    "LLM: Latitude -74.1582918613776 and Longitude 40.62295123243563 are swapped for NYC coordinates. [1 rows, e.g. index [660]]"
+   ],
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
+  },
+  "exact_duplicates": {
+   "error": "LLMOutputError: model returned invalid JSON: Extra data: line 11 column 1 (char 240)"
+  },
+  "near_duplicates": {
+   "level": "row",
+   "bad_rows_in_sample": 8,
+   "detection_rate": 0.0,
+   "other_types_flagged_on_clean_rows_in_sample": 0,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [],
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
+  },
+  "null_spike_agency": {
+   "error": "GeminiCacheMiss: no recorded response for this gemma-4-31b-it request (LLM_MODE=replay)"
+  },
+  "closed_before_created": {
+   "level": "row",
+   "bad_rows_in_sample": 10,
+   "detection_rate": 1.0,
+   "other_types_flagged_on_clean_rows_in_sample": 0,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [
+    "LLM: closed_date 2023-04-28T21:52:25.000 is before created_date 2023-05-06T07:46:02.000. [1 rows, e.g. index [84]]",
+    "LLM: closed_date 2023-07-22T17:14:06.000 is before created_date 2023-08-20T15:47:30.000. [1 rows, e.g. index [305]]",
+    "LLM: closed_date 2023-07-18T01:40:46.000 is before created_date 2023-08-11T13:02:08.000. [1 rows, e.g. index [1040]]"
+   ],
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
+  },
+  "zip_borough_mismatch": {
+   "level": "row",
+   "bad_rows_in_sample": 10,
+   "detection_rate": 1.0,
+   "other_types_flagged_on_clean_rows_in_sample": 1,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [
+    "LLM: incident_zip 10453 is in the Bronx, but borough is listed as MANHATTAN [1 rows, e.g. index [44]]",
+    "LLM: incident_zip 10035 is in Manhattan, but borough is listed as QUEENS [1 rows, e.g. index [135]]",
+    "LLM: incident_zip 10103 is in Manhattan, but borough is listed as BRONX [1 rows, e.g. index [528]]"
+   ],
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
+  },
+  "complaint_descriptor_mismatch": {
+   "level": "row",
+   "bad_rows_in_sample": 10,
+   "detection_rate": 0.7,
+   "other_types_flagged_on_clean_rows_in_sample": 0,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [
+    "LLM: Descriptor 'WINDOW FRAME' does not belong to complaint_type 'Illegal Parking'. [1 rows, e.g. index [506]]",
+    "LLM: Descriptor 'FLOOR' does not belong to complaint_type 'Illegal Parking'. [1 rows, e.g. index [623]]",
+    "LLM: Descriptor 'Branch Cracked and Will Fall' does not belong to complaint_type 'FLOORING/STAIRS'. [1 rows, e.g. index [625]]"
+   ],
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
+  },
+  "resolution_status_contradiction": {
+   "level": "row",
+   "bad_rows_in_sample": 10,
+   "detection_rate": 1.0,
+   "other_types_flagged_on_clean_rows_in_sample": 0,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [
+    "LLM: Status is 'Open' but resolution_description says 'NYC Parks visited the location' implying action was taken. [1 rows, e.g. index [250]]",
+    "LLM: Status is 'Closed' but resolution_description says 'The request is still open.' [1 rows, e.g. index [721]]",
+    "LLM: Status is 'Open' but resolution_description describes a completed police response. [1 rows, e.g. index [799]]"
+   ],
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
+  },
+  "pii_in_text": {
+   "level": "row",
+   "bad_rows_in_sample": 10,
+   "detection_rate": 0.7,
+   "other_types_flagged_on_clean_rows_in_sample": 0,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [
+    "LLM: resolution_description contains a phone number: (909) 555-8159 [1 rows, e.g. index [529]]",
+    "LLM: resolution_description contains an email address: kevin.patel44@gmail.com [1 rows, e.g. index [613]]",
+    "LLM: resolution_description contains an email address: wei.patel20@gmail.com [1 rows, e.g. index [1005]]"
+   ],
+   "cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099
   },
   "_summary": {
-   "calls": 4,
-   "rows_reviewed": 120,
+   "calls": 11,
+   "rows_reviewed": 330,
    "model": "gemma-4-31b-it",
-   "mean_latency_s": 44.26286716698087,
-   "tokens_per_row": 225.45,
-   "ref_cost_per_million_rows_usd": 69.23,
-   "throughput_rows_per_s": 0.6777690176920881,
+   "mean_latency_s": 41.93516419326294,
+   "tokens_per_row": 236.12727272727273,
+   "ref_cost_per_million_rows_usd": 94.60484848484847,
+   "throughput_rows_per_s": 0.7153900688630099,
    "clean_sample_any_alerts": [
     0,
     0

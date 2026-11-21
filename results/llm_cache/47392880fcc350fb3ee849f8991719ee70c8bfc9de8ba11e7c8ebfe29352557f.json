@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [], \"row_issues\": [{\"row_id\": 2098, \"type\": \"closed_before_created\", \"explanation\": \"closed_date 2023-08-26T12:22:12.000 is earlier than created_date 2023-08-26T12:29:56.000\"}]}",
+ "latency_s": 29.704349625040777,
+ "total_latency_s": 73.01463687501382,
+ "attempts": 2,
+ "input_tokens": 6725,
+ "output_tokens": 95,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "near_duplicates-0",
+ "prompt_sha256": "47392880fcc350fb3ee849f8991719ee70c8bfc9de8ba11e7c8ebfe29352557f"
+}

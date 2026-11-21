@@ -188,9 +188,6 @@ def main() -> int:
                                     "false_alarms_in_mixed_batch": int((d.rows & ~lab).sum())}
     print("stage-2 candidates only (no LLM):", report["stage2_only_status"])
     OUT.write_text(json.dumps(report, indent=1, default=str))
-    for p, m in per_type.items():
-        print(f"{p:34} {m['owner']:10} det={m['detection_rate']:.2f} fa={m['false_alarms_in_mixed_batch']} unconfirmed={m['unconfirmed']}")
-    print("LLM:", res.llm, "| rows/s stages 1-2:", round(rows_per_s_stage12), "| clean-batch flags:", clean_fa)
     print(f"wrote {OUT}")
     return 0
 

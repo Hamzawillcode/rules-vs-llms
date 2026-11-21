@@ -58,7 +58,10 @@ def results_a() -> str:
         l24, l25, det = llm["per_fy"]["2024-25"], llm["per_fy"]["2025-26"], llm["determinism"]
         lat = llm["latency_s"] or {}
         llm_acc = f"{l24['total_tax_exact']}/{l24['n']} (FY24-25 sample), {l25['total_tax_exact']}/{l25['n']} (FY25-26 sample)"
-        llm_det = f"{det['distinct_outputs']} distinct outputs in 10 runs ({det['correct_runs']}/10 correct)"
+        ok_runs = [d for d in det["detail"] if "error" not in d]
+        distinct_ok = len({json.dumps(d["total_tax"], sort_keys=True) for d in ok_runs})
+        llm_det = (f"{len(ok_runs)}/10 runs completed, {distinct_ok} distinct output(s) among them "
+                   f"({det['correct_runs']} correct); {10 - len(ok_runs)} runs failed (daily quota)")
         llm_lat = f"p50 {num(lat.get('p50_ms', 0) / 1000, 1)} s, p95 {num(lat.get('p95_ms', 0) / 1000, 1)} s"
         llm_cost = f"${num(llm.get('ref_cost_per_1000_usd'), 2)} (ref.)"
         llm_n = f"{llm['calls_measured']} calls ({l24['model']})"
@@ -90,8 +93,12 @@ def results_a() -> str:
          "### Why B was only measured on a sample\n",
          "The free tier allows about 20 requests per model per day (measured: `gemini-2.5-flash` = 20, then 429 `GenerateRequestsPerDayPerProjectPerModel-FreeTier`). "
          "B was therefore run on the hand-worked cases most likely to expose errors (87A marginal relief, surcharge marginal relief, all deductions, super senior), plus 10 repeats of one input. "
-         "A and C were run on every case. In Phase 2 an earlier smoke run with `gemini-2.5-flash` scored 7/8 on the golden cases. It missed surcharge marginal relief at Rs 50 lakh "
-         "(tax overstated by Rs 1.17 lakh) and raised **no** internal-consistency flag, so the error was silent.\n",
+         "A and C were run on every case.\n\n"
+         "**Model matters.** In Phase 2, `gemini-2.5-flash` scored 7/8 on the golden cases. It missed surcharge marginal relief at Rs 50 lakh "
+         "(tax overstated by Rs 1.17 lakh) and raised **no** internal-consistency flag, so the error was silent. "
+         + (f"`{l24['model']}` (thinking model) got every sampled case right, including that one, but needed "
+            f"~{num(llm['mean_tokens']['thinking_tokens'])} thinking tokens and a median {num(lat.get('p50_ms', 0) / 1000)} s per request. "
+            "Correct on a small sample is not the same as verified: nothing in the answer shows *which* cases it would get wrong.\n" if llm else "\n"),
          "## 2. Test suite (Task A1)\n",
          f"* **{r24['n_cases']} FY 2024-25 cases and {r25['n_cases']} FY 2025-26 cases** (`project_a/data/test_cases_fy*.json`), each with expected tax under both regimes.\n"
          "* Expected values come from an **independent oracle** (`project_a/testsuite/oracle.py`): a second implementation with no shared code, exact `Fraction` arithmetic and inline constants. "
@@ -160,14 +167,14 @@ def final_design_a() -> str:
 
 | Component | Label | Why (measurement) |
 |---|---|---|
-| Tax computation | **Rule** | 100% rupee-exact on 545 cases, deterministic, ~40 µs, $0. The LLM at query time was silently wrong on surcharge marginal relief, and takes tens of seconds per request. |
+| Tax computation | **Rule** | 100% rupee-exact on 545 cases, deterministic, ~40 µs, $0. The LLM at query time: gemini-2.5-flash was silently wrong on surcharge marginal relief; gemini-3-flash-preview was right on a 7-case sample but took a median ~3 minutes, ~38k thinking tokens and ~$98 per 1,000 requests (reference), and hit the daily quota. A correct LLM answer still cannot be verified without the rule engine. |
 | Rule data per FY | **Rule (data)** | The FY 2025-26 change was a data-only edit with 0 code changes and 270/270 on the first run. |
 | Plain-language input | **Hybrid** | LLM reading was the only workable approach for Hinglish and free text; Python checks give 0 guesses on 50 descriptions. About 1 call per user conversation. |
 | Clarifying questions | **Rule** | What is missing is a fixed dependency table; templated questions are consistent and testable. |
 | Explanation text | **Rule** | Generated from the computed Steps, so it cannot disagree with the numbers (an LLM paraphrase could). An optional LLM rewording would be cosmetic only. |
 | Drafting next year's rules | **Hybrid (offline)** | An LLM draft is fast, but 2 of 2 compiled drafts had silent tax errors. Use it as a draft only, behind oracle, golden, differential tests and human approval. |
 
-**Cost at 100k users** (one tax answer each, ~2 parser calls per conversation): rules ≈ $0 compute; parser ≈ 200k small calls; **the query-time LLM option would need 100k heavy calls** (about $20 per 1,000 at reference prices, tens of seconds each) and would exceed the free tier by 5,000x.
+**Cost at 100k users** (one tax answer each, ~2 parser calls per conversation): rules ≈ $0 compute; parser ≈ 200k small calls; **the query-time LLM option would need 100k heavy calls**, about $9,800 at the measured ~$98 per 1,000 (reference prices) and minutes each, roughly 5,000 times the free tier's daily quota.
 
 **Keeping it correct through the next Budget**
 1. On Budget day, add `rules/fy2026_27.json` and `provisions/fy2026_27.md` with every changed value citing its clause. FYs are explicit, so a missing file fails loudly instead of silently reusing last year's rules (which was wrong on 207/270 cases).
@@ -302,7 +309,7 @@ def decision_matrix() -> str:
     llm = A.get("llm_query_time")
     l_acc = f"{llm['per_fy']['2024-25']['total_tax_exact']}/{llm['per_fy']['2024-25']['n']}" if llm else "7/8 (Phase 2 smoke)"
     rows = [["Component / check", "Choice", "Measurement that justifies it", "Trade-offs (auditability / determinism / maintenance)"],
-            ["A: tax computation", "**Rule**", f"{r24['total_tax_exact']}/{r24['n_cases']} + 270/270 rupee-exact; ~{num(r24['latency_us_per_request'])} us; 10x deterministic. LLM at query time: {l_acc} on a hard sample, silent surcharge error, tens of seconds", "Fully auditable (clause per amount). The Budget update is a data edit. Needs someone who reads the Finance Act."],
+            ["A: tax computation", "**Rule**", f"{r24['total_tax_exact']}/{r24['n_cases']} + 270/270 rupee-exact; ~{num(r24['latency_us_per_request'])} us; 10x deterministic. LLM at query time: gemini-2.5-flash 7/8 with a silent surcharge error; gemini-3-flash-preview {l_acc} on a hard sample but median ~{num((llm or {}).get('latency_s', {}).get('p50_ms', 0) / 1000)} s and ~${num((llm or {}).get('ref_cost_per_1000_usd'))} per 1,000", "Fully auditable (clause per amount). The Budget update is a data edit. Needs someone who reads the Finance Act."],
             ["A: rule values per FY", "**Rule (data file)**", "FY 2025-26 change: 0 code lines, 270/270 first run. A stale file is silently wrong on 207/270, an absent file fails loudly", "Diffable, versioned. Correctness depends on transcription, which the oracle and golden cases cross-check."],
             ["A: plain-language parsing", "**Hybrid** (LLM extract, Python verify)", f"{par['correct']}/{par['n']} correct, **{par['guessed_when_should_ask']} guesses** on 50 descriptions including Hinglish and contradictions", "The LLM part is not deterministic. Evidence quotes make it auditable. Prompt changes need a re-run of the 50-case set."],
             ["A: clarifying questions", "**Rule**", "0 unsafe guesses. Every question comes from a fixed dependency table", "Deterministic, testable. A new field needs a new rule."],

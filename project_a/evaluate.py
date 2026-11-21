@@ -35,7 +35,7 @@ OUT = RESULTS_DIR / "project_a_metrics.json"
 LLM_SAMPLE = {
     "2024-25": ["2024-25:G1_basic_12L", "2024-25:G3_new_87A_marginal_relief", "2024-25:G4_old_all_deductions",
                 "2024-25:G5_surcharge_marginal_relief_50L", "2024-25:G6_super_senior_old"],
-    "2025-26": ["2025-26:87A_new_1210000", "2025-26:surcharge_5000000_+10000"],
+    "2025-26": ["2025-26:87A_new_1210000", "2025-26:surcharge_5000000_+5000"],
 }
 DETERMINISM_CASE = "2024-25:G3_new_87A_marginal_relief"
 

@@ -47,3 +47,62 @@ INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/
 WARNING Gemini attempt 4 failed (status=429); retrying in 28.2s
 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
 WARNING Gemini attempt 5 failed (status=503); retrying in 32.3s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 1 failed (status=503); retrying in 2.4s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+INFO llm    lat_lon_swap                       det=1.00 fa=0.0000
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 1 failed (status=503); retrying in 2.1s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 429 Too Many Requests"
+WARNING Gemini attempt 1 failed (status=429); retrying in 42.4s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+INFO llm    near_duplicates                    det=0.00 fa=0.0000
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 1 failed (status=503); retrying in 2.4s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 2 failed (status=503); retrying in 4.4s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 3 failed (status=503); retrying in 8.1s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 4 failed (status=503); retrying in 16.4s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 5 failed (status=503); retrying in 32.1s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+INFO llm    closed_before_created              det=1.00 fa=0.0000
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+INFO llm    zip_borough_mismatch               det=1.00 fa=0.0000
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 1 failed (status=503); retrying in 2.2s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 2 failed (status=503); retrying in 4.2s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 3 failed (status=503); retrying in 8.1s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 4 failed (status=503); retrying in 16.5s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+INFO llm    complaint_descriptor_mismatch      det=0.70 fa=0.0000
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+INFO llm    resolution_status_contradiction    det=1.00 fa=0.0000
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 1 failed (status=503); retrying in 2.3s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+INFO llm    pii_in_text                        det=0.70 fa=0.0000
+
+problem                                 rules det/fa      stats det/fa        llm det/fa
+a) renamed_or_dropped_column             1.00/0.0000       1.00/0.0000       1.00/0.0000
+b) type_change                           1.00/0.0000       1.00/0.0000       0.00/0.0000
+c) date_format_switch                    1.00/0.0000       1.00/0.0000                 -
+d) lat_lon_swap                          1.00/0.0000       1.00/0.0000       1.00/0.0000
+e) exact_duplicates                      1.00/0.0000       1.00/0.0000                 -
+f) near_duplicates                       1.00/0.0002       1.00/0.0005       0.00/0.0000
+g) null_spike_agency                     1.00/0.0000       1.00/0.0000                 -
+h) closed_before_created                 1.00/0.0000       1.00/0.0007       1.00/0.0000
+i) zip_borough_mismatch                  1.00/0.0000       1.00/0.0000       1.00/0.0000
+j) complaint_descriptor_mismatch         1.00/0.0013       1.00/0.0008       0.70/0.0000
+k) resolution_status_contradiction       0.62/0.0257       0.48/0.0017       1.00/0.0000
+l) pii_in_text                           0.69/0.0000       1.00/0.0000       0.70/0.0000
+wrote /Users/hamzarouf/rules-vs-llms/results/project_b_metrics.json
+exit=0

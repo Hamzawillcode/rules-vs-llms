@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [], \"row_issues\": [{\"row_id\": 44, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 10453 is in the Bronx, but borough is listed as MANHATTAN\"}, {\"row_id\": 135, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 10035 is in Manhattan, but borough is listed as QUEENS\"}, {\"row_id\": 528, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 10103 is in Manhattan, but borough is listed as BRONX\"}, {\"row_id\": 649, \"type\": \"resolution_status_contradiction\", \"explanation\": \"status is Closed but resolution_description says 'complaint conditions are still open'\"}, {\"row_id\": 679, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 11426 is in Queens, but borough is listed as BROOKLYN\"}, {\"row_id\": 697, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 11251 is in Brooklyn, but borough is listed as MANHATTAN\"}, {\"row_id\": 898, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 10472 is in the Bronx, but borough is listed as QUEENS\"}, {\"row_id\": 1076, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 10305 is in Staten Island, but borough is listed as STATEN ISLAND (Correct, but checking for mismatch)\"}, {\"row_id\": 995, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 11102 is in Queens, but borough is listed as BRONX\"}, {\"row_id\": 1697, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 10464 is in the Bronx, but borough is listed as BROOKLYN\"}, {\"row_id\": 1751, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 10314 is in Staten Island, but borough is listed as MANHATTAN\"}, {\"row_id\": 1959, \"type\": \"zip_borough_mismatch\", \"explanation\": \"incident_zip 11695 is in Queens, but borough is listed as MANHATTAN\"}]}",
+ "latency_s": 47.25246274995152,
+ "total_latency_s": 47.25247316597961,
+ "attempts": 1,
+ "input_tokens": 6773,
+ "output_tokens": 591,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "zip_borough_mismatch-0",
+ "prompt_sha256": "456ed8deaac4bb51ac24abf3e025293d3d2cb583d72d76634d20ea6f9dacf40e"
+}

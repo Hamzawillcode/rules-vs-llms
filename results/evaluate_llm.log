@@ -1,8 +1,10 @@
-WARNING:shared.gemini_client:Gemini attempt 1 failed (status=503); retrying in 2.1s
-WARNING:shared.gemini_client:Gemini attempt 1 failed (status=503); retrying in 2.5s
-rules 2024-25 {'n_cases': 275, 'total_tax_exact': 275, 'all_fields_exact': 275, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 40.25288010862741, 'traceability': 1.0}
-rules 2025-26 {'n_cases': 270, 'total_tax_exact': 270, 'all_fields_exact': 270, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 39.59922965064093, 'traceability': 1.0}
+WARNING:project_a.llm_engine.engine:LLM engine call failed: Gemini free-tier daily quota exhausted for gemini-3-flash-preview (limit 20 requests/day; resets in ~19.7 h)
+WARNING:project_a.llm_engine.engine:LLM engine call failed: Gemini free-tier daily quota exhausted for gemini-3-flash-preview (limit 20 requests/day; resets in ~19.7 h)
+WARNING:project_a.llm_engine.engine:LLM engine call failed: Gemini free-tier daily quota exhausted for gemini-3-flash-preview (limit 20 requests/day; resets in ~19.7 h)
+rules 2024-25 {'n_cases': 275, 'total_tax_exact': 275, 'all_fields_exact': 275, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 42.59606188332492, 'traceability': 1.0}
+rules 2025-26 {'n_cases': 270, 'total_tax_exact': 270, 'all_fields_exact': 270, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 41.153240966162194, 'traceability': 1.0}
 compiled_rules 2024-25 {'n_cases': 275, 'total_tax_exact': 275, 'all_fields_exact': 179, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 29.537425461140547, 'traceability': 1.0}
 compiled_rules 2025-26 {'n_cases': 270, 'total_tax_exact': 270, 'all_fields_exact': 156, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 18.997684862740613, 'traceability': 1.0}
-parser 46 / 50 guessed_when_should_ask: 0 {'english': '9/10', 'formal': '2/2', 'informal': '2/3', 'hinglish': '8/10', 'incomplete': '10/10', 'contradictory': '8/8', 'tricky': '7/7'}
+llm {'2024-25': '5/5 (errors 0)', '2025-26': '2/2 (errors 0)'} determinism distinct: 2 latency: {'n': 14, 'mean_ms': 117865.84139592014, 'p50_ms': 185325.890875014, 'p95_ms': 197502.87220894825, 'max_ms': 198934.75524999667}
 wrote /Users/hamzarouf/rules-vs-llms/results/project_a_metrics.json
+exit=0
