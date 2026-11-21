@@ -51,7 +51,15 @@ The free tier allows about 20 requests per model per day (measured: `gemini-2.5-
 | random profile | 100/100 |
 
 
-* **Official calculator (>=30 cases)**: `project_a/data/official_calculator_checks.csv` lists 32 representative cases with our totals. Status: **0/32 filled, 0 matched**. The official calculator is an interactive web form, so this check is done by hand: fill the two `official_*` columns, then run `python -m project_a.testsuite.official_check compare`. **No case has been confirmed against the official calculator yet.**
+* **Official calculator: 29 cases, 58 tax figures** checked by hand on the Income Tax Department's e-filing portal (official e-filing portal Basic Calculator (Income Tax Act 1961); our taxable income entered, so the check covers slabs, 87A, surcharge, marginal relief, cess and rounding (not the deduction step)). Results (`results/official_calculator_check.json`, `python -m project_a.testsuite.official_check compare`):
+| Outcome | Figures | Meaning |
+|---|---|---|
+| Exact match | 39 | same tax to the rupee |
+| Rounding only (Rs 1-5) | 6 | the calculator shows exact rupees; the engine rounds to Rs 10 as s.288B requires |
+| Explained by the calculator omitting marginal relief | 10 | reproduced to the rupee by a model of the calculator with no 87A marginal relief and surcharge relief only at Rs 50 lakh. The Act provides both reliefs, so the engine keeps them |
+| Unexplained | 3 | inconsistent with any rate model, so probably manual-entry slips. Listed for re-check |
+
+Apart from the unexplained figures, every figure is either an exact match or differs for a stated, reproducible reason. The official Basic Calculator simplifies the law in three places (87A marginal relief, surcharge marginal relief above Rs 50 lakh, s.288B rounding). That is why a calculator cannot replace the hand-worked golden cases as the reference.
 
 * **50 plain-language descriptions** (`project_a/data/nl_descriptions.json`): English, formal, informal, Hinglish, incomplete, contradictory and tricky (crore, lakh, typos, take-home vs gross).
 

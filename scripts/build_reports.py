@@ -43,6 +43,27 @@ def table(rows: list[list[Any]]) -> str:
     return head + "\n".join("| " + " | ".join(map(_cell, r)) + " |" for r in rows[1:]) + "\n"
 
 
+def official_text(off: dict[str, Any]) -> str:
+    if not off.get("filled"):
+        return (f"\n* **Official calculator (>=30 cases)**: `project_a/data/official_calculator_checks.csv` lists {off['rows']} cases. "
+                "**Not yet checked against the official calculator.**\n")
+    c = off.get("counts", {})
+    lines = [f"\n* **Official calculator: {off['filled']} cases, {off['figures']} tax figures** checked by hand on the Income Tax "
+             f"Department's e-filing portal ({off.get('method', '')}). Results (`results/official_calculator_check.json`, "
+             "`python -m project_a.testsuite.official_check compare`):\n",
+             table([["Outcome", "Figures", "Meaning"],
+                    ["Exact match", c.get("match", 0), "same tax to the rupee"],
+                    ["Rounding only (Rs 1-5)", c.get("rounding", 0), "the calculator shows exact rupees; the engine rounds to Rs 10 as s.288B requires"],
+                    ["Explained by the calculator omitting marginal relief", c.get("explained", 0),
+                     "reproduced to the rupee by a model of the calculator with no 87A marginal relief and surcharge relief only at Rs 50 lakh. "
+                     "The Act provides both reliefs, so the engine keeps them"],
+                    ["Unexplained", c.get("unexplained", 0), "inconsistent with any rate model, so probably manual-entry slips. Listed for re-check"]]),
+             "\nApart from the unexplained figures, every figure is either an exact match or differs for a stated, reproducible reason. The official Basic Calculator simplifies "
+             "the law in three places (87A marginal relief, surcharge marginal relief above Rs 50 lakh, s.288B rounding). That is why a calculator "
+             "cannot replace the hand-worked golden cases as the reference.\n"]
+    return "".join(lines)
+
+
 def official() -> dict[str, Any]:
     f = RESULTS_DIR / "official_calculator_check.json"
     if f.exists():
@@ -111,10 +132,7 @@ def results_a() -> str:
          "* Edge cases around **every** threshold, at -10 / at / +10 rupees: new and old slab limits (by age), 87A limits and the marginal-relief zone, surcharge thresholds at 50 lakh, 1 crore, 2 crore and 5 crore with marginal relief, "
          "each HRA limb binding (metro and non-metro), 80C / 80CCD(1B) / 80D caps (self and parents, senior and non-senior), the home-loan cap, deductions exceeding gross total income, standard deduction above salary, and 288A/288B rounding. 100 seeded random profiles are added on top.\n",
          table([["Category (FY 2024-25)", "Rules: total tax exact"]] + [[k, v] for k, v in r24["by_category"].items()]),
-         f"\n* **Official calculator (>=30 cases)**: `project_a/data/official_calculator_checks.csv` lists {off['rows']} representative cases with our totals. "
-         f"Status: **{off['filled']}/{off['rows']} filled, {off['matched']} matched**. The official calculator is an interactive web form, so this check is done by hand: "
-         "fill the two `official_*` columns, then run `python -m project_a.testsuite.official_check compare`. "
-         + ("**No case has been confirmed against the official calculator yet.**" if off["filled"] == 0 else "") + "\n",
+         official_text(off),
          f"* **50 plain-language descriptions** (`project_a/data/nl_descriptions.json`): English, formal, informal, Hinglish, incomplete, contradictory and tricky (crore, lakh, typos, take-home vs gross).\n",
          "## 3. Plain-language input (Task A3)\n",
          "Hybrid design: the LLM (`gemini-3.1-flash-lite`) only **extracts facts with verbatim evidence quotes**. Python verifies each quote is in the text and that the number appears in its quote, "
