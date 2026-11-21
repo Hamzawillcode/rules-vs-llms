@@ -3,8 +3,20 @@
 ## Tools and what they were used for
 | Tool | Used for |
 |---|---|
-| Claude Code (Claude Opus) | Pair-programming: scaffolding, implementation, tests, report generators, and personal study notes (not part of the submission). Every file was run and tested locally. Numbers come only from executed scripts. |
+| Claude Code (Claude Opus) | Coding assistant working to my plan: wrote most of the code, tests and report generators, and produced study notes for me (not part of the submission). Every file was run and tested locally. Numbers come only from executed scripts. |
 | Gemini (free tier), the **system under test** | `gemini-2.5-flash` (Phase 2: LLM engine smoke run, FY 2024-25 rule compilation), `gemini-3-flash-preview` (LLM at query time), `gemini-3.1-flash-lite` (parser, FY 2025-26 compilation), `gemini-3.5-flash-lite` and `gemma-4-31b-it` (Project B LLM review, reserved budget). |
+
+## How the work was split
+**What I did**
+- **Planned the work.** I wrote the plan the AI followed: the seven phases, repository layout, technology stack and working rules (no frontend, fixed seeds, never fabricate results, label estimates, test everything). I also required a revision document per phase, so I would understand every component.
+- **Set up the environment and the Gemini access** (Python virtual environment, API key).
+- **Made the key decisions** at each turn. I stayed on the Gemini free tier as the brief requires. When the quota turned out to be 20 requests/day, I chose to **reserve LLM quota for Project B**. I prioritised a complete, reproducible submission over extras before the deadline, and kept personal notes out of the submission.
+- **Checked the tax engine against the official calculator by hand.** I entered 29 cases (58 tax figures) into the Income Tax Department's e-filing calculator, re-checked the two cases I had mistyped, and confirmed the explanations for every difference.
+- **Reviewed the results** and the reasoning behind each choice before submitting.
+
+**What the AI did**
+- Wrote most of the code, the tests and the report generators, ran the experiments, and drafted the result documents from the measured data.
+- It also made mistakes, listed below. Most were caught by tests, by live runs, or by my questions during review.
 
 ## The one place the AI was wrong that matters most
 **Gemini compiled the tax law into code that looked right and was silently wrong, twice.**
