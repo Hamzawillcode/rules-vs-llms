@@ -3,7 +3,7 @@
 ## Tools and what they were used for
 | Tool | Used for |
 |---|---|
-| Claude Code (Claude Opus) | Pair-programming: scaffolding, implementation, tests, report generators, revision notes. Every file was run and tested locally. Numbers come only from executed scripts. |
+| Claude Code (Claude Opus) | Pair-programming: scaffolding, implementation, tests, report generators, and personal study notes (not part of the submission). Every file was run and tested locally. Numbers come only from executed scripts. |
 | Gemini (free tier), the **system under test** | `gemini-2.5-flash` (Phase 2: LLM engine smoke run, FY 2024-25 rule compilation), `gemini-3-flash-preview` (LLM at query time), `gemini-3.1-flash-lite` (parser, FY 2025-26 compilation), `gemini-3.5-flash-lite` and `gemma-4-31b-it` (Project B LLM review, reserved budget). |
 
 ## The one place the AI was wrong that matters most

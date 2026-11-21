@@ -11,7 +11,7 @@ Status: `[x]` done and tested · `[~]` partial · `[ ]` not started. Phase = whe
 | G3 | Official / named sources only (Income Tax Dept, Finance Acts 2024/2025, NYC Open Data) | all | [x] provisions digests cite the Acts; NYC Open Data only |
 | G4 | **One command reproduces every reported number** | 7 | [~] `scripts/run_all.py` skeleton |
 | G5 | Private GitHub repo shared with the hiring team | 7 | [~] private repo created; **add hiring team as collaborators** |
-| G6 | Be able to explain/change every line (live in interview) | all | revision PDFs in `docs/revision/` |
+| G6 | Be able to explain/change every line (live in interview) | all | personal study notes (kept outside the repo) |
 | G7 | Every choice backed by a measurement; measured vs estimated clearly labelled | 3,5–7 | [x] reports generated from results/*.json |
 
 ## Project A — Income-tax engine (FY 2024-25, salaried, old vs new regime)

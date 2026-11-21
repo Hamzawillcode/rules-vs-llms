@@ -50,7 +50,6 @@ project_b/
 shared/                     config, Gemini client (retry, timeout, throttle, cache, budget), metrics
 scripts/                    download_nyc311, run_all, build_reports, check_gemini
 results/                    every measured number (*.json), LLM cache, usage ledger
-docs/revision/              revision notes (PDF) per phase
 ```
 
 ## Useful commands

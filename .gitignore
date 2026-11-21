@@ -23,3 +23,6 @@ project_b/data/*.csv
 .DS_Store
 .vscode/
 .idea/
+
+# Personal revision notes (study material, kept out of the submission)
+docs/revision/
