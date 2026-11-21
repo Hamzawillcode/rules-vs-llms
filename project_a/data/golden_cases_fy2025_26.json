@@ -1,0 +1,126 @@
+{
+  "description": "Hand-worked FY 2025-26 cases (working shown).",
+  "fy": "2025-26",
+  "cases": [
+    {
+      "id": "H1_new_rebate_exact_12L",
+      "input": {
+        "gross_salary": 1275000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "new": {
+          "taxable_income": 1200000,
+          "tax_on_slabs": 60000,
+          "rebate_87a": 60000,
+          "cess": 0,
+          "total_tax": 0
+        }
+      },
+      "working": "1,275,000-75,000=12,00,000; 4-8L 5%=20,000; 8-12L 10%=40,000; tax 60,000 fully rebated (<=12L, max 60,000)."
+    },
+    {
+      "id": "H2_new_87A_marginal_relief",
+      "input": {
+        "gross_salary": 1285000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "new": {
+          "taxable_income": 1210000,
+          "tax_on_slabs": 61500,
+          "rebate_87a": 51500,
+          "cess": 400,
+          "total_tax": 10400
+        }
+      },
+      "working": "12,10,000: 60,000 + 15% of 10,000 = 61,500; income above 12L = 10,000 so tax limited to 10,000; cess 400; 10,400."
+    },
+    {
+      "id": "H3_new_25L_all_slabs",
+      "input": {
+        "gross_salary": 2575000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "new": {
+          "taxable_income": 2500000,
+          "tax_on_slabs": 330000,
+          "rebate_87a": 0,
+          "cess": 13200,
+          "total_tax": 343200
+        }
+      },
+      "working": "25,00,000: 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% of 1,00,000 = 3,30,000; cess 13,200; 3,43,200."
+    },
+    {
+      "id": "H4_old_regime_unchanged_G4",
+      "input": {
+        "gross_salary": 1000000,
+        "age_category": "below_60",
+        "basic_salary": 500000,
+        "hra_received": 200000,
+        "rent_paid": 240000,
+        "metro_city": true,
+        "section_80c": 150000,
+        "section_80ccd_1b": 50000,
+        "health_insurance_self": 25000,
+        "health_insurance_parents": 30000,
+        "parents_senior_citizen": true,
+        "home_loan_interest": 250000
+      },
+      "expected": {
+        "old": {
+          "hra_exemption": 190000,
+          "standard_deduction": 50000,
+          "house_property_loss": 200000,
+          "gross_total_income": 560000,
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 50000,
+          "deduction_80d": 55000,
+          "total_deductions": 255000,
+          "taxable_income": 305000,
+          "tax_on_slabs": 2750,
+          "rebate_87a": 2750,
+          "cess": 0,
+          "total_tax": 0
+        }
+      },
+      "working": "old regime unchanged by Finance Act 2025 (same as G4)."
+    },
+    {
+      "id": "H5_old_surcharge_unchanged_G5",
+      "input": {
+        "gross_salary": 5085000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "old": {
+          "taxable_income": 5035000,
+          "tax_on_slabs": 1323000,
+          "surcharge": 24500,
+          "cess": 53900,
+          "total_tax": 1401400
+        }
+      },
+      "working": "old regime unchanged (same as G5)."
+    },
+    {
+      "id": "H6_new_surcharge_marginal_relief_50L",
+      "input": {
+        "gross_salary": 5085000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "new": {
+          "taxable_income": 5010000,
+          "tax_on_slabs": 1083000,
+          "surcharge": 7000,
+          "cess": 43600,
+          "total_tax": 1133600
+        }
+      },
+      "working": "tax(50,10,000) = 3,00,000 (to 24L) + 30% of 26,10,000 = 10,83,000; cap = tax(50L) 10,80,000 + 10,000 = 10,90,000 -> surcharge 7,000; cess 43,600; 11,33,600."
+    }
+  ]
+}

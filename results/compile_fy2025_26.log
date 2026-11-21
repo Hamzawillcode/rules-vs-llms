@@ -1,0 +1,6 @@
+INFO AFC is enabled with max remote calls: 10.
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO wrote /Users/hamzarouf/rules-vs-llms/project_a/compiled_rules/generated/fy2025_26_20261121T114228Z.py (static check OK)
+generated: /Users/hamzarouf/rules-vs-llms/project_a/compiled_rules/generated/fy2025_26_20261121T114228Z.py
+next: python -m project_a.compiled_rules.review validate /Users/hamzarouf/rules-vs-llms/project_a/compiled_rules/generated/fy2025_26_20261121T114228Z.py
+exit=0

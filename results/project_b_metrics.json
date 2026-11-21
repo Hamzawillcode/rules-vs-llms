@@ -1,0 +1,403 @@
+{
+ "config": {
+  "batch_size": 2000,
+  "rate": 0.05,
+  "corrupted_batches_per_type": 3,
+  "clean_batches": 3,
+  "llm_sample_rows": 30,
+  "reference_rows": 300000,
+  "seed": 42
+ },
+ "rules": {
+  "renamed_or_dropped_column": {
+   "level": "batch",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 52430346.71229518,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "schema: missing columns ['borough'], unexpected columns ['Borough Name']",
+    "schema: missing columns ['complaint_type'], unexpected columns []",
+    "schema: missing columns ['closed_date'], unexpected columns []"
+   ]
+  },
+  "type_change": {
+   "level": "batch",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 54196595.65393412,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "type: column 'unique_key' is object, expected int64",
+    "type: column 'unique_key' is object, expected int64",
+    "type: column 'longitude' is object, expected float64"
+   ]
+  },
+  "date_format_switch": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 3568598.0473028403,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "created_date not in ISO format YYYY-MM-DDTHH:MM:SS.mmm [694 rows, e.g. index [1306, 1307, 1308]]",
+    "created_date not in ISO format YYYY-MM-DDTHH:MM:SS.mmm [1188 rows, e.g. index [812, 813, 814]]",
+    "created_date not in ISO format YYYY-MM-DDTHH:MM:SS.mmm [1061 rows, e.g. index [939, 940, 941]]"
+   ]
+  },
+  "lat_lon_swap": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 5377748.218463868,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "latitude/longitude swapped (values fit the NYC box only when exchanged) [100 rows, e.g. index [7, 12, 60]]",
+    "latitude/longitude swapped (values fit the NYC box only when exchanged) [100 rows, e.g. index [31, 40, 65]]",
+    "latitude/longitude swapped (values fit the NYC box only when exchanged) [100 rows, e.g. index [6, 16, 119]]"
+   ]
+  },
+  "exact_duplicates": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 689416.7879345916,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "exact duplicate of an earlier row (all columns equal) [100 rows, e.g. index [2000, 2001, 2002]]",
+    "exact duplicate of an earlier row (all columns equal) [100 rows, e.g. index [2000, 2001, 2002]]",
+    "exact duplicate of an earlier row (all columns equal) [100 rows, e.g. index [2000, 2001, 2002]]"
+   ]
+  },
+  "near_duplicates": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.00016666666666666666,
+   "clean_batches_with_any_alert": "1/3",
+   "throughput_rows_per_s": 547836.42878508,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "near-duplicate: same complaint, place and text within 10 minutes [100 rows, e.g. index [2000, 2001, 2002]]",
+    "near-duplicate: same complaint, place and text within 10 minutes [100 rows, e.g. index [2000, 2001, 2002]]",
+    "near-duplicate: same complaint, place and text within 10 minutes [100 rows, e.g. index [2000, 2001, 2002]]"
+   ]
+  },
+  "null_spike_agency": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 2728539.0577537487,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "agency HPD: 81% of rows have null resolution/closed_date (>50% rule) [373 rows, e.g. index [15, 20, 21]]",
+    "agency HPD: 75% of rows have null resolution/closed_date (>50% rule) [357 rows, e.g. index [2, 4, 19]]",
+    "agency HPD: 81% of rows have null resolution/closed_date (>50% rule) [379 rows, e.g. index [7, 16, 34]]"
+   ]
+  },
+  "closed_before_created": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 3829480.960725565,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "closed_date earlier than created_date [100 rows, e.g. index [16, 21, 37]]",
+    "closed_date earlier than created_date [100 rows, e.g. index [4, 8, 29]]",
+    "closed_date earlier than created_date [100 rows, e.g. index [7, 15, 64]]"
+   ]
+  },
+  "zip_borough_mismatch": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 3673046.1958560967,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "ZIP prefix belongs to a different borough than the borough column [100 rows, e.g. index [44, 93, 105]]",
+    "ZIP prefix belongs to a different borough than the borough column [100 rows, e.g. index [77, 126, 133]]",
+    "ZIP prefix belongs to a different borough than the borough column [100 rows, e.g. index [17, 32, 67]]"
+   ]
+  },
+  "complaint_descriptor_mismatch": {
+   "level": "row",
+   "detection_rate": 0.9966666666666667,
+   "false_alarm_rate": 0.0013333333333333333,
+   "clean_batches_with_any_alert": "3/3",
+   "throughput_rows_per_s": 1106097.0167570144,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "complaint_type/descriptor pair not in the allowed-pairs list [101 rows, e.g. index [25, 28, 32]]",
+    "complaint_type/descriptor pair not in the allowed-pairs list [101 rows, e.g. index [160, 164, 178]]",
+    "complaint_type/descriptor pair not in the allowed-pairs list [100 rows, e.g. index [6, 39, 67]]"
+   ]
+  },
+  "resolution_status_contradiction": {
+   "level": "row",
+   "detection_rate": 0.62,
+   "false_alarm_rate": 0.025666666666666667,
+   "clean_batches_with_any_alert": "3/3",
+   "throughput_rows_per_s": 193751.77078070716,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "status is open but resolution text says closed/resolved [8 rows, e.g. index [45, 49, 644]]",
+    "status is Closed but resolution text says still open/pending [93 rows, e.g. index [28, 54, 138]]",
+    "status is open but resolution text says closed/resolved [11 rows, e.g. index [211, 320, 336]]"
+   ]
+  },
+  "pii_in_text": {
+   "level": "row",
+   "detection_rate": 0.6866666666666666,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 169669.35947663325,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "possible personal data (phone) in resolution_description [37 rows, e.g. index [10, 20, 177]]",
+    "possible personal data (email) in resolution_description [34 rows, e.g. index [190, 201, 279]]",
+    "possible personal data (phone) in resolution_description [36 rows, e.g. index [6, 30, 51]]"
+   ]
+  }
+ },
+ "stats": {
+  "renamed_or_dropped_column": {
+   "level": "batch",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 1492978.1638114545,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "schema drift: unknown column 'Borough Name' holds values of 'borough' (overlap 100%)",
+    "schema drift: expected columns absent ['borough']",
+    "schema drift: expected columns absent ['complaint_type']"
+   ]
+  },
+  "type_change": {
+   "level": "batch",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 473323.00208474474,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "type drift: 100% of 'unique_key' values are not number",
+    "type drift: 100% of 'unique_key' values are not number",
+    "type drift: 100% of 'longitude' values are not number"
+   ]
+  },
+  "date_format_switch": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 985002.5163623178,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "created_date has a format signature never seen in the reference data [694 rows, e.g. index [1306, 1307, 1308]]",
+    "created_date has a format signature never seen in the reference data [1188 rows, e.g. index [812, 813, 814]]",
+    "created_date has a format signature never seen in the reference data [1061 rows, e.g. index [939, 940, 941]]"
+   ]
+  },
+  "lat_lon_swap": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 8553862.242103197,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "coordinate robust z-score > 8 vs reference (median/MAD) [100 rows, e.g. index [7, 12, 60]]",
+    "coordinate robust z-score > 8 vs reference (median/MAD) [100 rows, e.g. index [31, 40, 65]]",
+    "coordinate robust z-score > 8 vs reference (median/MAD) [100 rows, e.g. index [6, 16, 119]]"
+   ]
+  },
+  "exact_duplicates": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 554817.3532406685,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "row hash seen earlier in the batch [100 rows, e.g. index [2000, 2001, 2002]]",
+    "row hash seen earlier in the batch [100 rows, e.g. index [2000, 2001, 2002]]",
+    "row hash seen earlier in the batch [100 rows, e.g. index [2000, 2001, 2002]]"
+   ]
+  },
+  "near_duplicates": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0005,
+   "clean_batches_with_any_alert": "2/3",
+   "throughput_rows_per_s": 35369.593116065276,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "near-duplicate: same complaint+ZIP within 1 h and text similarity >= 0.8 [100 rows, e.g. index [2000, 2001, 2002]]",
+    "near-duplicate: same complaint+ZIP within 1 h and text similarity >= 0.8 [100 rows, e.g. index [2000, 2001, 2002]]",
+    "near-duplicate: same complaint+ZIP within 1 h and text similarity >= 0.8 [103 rows, e.g. index [726, 803, 851]]"
+   ]
+  },
+  "null_spike_agency": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 3818260.778751106,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "agency HPD: null rate 81% vs historical 2.2% (z=115.8 > 6) [373 rows, e.g. index [15, 20, 21]]",
+    "agency HPD: null rate 75% vs historical 2.2% (z=108.9 > 6) [357 rows, e.g. index [2, 4, 19]]",
+    "agency HPD: null rate 81% vs historical 2.2% (z=116.7 > 6) [379 rows, e.g. index [7, 16, 34]]"
+   ]
+  },
+  "closed_before_created": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0006666666666666666,
+   "clean_batches_with_any_alert": "3/3",
+   "throughput_rows_per_s": 2613644.583821853,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "resolution time below reference 0.1% quantile (log1p s < 3.69) [103 rows, e.g. index [16, 21, 32]]",
+    "resolution time below reference 0.1% quantile (log1p s < 3.69) [102 rows, e.g. index [4, 8, 29]]",
+    "resolution time below reference 0.1% quantile (log1p s < 3.69) [101 rows, e.g. index [7, 15, 64]]"
+   ]
+  },
+  "zip_borough_mismatch": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 4812909.785829486,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "P(borough | ZIP) < 2% in reference data [100 rows, e.g. index [44, 93, 105]]",
+    "P(borough | ZIP) < 2% in reference data [100 rows, e.g. index [77, 126, 133]]",
+    "P(borough | ZIP) < 2% in reference data [100 rows, e.g. index [17, 32, 67]]"
+   ]
+  },
+  "complaint_descriptor_mismatch": {
+   "level": "row",
+   "detection_rate": 0.9966666666666667,
+   "false_alarm_rate": 0.0008333333333333334,
+   "clean_batches_with_any_alert": "3/3",
+   "throughput_rows_per_s": 3725551.1142963185,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "P(descriptor | complaint_type) < 0.1% in reference data [101 rows, e.g. index [25, 28, 32]]",
+    "P(descriptor | complaint_type) < 0.1% in reference data [101 rows, e.g. index [160, 164, 178]]",
+    "P(descriptor | complaint_type) < 0.1% in reference data [100 rows, e.g. index [6, 39, 67]]"
+   ]
+  },
+  "resolution_status_contradiction": {
+   "level": "row",
+   "detection_rate": 0.4766666666666667,
+   "false_alarm_rate": 0.0016666666666666668,
+   "clean_batches_with_any_alert": "2/3",
+   "throughput_rows_per_s": 90202.19271579194,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "text classifier: P(actual status | resolution text) < 5% [49 rows, e.g. index [13, 45, 46]]",
+    "text classifier: P(actual status | resolution text) < 5% [51 rows, e.g. index [23, 47, 55]]",
+    "text classifier: P(actual status | resolution text) < 5% [49 rows, e.g. index [126, 144, 208]]"
+   ]
+  },
+  "pii_in_text": {
+   "level": "row",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "clean_batches_with_any_alert": "0/3",
+   "throughput_rows_per_s": 145923.56494629197,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "unseen phone/email or out-of-vocabulary capitalised name-like pair [100 rows, e.g. index [10, 20, 35]]",
+    "unseen phone/email or out-of-vocabulary capitalised name-like pair [100 rows, e.g. index [6, 9, 12]]",
+    "unseen phone/email or out-of-vocabulary capitalised name-like pair [100 rows, e.g. index [18, 22, 27]]"
+   ]
+  }
+ },
+ "stats_alternatives": {
+  "lat_lon_swap_isolation_forest": {
+   "level": "row",
+   "detection_rate": 0.0,
+   "false_alarm_rate": 0.0016666666666666668,
+   "clean_batches_with_any_alert": "3/3",
+   "throughput_rows_per_s": 223329.04497136996,
+   "cost_per_million_rows_usd": 0.0,
+   "crashes": 0,
+   "example_alerts": [
+    "coordinates are an IsolationForest outlier vs reference locations [3 rows, e.g. index [533, 927, 1312]]",
+    "coordinates are an IsolationForest outlier vs reference locations [2 rows, e.g. index [647, 1637]]",
+    "coordinates are an IsolationForest outlier vs reference locations [2 rows, e.g. index [1461, 1579]]"
+   ]
+  }
+ },
+ "llm": {
+  "renamed_or_dropped_column": {
+   "level": "batch",
+   "detection_rate": 1.0,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [
+    "LLM (batch): The column 'Borough Name' is non-standard; it should be 'borough'."
+   ],
+   "cost_per_million_rows_usd": 69.23,
+   "throughput_rows_per_s": 0.6777690176920881
+  },
+  "type_change": {
+   "level": "batch",
+   "detection_rate": 0.0,
+   "false_alarm_rate": 0.0,
+   "example_alerts": [],
+   "cost_per_million_rows_usd": 69.23,
+   "throughput_rows_per_s": 0.6777690176920881
+  },
+  "date_format_switch": {
+   "error": "GeminiCallFailed: gave up after 6 attempts (status=503): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand a"
+  },
+  "_summary": {
+   "calls": 4,
+   "rows_reviewed": 120,
+   "model": "gemma-4-31b-it",
+   "mean_latency_s": 44.26286716698087,
+   "tokens_per_row": 225.45,
+   "ref_cost_per_million_rows_usd": 69.23,
+   "throughput_rows_per_s": 0.6777690176920881,
+   "clean_sample_any_alerts": [
+    0,
+    0
+   ]
+  }
+ }
+}

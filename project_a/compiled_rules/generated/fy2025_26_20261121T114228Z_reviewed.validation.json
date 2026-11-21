@@ -1,0 +1,34 @@
+{
+  "static_ok": true,
+  "static_problems": [],
+  "cases": [
+    {
+      "id": "H1_new_rebate_exact_12L",
+      "mismatches": []
+    },
+    {
+      "id": "H2_new_87A_marginal_relief",
+      "mismatches": []
+    },
+    {
+      "id": "H3_new_25L_all_slabs",
+      "mismatches": []
+    },
+    {
+      "id": "H4_old_regime_unchanged_G4",
+      "mismatches": []
+    },
+    {
+      "id": "H5_old_surcharge_unchanged_G5",
+      "mismatches": []
+    },
+    {
+      "id": "H6_new_surcharge_marginal_relief_50L",
+      "mismatches": []
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "errors": 0,
+  "ok": true
+}

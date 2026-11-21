@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [], \"row_issues\": []}",
+ "latency_s": 25.54795291693881,
+ "total_latency_s": 37.551370042026974,
+ "attempts": 3,
+ "input_tokens": 2493,
+ "output_tokens": 13,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "smoke-test",
+ "prompt_sha256": "8e0e401749ada39421c115b541f13161e2f23eb33d0b217144f63acc809c298b"
+}

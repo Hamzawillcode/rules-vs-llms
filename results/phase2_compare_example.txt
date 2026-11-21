@@ -1,0 +1,40 @@
+WARNING:project_a.llm_engine.engine:LLM engine call failed: Gemini daily quota exhausted for gemini-2.5-flash: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 21h20m44.304257188s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '76844s'}]}}
+assumption: 80C investments of Rs 150,000 read as an annual amount
+assumption: health-insurance premium for yourself/family of Rs 20,000 read as an annual amount
+assumption: health-insurance premium for your parents of Rs 45,000 read as an annual amount
+assumption: Not mentioned, so treated as not claimed (Rs 0): own NPS contribution (80CCD(1B)), home-loan interest
+input: {"gross_salary": 2400000, "age_category": "below_60", "basic_salary": 1000000, "hra_received": 400000, "rent_paid": 360000, "metro_city": false, "section_80c": 150000, "section_80ccd_1b": 0, "health_insurance_self": 20000, "health_insurance_parents": 45000, "parents_senior_citizen": true, "home_loan_interest": 0}
+field                                rules  llm_query_time  compiled_rules
+-- old regime
+hra_exemption                   2,60,000           (error)      2,60,000  
+standard_deduction                50,000           (error)        50,000  
+house_property_loss                    0           (error)             0  
+gross_total_income             20,90,000           (error)     20,90,000  
+deduction_80c                   1,50,000           (error)      1,50,000  
+deduction_80ccd_1b                     0           (error)             0  
+deduction_80d                     65,000           (error)        65,000  
+total_deductions                2,15,000           (error)      2,15,000  
+taxable_income                 18,75,000           (error)     18,75,000  
+tax_on_slabs                    3,75,000           (error)      3,75,000  
+rebate_87a                             0           (error)             0  
+surcharge                              0           (error)             0  
+cess                              15,000           (error)        15,000  
+total_tax                       3,90,000           (error)      3,90,000  
+-- new regime
+hra_exemption                          0           (error)             0  
+standard_deduction                75,000           (error)        75,000  
+house_property_loss                    0           (error)             0  
+gross_total_income             23,25,000           (error)     23,25,000  
+deduction_80c                          0           (error)             0  
+deduction_80ccd_1b                     0           (error)             0  
+deduction_80d                          0           (error)             0  
+total_deductions                       0           (error)             0  
+taxable_income                 23,25,000           (error)     23,25,000  
+tax_on_slabs                    3,87,500           (error)      3,87,500  
+rebate_87a                             0           (error)             0  
+surcharge                              0           (error)             0  
+cess                              15,500           (error)        15,500  
+total_tax                       4,03,000           (error)      4,03,000  
+recommended                            old               -             old
+(* = differs from the hand-coded rule engine)
+llm_query_time: ERROR LLMEngineError: GeminiQuotaExhausted: Gemini daily quota exhausted for gemini-2.5-flash: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 21h20m44.304257188s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '76844s'}]}}

@@ -1,0 +1,98 @@
+{
+  "static_ok": true,
+  "static_problems": [],
+  "cases": [
+    {
+      "id": "G1_basic_12L",
+      "mismatches": []
+    },
+    {
+      "id": "G2_new_rebate_exact_7L",
+      "mismatches": []
+    },
+    {
+      "id": "G3_new_87A_marginal_relief",
+      "mismatches": []
+    },
+    {
+      "id": "G4_old_all_deductions",
+      "mismatches": []
+    },
+    {
+      "id": "G5_surcharge_marginal_relief_50L",
+      "mismatches": [
+        {
+          "regime": "old",
+          "field": "surcharge",
+          "expected": 24500,
+          "got": 132300
+        },
+        {
+          "regime": "old",
+          "field": "cess",
+          "expected": 53900,
+          "got": 58212
+        },
+        {
+          "regime": "old",
+          "field": "total_tax",
+          "expected": 1401400,
+          "got": 1513510
+        },
+        {
+          "regime": "new",
+          "field": "surcharge",
+          "expected": 7000,
+          "got": 119300
+        },
+        {
+          "regime": "new",
+          "field": "cess",
+          "expected": 48000,
+          "got": 52492
+        },
+        {
+          "regime": "new",
+          "field": "total_tax",
+          "expected": 1248000,
+          "got": 1364790
+        }
+      ]
+    },
+    {
+      "id": "G6_super_senior_old",
+      "mismatches": []
+    },
+    {
+      "id": "G7_rounding_288A_288B",
+      "mismatches": []
+    },
+    {
+      "id": "G8_surcharge_15pct_marginal_relief_1Cr",
+      "mismatches": [
+        {
+          "regime": "new",
+          "field": "surcharge",
+          "expected": 276000,
+          "got": 403950
+        },
+        {
+          "regime": "new",
+          "field": "cess",
+          "expected": 118760,
+          "got": 123878
+        },
+        {
+          "regime": "new",
+          "field": "total_tax",
+          "expected": 3087760,
+          "got": 3220830
+        }
+      ]
+    }
+  ],
+  "passed": 6,
+  "failed": 2,
+  "errors": 0,
+  "ok": false
+}

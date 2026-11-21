@@ -1,0 +1,24 @@
+{
+  "fy": "2025-26",
+  "model": "gemini-3.1-flash-lite",
+  "generated_at_utc": "20261121T114228Z",
+  "provisions_file": "fy2025_26.md",
+  "provisions_sha256": "6528614443c314d9c1469be0ba74bdfc529635b507f26cb49cbb7f778018203f",
+  "code_sha256": "5b2c18a501c3e65cd04573f90cf4f2b5077865aafa9cbbaf7f2697591c661faf",
+  "latency_s": 29.805734000052325,
+  "input_tokens": 2468,
+  "output_tokens": 1509,
+  "thinking_tokens": 0,
+  "est_cost_usd": null,
+  "ref_cost_usd": 0.004512899999999999,
+  "model_assumptions": [
+    "Basic salary is assumed to be the only component of salary for HRA calculation purposes.",
+    "No other income heads exist besides salary and house property.",
+    "Standard deduction is applied against gross salary.",
+    "Rounding is applied to taxable income and final tax as per sections 288A and 288B."
+  ],
+  "static_check": {
+    "ok": true,
+    "problems": []
+  }
+}

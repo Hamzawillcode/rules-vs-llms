@@ -1,0 +1,47 @@
+INFO reference fitted in 17.7s
+INFO rules  renamed_or_dropped_column          det=1.00 fa=0.0000
+INFO rules  type_change                        det=1.00 fa=0.0000
+INFO rules  date_format_switch                 det=1.00 fa=0.0000
+INFO rules  lat_lon_swap                       det=1.00 fa=0.0000
+INFO rules  exact_duplicates                   det=1.00 fa=0.0000
+INFO rules  near_duplicates                    det=1.00 fa=0.0002
+INFO rules  null_spike_agency                  det=1.00 fa=0.0000
+INFO rules  closed_before_created              det=1.00 fa=0.0000
+INFO rules  zip_borough_mismatch               det=1.00 fa=0.0000
+INFO rules  complaint_descriptor_mismatch      det=1.00 fa=0.0013
+INFO rules  resolution_status_contradiction    det=0.62 fa=0.0257
+INFO rules  pii_in_text                        det=0.69 fa=0.0000
+INFO stats  renamed_or_dropped_column          det=1.00 fa=0.0000
+INFO stats  type_change                        det=1.00 fa=0.0000
+INFO stats  date_format_switch                 det=1.00 fa=0.0000
+INFO stats  lat_lon_swap                       det=1.00 fa=0.0000
+INFO stats  exact_duplicates                   det=1.00 fa=0.0000
+INFO stats  near_duplicates                    det=1.00 fa=0.0005
+INFO stats  null_spike_agency                  det=1.00 fa=0.0000
+INFO stats  closed_before_created              det=1.00 fa=0.0007
+INFO stats  zip_borough_mismatch               det=1.00 fa=0.0000
+INFO stats  complaint_descriptor_mismatch      det=1.00 fa=0.0008
+INFO stats  resolution_status_contradiction    det=0.48 fa=0.0017
+INFO stats  pii_in_text                        det=1.00 fa=0.0000
+INFO iforest renamed_or_dropped_column          det=0.00 fa=1.0000
+INFO iforest type_change                        det=0.00 fa=1.0000
+INFO iforest date_format_switch                 det=0.00 fa=0.0017
+INFO iforest lat_lon_swap                       det=0.00 fa=0.0017
+INFO iforest exact_duplicates                   det=0.00 fa=0.0017
+INFO iforest near_duplicates                    det=0.00 fa=0.0017
+INFO iforest null_spike_agency                  det=0.00 fa=0.0017
+INFO iforest closed_before_created              det=0.00 fa=0.0017
+INFO iforest zip_borough_mismatch               det=0.00 fa=0.0017
+INFO iforest complaint_descriptor_mismatch      det=0.00 fa=0.0017
+INFO iforest resolution_status_contradiction    det=0.00 fa=0.0017
+INFO iforest pii_in_text                        det=0.00 fa=0.0017
+INFO llm    renamed_or_dropped_column          det=1.00 fa=0.0000
+INFO llm    type_change                        det=0.00 fa=0.0000
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 1 failed (status=503); retrying in 2.1s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 2 failed (status=503); retrying in 4.2s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING Gemini attempt 3 failed (status=503); retrying in 8.4s
+INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 429 Too Many Requests"
+WARNING Gemini attempt 4 failed (status=429); retrying in 28.2s

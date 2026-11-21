@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"batch_issues\": [],\n  \"row_issues\": [\n    {\n      \"row_id\": 363,\n      \"type\": \"lat_lon_swap\",\n      \"explanation\": \"Latitude -73.94079691863257 and longitude 40.829461589531974 are swapped for row 363.\"\n    },\n    {\n      \"row_id\": 519,\n      \"type\": \"closed_before_created\",\n      \"explanation\": \"Closed date 2023-04-27T22:01:23.000 is earlier than created date 2023-05-02T10:52:31.000 for row 519.\"\n    }\n  ]\n}",
+ "latency_s": 2.080987583962269,
+ "total_latency_s": 2.0809910419629887,
+ "attempts": 1,
+ "input_tokens": 6956,
+ "output_tokens": 205,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "hybrid-mixed-0",
+ "prompt_sha256": "7773f6a1ffceab0fb9a0ed5dd82c19740753f8d179f7aa0815e416a8e1e33760"
+}

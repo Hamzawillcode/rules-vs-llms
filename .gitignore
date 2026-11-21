@@ -1,0 +1,25 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Large / regenerable data (re-create with: python -m scripts.download_nyc311)
+project_b/data/raw/
+project_b/data/*.parquet
+project_b/data/*.csv
+
+# LLM call cache (may be large; results/ keeps the reported numbers)
+.cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

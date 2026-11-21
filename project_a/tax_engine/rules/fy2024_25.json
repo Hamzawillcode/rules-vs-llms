@@ -1,0 +1,121 @@
+{
+  "financial_year": "2024-25",
+  "assessment_year": "2025-26",
+  "version": "1.0.0",
+  "sources": [
+    "Income-tax Act, 1961 as amended by the Finance (No. 2) Act, 2024 (Income Tax Department, incometaxindia.gov.in)",
+    "Finance (No. 2) Act, 2024, First Schedule Part III (rates for deduction of tax from salaries, FY 2024-25)"
+  ],
+  "verification_status": "Hand-transcribed from the Act. Phase 3 cross-checks >=30 cases against the official IT Department calculator.",
+
+  "rounding": {
+    "total_income_to_nearest": 10,
+    "total_income_clause": "Section 288A (total income rounded off to nearest multiple of ten rupees)",
+    "tax_to_nearest": 10,
+    "tax_clause": "Section 288B (tax payable rounded off to nearest multiple of ten rupees)"
+  },
+
+  "cess": {
+    "rate": "0.04",
+    "clause": "Finance (No. 2) Act, 2024, section 2 - Health and Education Cess at 4% of income-tax plus surcharge"
+  },
+
+  "regimes": {
+    "old": {
+      "label": "Old regime (normal provisions)",
+      "standard_deduction": {"amount": 50000, "clause": "Section 16(ia)"},
+      "slabs_by_age": {
+        "below_60": [
+          {"upto": 250000, "rate": "0"},
+          {"upto": 500000, "rate": "0.05"},
+          {"upto": 1000000, "rate": "0.20"},
+          {"upto": null, "rate": "0.30"}
+        ],
+        "60_to_79": [
+          {"upto": 300000, "rate": "0"},
+          {"upto": 500000, "rate": "0.05"},
+          {"upto": 1000000, "rate": "0.20"},
+          {"upto": null, "rate": "0.30"}
+        ],
+        "80_plus": [
+          {"upto": 500000, "rate": "0"},
+          {"upto": 1000000, "rate": "0.20"},
+          {"upto": null, "rate": "0.30"}
+        ]
+      },
+      "slabs_clause": "Finance (No. 2) Act, 2024, First Schedule, Part III, Paragraph A (items I, II, III by age)",
+      "allows": {"hra_exemption": true, "home_loan_interest": true, "chapter_via": true},
+      "rebate_87a": {
+        "income_limit": 500000,
+        "max_rebate": 12500,
+        "marginal_relief": false,
+        "clause": "Section 87A (first proviso: total income up to Rs 5,00,000, rebate up to Rs 12,500)"
+      },
+      "surcharge": [
+        {"above": 5000000, "rate": "0.10"},
+        {"above": 10000000, "rate": "0.15"},
+        {"above": 20000000, "rate": "0.25"},
+        {"above": 50000000, "rate": "0.37"}
+      ],
+      "surcharge_clause": "Finance (No. 2) Act, 2024, First Schedule, Part III, Paragraph A - surcharge with marginal-relief provisos"
+    },
+
+    "new": {
+      "label": "New regime (section 115BAC, default)",
+      "standard_deduction": {"amount": 75000, "clause": "Section 16(ia) read with section 115BAC(2) as amended by Finance (No. 2) Act, 2024 (Rs 75,000)"},
+      "slabs_by_age": {
+        "all": [
+          {"upto": 300000, "rate": "0"},
+          {"upto": 700000, "rate": "0.05"},
+          {"upto": 1000000, "rate": "0.10"},
+          {"upto": 1200000, "rate": "0.15"},
+          {"upto": 1500000, "rate": "0.20"},
+          {"upto": null, "rate": "0.30"}
+        ]
+      },
+      "slabs_clause": "Section 115BAC(1A) as amended by Finance (No. 2) Act, 2024",
+      "allows": {"hra_exemption": false, "home_loan_interest": false, "chapter_via": false},
+      "disallow_clause": "Section 115BAC(2): no exemption u/s 10(13A), no set-off of house-property loss for self-occupied property, no Chapter VI-A deductions (other than 80CCD(2)/80JJAA, out of scope)",
+      "rebate_87a": {
+        "income_limit": 700000,
+        "max_rebate": 25000,
+        "marginal_relief": true,
+        "clause": "Section 87A (second proviso for section 115BAC(1A): total income up to Rs 7,00,000, rebate up to Rs 25,000; third proviso: marginal relief - tax cannot exceed income above Rs 7,00,000)"
+      },
+      "surcharge": [
+        {"above": 5000000, "rate": "0.10"},
+        {"above": 10000000, "rate": "0.15"},
+        {"above": 20000000, "rate": "0.25"}
+      ],
+      "surcharge_clause": "Finance (No. 2) Act, 2024, First Schedule, Part III - surcharge for section 115BAC capped at 25%, with marginal-relief provisos"
+    }
+  },
+
+  "exemptions": {
+    "hra": {
+      "metro_fraction": "0.50",
+      "non_metro_fraction": "0.40",
+      "rent_excess_over_salary_fraction": "0.10",
+      "metro_cities": ["Delhi", "Mumbai", "Kolkata", "Chennai"],
+      "clause": "Section 10(13A) read with Rule 2A: least of (a) HRA received, (b) rent paid minus 10% of salary, (c) 50% of salary (metro) or 40% (other)"
+    }
+  },
+
+  "house_property": {
+    "self_occupied_interest_cap": 200000,
+    "clause": "Section 24(b) second proviso (self-occupied: interest deduction capped at Rs 2,00,000); loss set off against salary u/s 71(3A)"
+  },
+
+  "deductions": {
+    "80c": {"cap": 150000, "clause": "Section 80C, aggregate limit u/s 80CCE (Rs 1,50,000)"},
+    "80ccd_1b": {"cap": 50000, "clause": "Section 80CCD(1B) (additional NPS, Rs 50,000)"},
+    "80d": {
+      "self_cap": 25000,
+      "self_cap_senior": 50000,
+      "parents_cap": 25000,
+      "parents_cap_senior": 50000,
+      "clause": "Section 80D(2)-(4): Rs 25,000 each for self/family and parents; Rs 50,000 where the insured person is a senior citizen"
+    },
+    "total_cap_clause": "Section 80A(2): Chapter VI-A deductions cannot exceed gross total income"
+  }
+}

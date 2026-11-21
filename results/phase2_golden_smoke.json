@@ -1,0 +1,740 @@
+{
+  "run_at_utc": "2026-11-21T10:40:04+00:00",
+  "unavailable": {},
+  "implementations": {
+    "rules": {
+      "run_at_utc": "2026-11-21T10:40:21+00:00",
+      "cases": [
+        {
+          "id": "G1_basic_12L",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 1150000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 1150000,
+              "tax_on_slabs": 157500,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 6300,
+              "total_tax": 163800
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 1125000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 1125000,
+              "tax_on_slabs": 68750,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 2750,
+              "total_tax": 71500
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_version": "1.0.0"
+          }
+        },
+        {
+          "id": "G2_new_rebate_exact_7L",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 725000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 725000,
+              "tax_on_slabs": 57500,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 2300,
+              "total_tax": 59800
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 700000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 700000,
+              "tax_on_slabs": 20000,
+              "rebate_87a": 20000,
+              "surcharge": 0,
+              "cess": 0,
+              "total_tax": 0
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_version": "1.0.0"
+          }
+        },
+        {
+          "id": "G3_new_87A_marginal_relief",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 735000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 735000,
+              "tax_on_slabs": 59500,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 2380,
+              "total_tax": 61880
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 710000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 710000,
+              "tax_on_slabs": 21000,
+              "rebate_87a": 11000,
+              "surcharge": 0,
+              "cess": 400,
+              "total_tax": 10400
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_version": "1.0.0"
+          }
+        },
+        {
+          "id": "G4_old_all_deductions",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 190000,
+              "standard_deduction": 50000,
+              "house_property_loss": 200000,
+              "gross_total_income": 560000,
+              "deduction_80c": 150000,
+              "deduction_80ccd_1b": 50000,
+              "deduction_80d": 55000,
+              "total_deductions": 255000,
+              "taxable_income": 305000,
+              "tax_on_slabs": 2750,
+              "rebate_87a": 2750,
+              "surcharge": 0,
+              "cess": 0,
+              "total_tax": 0
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 925000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 925000,
+              "tax_on_slabs": 42500,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 1700,
+              "total_tax": 44200
+            },
+            "recommended": "old"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_version": "1.0.0"
+          }
+        },
+        {
+          "id": "G5_surcharge_marginal_relief_50L",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 5035000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 5035000,
+              "tax_on_slabs": 1323000,
+              "rebate_87a": 0,
+              "surcharge": 24500,
+              "cess": 53900,
+              "total_tax": 1401400
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 5010000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 5010000,
+              "tax_on_slabs": 1193000,
+              "rebate_87a": 0,
+              "surcharge": 7000,
+              "cess": 48000,
+              "total_tax": 1248000
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_version": "1.0.0"
+          }
+        },
+        {
+          "id": "G6_super_senior_old",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 550000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 550000,
+              "tax_on_slabs": 10000,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 400,
+              "total_tax": 10400
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 525000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 525000,
+              "tax_on_slabs": 11250,
+              "rebate_87a": 11250,
+              "surcharge": 0,
+              "cess": 0,
+              "total_tax": 0
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_version": "1.0.0"
+          }
+        },
+        {
+          "id": "G7_rounding_288A_288B",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 750017,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 750020,
+              "tax_on_slabs": 62504,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 2500,
+              "total_tax": 65000
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 725017,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 725020,
+              "tax_on_slabs": 22502,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 900,
+              "total_tax": 23400
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_version": "1.0.0"
+          }
+        },
+        {
+          "id": "G8_surcharge_15pct_marginal_relief_1Cr",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 10035000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 10035000,
+              "tax_on_slabs": 2823000,
+              "rebate_87a": 0,
+              "surcharge": 305750,
+              "cess": 125150,
+              "total_tax": 3253900
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 10010000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 10010000,
+              "tax_on_slabs": 2693000,
+              "rebate_87a": 0,
+              "surcharge": 276000,
+              "cess": 118760,
+              "total_tax": 3087760
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_version": "1.0.0"
+          }
+        }
+      ],
+      "total_tax_exact": 8,
+      "n": 8
+    },
+    "compiled_rules": {
+      "run_at_utc": "2026-11-21T10:40:21+00:00",
+      "cases": [
+        {
+          "id": "G1_basic_12L",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 1150000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 1150000,
+              "tax_on_slabs": 157500,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 6300,
+              "total_tax": 163800
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 1125000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 1125000,
+              "tax_on_slabs": 68750,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 2750,
+              "total_tax": 71500
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_file": "fy2024_25_20261121T103115Z_reviewed.py",
+            "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+            "reviewer": "claude-code (AI-assisted review; human sign-off pending)"
+          }
+        },
+        {
+          "id": "G2_new_rebate_exact_7L",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 725000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 725000,
+              "tax_on_slabs": 57500,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 2300,
+              "total_tax": 59800
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 700000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 700000,
+              "tax_on_slabs": 20000,
+              "rebate_87a": 20000,
+              "surcharge": 0,
+              "cess": 0,
+              "total_tax": 0
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_file": "fy2024_25_20261121T103115Z_reviewed.py",
+            "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+            "reviewer": "claude-code (AI-assisted review; human sign-off pending)"
+          }
+        },
+        {
+          "id": "G3_new_87A_marginal_relief",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 735000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 735000,
+              "tax_on_slabs": 59500,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 2380,
+              "total_tax": 61880
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 710000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 710000,
+              "tax_on_slabs": 21000,
+              "rebate_87a": 11000,
+              "surcharge": 0,
+              "cess": 400,
+              "total_tax": 10400
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_file": "fy2024_25_20261121T103115Z_reviewed.py",
+            "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+            "reviewer": "claude-code (AI-assisted review; human sign-off pending)"
+          }
+        },
+        {
+          "id": "G4_old_all_deductions",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 190000,
+              "standard_deduction": 50000,
+              "house_property_loss": 200000,
+              "gross_total_income": 560000,
+              "deduction_80c": 150000,
+              "deduction_80ccd_1b": 50000,
+              "deduction_80d": 55000,
+              "total_deductions": 255000,
+              "taxable_income": 305000,
+              "tax_on_slabs": 2750,
+              "rebate_87a": 2750,
+              "surcharge": 0,
+              "cess": 0,
+              "total_tax": 0
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 925000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 925000,
+              "tax_on_slabs": 42500,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 1700,
+              "total_tax": 44200
+            },
+            "recommended": "old"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_file": "fy2024_25_20261121T103115Z_reviewed.py",
+            "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+            "reviewer": "claude-code (AI-assisted review; human sign-off pending)"
+          }
+        },
+        {
+          "id": "G5_surcharge_marginal_relief_50L",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 5035000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 5035000,
+              "tax_on_slabs": 1323000,
+              "rebate_87a": 0,
+              "surcharge": 24500,
+              "cess": 53900,
+              "total_tax": 1401400
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 5010000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 5010000,
+              "tax_on_slabs": 1193000,
+              "rebate_87a": 0,
+              "surcharge": 7000,
+              "cess": 48000,
+              "total_tax": 1248000
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_file": "fy2024_25_20261121T103115Z_reviewed.py",
+            "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+            "reviewer": "claude-code (AI-assisted review; human sign-off pending)"
+          }
+        },
+        {
+          "id": "G6_super_senior_old",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 550000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 550000,
+              "tax_on_slabs": 10000,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 400,
+              "total_tax": 10400
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 525000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 525000,
+              "tax_on_slabs": 11250,
+              "rebate_87a": 11250,
+              "surcharge": 0,
+              "cess": 0,
+              "total_tax": 0
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_file": "fy2024_25_20261121T103115Z_reviewed.py",
+            "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+            "reviewer": "claude-code (AI-assisted review; human sign-off pending)"
+          }
+        },
+        {
+          "id": "G7_rounding_288A_288B",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 750017,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 750020,
+              "tax_on_slabs": 62504,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 2500,
+              "total_tax": 65000
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 725017,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 725020,
+              "tax_on_slabs": 22502,
+              "rebate_87a": 0,
+              "surcharge": 0,
+              "cess": 900,
+              "total_tax": 23400
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_file": "fy2024_25_20261121T103115Z_reviewed.py",
+            "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+            "reviewer": "claude-code (AI-assisted review; human sign-off pending)"
+          }
+        },
+        {
+          "id": "G8_surcharge_15pct_marginal_relief_1Cr",
+          "mismatches": [],
+          "total_tax_exact": true,
+          "got": {
+            "old": {
+              "hra_exemption": 0,
+              "standard_deduction": 50000,
+              "house_property_loss": 0,
+              "gross_total_income": 10035000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 10035000,
+              "tax_on_slabs": 2823000,
+              "rebate_87a": 0,
+              "surcharge": 305750,
+              "cess": 125150,
+              "total_tax": 3253900
+            },
+            "new": {
+              "hra_exemption": 0,
+              "standard_deduction": 75000,
+              "house_property_loss": 0,
+              "gross_total_income": 10010000,
+              "deduction_80c": 0,
+              "deduction_80ccd_1b": 0,
+              "deduction_80d": 0,
+              "total_deductions": 0,
+              "taxable_income": 10010000,
+              "tax_on_slabs": 2693000,
+              "rebate_87a": 0,
+              "surcharge": 276000,
+              "cess": 118760,
+              "total_tax": 3087760
+            },
+            "recommended": "new"
+          },
+          "meta": {
+            "fy": "2024-25",
+            "rules_file": "fy2024_25_20261121T103115Z_reviewed.py",
+            "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+            "reviewer": "claude-code (AI-assisted review; human sign-off pending)"
+          }
+        }
+      ],
+      "total_tax_exact": 8,
+      "n": 8
+    }
+  }
+}

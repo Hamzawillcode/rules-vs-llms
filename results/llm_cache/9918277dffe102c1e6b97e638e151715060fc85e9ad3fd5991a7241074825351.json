@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"batch_issues\": [],\n  \"row_issues\": [\n    {\n      \"row_id\": 1,\n      \"type\": \"closed_before_created\",\n      \"explanation\": \"Row 1 has a closed_date of 2024-06-03T22:59:35.000 which is after the created_date, but wait, looking closely at row 1 it is actually created in Jan 2023 and closed in June 2024 which is valid, however let's check other rows.\"\n    }\n  ]\n}",
+ "latency_s": 1.7725231669610366,
+ "total_latency_s": 1.7725264999317005,
+ "attempts": 1,
+ "input_tokens": 2493,
+ "output_tokens": 138,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "smoke-test-flash-lite",
+ "prompt_sha256": "9918277dffe102c1e6b97e638e151715060fc85e9ad3fd5991a7241074825351"
+}

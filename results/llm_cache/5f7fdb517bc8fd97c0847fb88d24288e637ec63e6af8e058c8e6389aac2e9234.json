@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"batch_issues\": [],\n  \"row_issues\": [\n    {\n      \"row_id\": 971,\n      \"type\": \"resolution_status_contradiction\",\n      \"explanation\": \"Row 971 has status 'In Progress' but resolution_description states the Police Department responded and took action.\"\n    },\n    {\n      \"row_id\": 1104,\n      \"type\": \"complaint_descriptor_mismatch\",\n      \"explanation\": \"Row 1104 has complaint_type 'HEAT/HOT WATER' with descriptor 'Branch or Limb Has Fallen Down'.\"\n    },\n    {\n      \"row_id\": 1251,\n      \"type\": \"resolution_status_contradiction\",\n      \"explanation\": \"Row 1251 has status 'In Progress' but resolution_description states the Police Department responded and took action to fix the condition.\"\n    }\n  ]\n}",
+ "latency_s": 2.1737191668944433,
+ "total_latency_s": 6.091423166915774,
+ "attempts": 1,
+ "input_tokens": 7007,
+ "output_tokens": 215,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "hybrid-mixed-30",
+ "prompt_sha256": "5f7fdb517bc8fd97c0847fb88d24288e637ec63e6af8e058c8e6389aac2e9234"
+}

@@ -1,0 +1,8 @@
+WARNING:shared.gemini_client:Gemini attempt 1 failed (status=503); retrying in 2.1s
+WARNING:shared.gemini_client:Gemini attempt 1 failed (status=503); retrying in 2.5s
+rules 2024-25 {'n_cases': 275, 'total_tax_exact': 275, 'all_fields_exact': 275, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 40.25288010862741, 'traceability': 1.0}
+rules 2025-26 {'n_cases': 270, 'total_tax_exact': 270, 'all_fields_exact': 270, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 39.59922965064093, 'traceability': 1.0}
+compiled_rules 2024-25 {'n_cases': 275, 'total_tax_exact': 275, 'all_fields_exact': 179, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 29.537425461140547, 'traceability': 1.0}
+compiled_rules 2025-26 {'n_cases': 270, 'total_tax_exact': 270, 'all_fields_exact': 156, 'deterministic_10x': '20/20 inputs', 'latency_us_per_request': 18.997684862740613, 'traceability': 1.0}
+parser 46 / 50 guessed_when_should_ask: 0 {'english': '9/10', 'formal': '2/2', 'informal': '2/3', 'hinglish': '8/10', 'incomplete': '10/10', 'contradictory': '8/8', 'tricky': '7/7'}
+wrote /Users/hamzarouf/rules-vs-llms/results/project_a_metrics.json

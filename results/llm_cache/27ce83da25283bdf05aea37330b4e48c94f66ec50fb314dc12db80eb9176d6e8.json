@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [{\"type\": \"renamed_or_dropped_column\", \"explanation\": \"The column 'Borough Name' is non-standard; it should be 'borough'.\"}], \"row_issues\": []}",
+ "latency_s": 57.13233425002545,
+ "total_latency_s": 76.17824087501504,
+ "attempts": 2,
+ "input_tokens": 6778,
+ "output_tokens": 48,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "renamed_or_dropped_column-0",
+ "prompt_sha256": "27ce83da25283bdf05aea37330b4e48c94f66ec50fb314dc12db80eb9176d6e8"
+}

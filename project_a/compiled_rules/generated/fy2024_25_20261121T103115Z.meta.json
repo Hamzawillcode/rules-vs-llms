@@ -1,0 +1,21 @@
+{
+  "fy": "2024-25",
+  "model": "gemini-2.5-flash",
+  "generated_at_utc": "20261121T103115Z",
+  "provisions_file": "fy2024_25.md",
+  "provisions_sha256": "334370da0fb8cf2f76104b23b6360843a92c87457ea5fadec96b469f98c49e5b",
+  "code_sha256": "8fe3583721295f9321159b0183e0d6d9adfcfd71580af604ef07d80c98ceec4e",
+  "latency_s": 96.95473058288917,
+  "input_tokens": 2440,
+  "output_tokens": 6959,
+  "thinking_tokens": 17593,
+  "est_cost_usd": 0.062112,
+  "model_assumptions": [
+    "For House Rent Allowance (HRA) exemption calculation, 'salary' for Rule 2A is assumed to be only 'basic_salary' as 'dearness allowance' is not provided separately in the input and its inclusion is conditional on forming part of retirement benefits, which is not specified.",
+    "The output key 'house_property_loss' refers to the amount of house property loss that is set off against salary income, as per Section 71(3A), up to the maximum allowed limit."
+  ],
+  "static_check": {
+    "ok": true,
+    "problems": []
+  }
+}

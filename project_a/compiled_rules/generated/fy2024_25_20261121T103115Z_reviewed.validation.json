@@ -1,0 +1,42 @@
+{
+  "static_ok": true,
+  "static_problems": [],
+  "cases": [
+    {
+      "id": "G1_basic_12L",
+      "mismatches": []
+    },
+    {
+      "id": "G2_new_rebate_exact_7L",
+      "mismatches": []
+    },
+    {
+      "id": "G3_new_87A_marginal_relief",
+      "mismatches": []
+    },
+    {
+      "id": "G4_old_all_deductions",
+      "mismatches": []
+    },
+    {
+      "id": "G5_surcharge_marginal_relief_50L",
+      "mismatches": []
+    },
+    {
+      "id": "G6_super_senior_old",
+      "mismatches": []
+    },
+    {
+      "id": "G7_rounding_288A_288B",
+      "mismatches": []
+    },
+    {
+      "id": "G8_surcharge_15pct_marginal_relief_1Cr",
+      "mismatches": []
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "errors": 0,
+  "ok": true
+}

@@ -1,0 +1,34 @@
+{
+  "source": "https://data.cityofnewyork.us/resource/erm2-nwe9 (NYC Open Data, Socrata)",
+  "downloaded_at_utc": "2026-11-21T09:55:41+00:00",
+  "date_range": {
+    "start_inclusive": "2023-01-01",
+    "end_exclusive": "2024-01-01"
+  },
+  "partial_sample": false,
+  "days_requested": 365,
+  "expected_rows_from_server": 3224723,
+  "rows": 3224723,
+  "unique_keys": 3224723,
+  "created_min": "2023-01-01 00:00:00",
+  "created_max": "2023-12-31 23:59:42",
+  "unparseable_created_date": 0,
+  "columns": [
+    "unique_key",
+    "created_date",
+    "closed_date",
+    "agency",
+    "complaint_type",
+    "descriptor",
+    "incident_zip",
+    "borough",
+    "latitude",
+    "longitude",
+    "status",
+    "resolution_description"
+  ],
+  "complete_and_verified": true,
+  "failed_days": [],
+  "missing_days": [],
+  "download_seconds": 423.7
+}

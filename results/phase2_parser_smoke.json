@@ -1,0 +1,336 @@
+{
+  "brief_example": {
+    "text": "My annual salary is 18 lakh. I pay 25,000 rent every month, have 1.5 lakh in 80C investments and 50,000 in NPS.",
+    "status": "needs_clarification",
+    "values": {
+      "gross_salary": 1800000,
+      "rent_paid": 300000,
+      "section_80c": 150000,
+      "section_80ccd_1b": 50000
+    },
+    "questions": [
+      "What is your age? (It changes the old-regime slabs and the 80D limit.)",
+      "Does your salary include HRA? If yes, how much HRA do you receive per year?",
+      "What is your basic salary (plus DA) per year? It is needed for the HRA exemption.",
+      "Which city do you rent in? (Delhi, Mumbai, Kolkata and Chennai get a higher HRA limit.)"
+    ],
+    "assumptions": [
+      "80C investments of Rs 150,000 read as an annual amount",
+      "own NPS contribution (80CCD(1B)) of Rs 50,000 read as an annual amount"
+    ],
+    "warnings": [],
+    "tax_input": null,
+    "meta": {
+      "latency_s": 2.1175556250382215,
+      "input_tokens": 560,
+      "output_tokens": 180,
+      "thinking_tokens": 0,
+      "est_cost_usd": 0.000618,
+      "model": "gemini-2.5-flash",
+      "extraction": {
+        "facts": [
+          {
+            "field": "gross_salary",
+            "number": 1800000,
+            "period": "annual",
+            "evidence": "My annual salary is 18 lakh"
+          },
+          {
+            "field": "rent_paid",
+            "number": 25000,
+            "period": "monthly",
+            "evidence": "I pay 25,000 rent every month"
+          },
+          {
+            "field": "section_80c",
+            "number": 150000,
+            "period": "unspecified",
+            "evidence": "1.5 lakh in 80C investments"
+          },
+          {
+            "field": "section_80ccd_1b",
+            "number": 50000,
+            "period": "unspecified",
+            "evidence": "50,000 in NPS"
+          }
+        ],
+        "unquantified_mentions": []
+      }
+    }
+  },
+  "complete_english": {
+    "text": "I'm 34 and work in Bengaluru. Gross salary 24 LPA, basic is 10 lakh a year and HRA 4 lakh a year. Rent is 30k per month. PPF + ELSS 1.5L, mediclaim for me 20k, for my parents (both above 60) 45k. No home loan.",
+    "status": "complete",
+    "values": {
+      "age": 34,
+      "metro_city": false,
+      "city": "Bengaluru",
+      "gross_salary": 2400000,
+      "basic_salary": 1000000,
+      "hra_received": 400000,
+      "rent_paid": 360000,
+      "section_80c": 150000,
+      "health_insurance_self": 20000,
+      "health_insurance_parents": 45000,
+      "parents_senior_citizen": true
+    },
+    "questions": [],
+    "assumptions": [
+      "80C investments of Rs 150,000 read as an annual amount",
+      "health-insurance premium for yourself/family of Rs 20,000 read as an annual amount",
+      "health-insurance premium for your parents of Rs 45,000 read as an annual amount",
+      "Not mentioned, so treated as not claimed (Rs 0): own NPS contribution (80CCD(1B)), home-loan interest"
+    ],
+    "warnings": [],
+    "tax_input": {
+      "gross_salary": 2400000,
+      "age_category": "below_60",
+      "basic_salary": 1000000,
+      "hra_received": 400000,
+      "rent_paid": 360000,
+      "metro_city": false,
+      "section_80c": 150000,
+      "section_80ccd_1b": 0,
+      "health_insurance_self": 20000,
+      "health_insurance_parents": 45000,
+      "parents_senior_citizen": true,
+      "home_loan_interest": 0
+    },
+    "meta": {
+      "latency_s": 2.3414519579382613,
+      "input_tokens": 599,
+      "output_tokens": 387,
+      "thinking_tokens": 0,
+      "est_cost_usd": 0.0011472000000000001,
+      "model": "gemini-2.5-flash",
+      "extraction": {
+        "facts": [
+          {
+            "field": "age",
+            "number": 34,
+            "period": "not_applicable",
+            "evidence": "I'm 34"
+          },
+          {
+            "field": "city",
+            "text": "Bengaluru",
+            "period": "not_applicable",
+            "evidence": "Bengaluru"
+          },
+          {
+            "field": "gross_salary",
+            "number": 2400000,
+            "period": "annual",
+            "evidence": "Gross salary 24 LPA"
+          },
+          {
+            "field": "basic_salary",
+            "number": 1000000,
+            "period": "annual",
+            "evidence": "basic is 10 lakh a year"
+          },
+          {
+            "field": "hra_received",
+            "number": 400000,
+            "period": "annual",
+            "evidence": "HRA 4 lakh a year"
+          },
+          {
+            "field": "rent_paid",
+            "number": 30000,
+            "period": "monthly",
+            "evidence": "Rent is 30k per month"
+          },
+          {
+            "field": "section_80c",
+            "number": 150000,
+            "period": "unspecified",
+            "evidence": "PPF + ELSS 1.5L"
+          },
+          {
+            "field": "health_insurance_self",
+            "number": 20000,
+            "period": "unspecified",
+            "evidence": "mediclaim for me 20k"
+          },
+          {
+            "field": "health_insurance_parents",
+            "number": 45000,
+            "period": "unspecified",
+            "evidence": "for my parents (both above 60) 45k"
+          },
+          {
+            "field": "parents_senior_citizen",
+            "flag": true,
+            "period": "not_applicable",
+            "evidence": "both above 60"
+          }
+        ],
+        "unquantified_mentions": []
+      }
+    }
+  },
+  "hinglish": {
+    "text": "Bhai meri salary 1.2 lakh mahine ki hai, umar 29 saal. 80C mein dedh lakh dala hai, aur NPS mein 50 hazaar. Ghar ka kiraya nahi deta, parents ke saath rehta hoon.",
+    "status": "complete",
+    "values": {
+      "gross_salary": 1440000,
+      "age": 29,
+      "section_80c": 150000,
+      "section_80ccd_1b": 50000,
+      "rent_paid": 0
+    },
+    "questions": [],
+    "assumptions": [
+      "80C investments of Rs 150,000 read as an annual amount",
+      "own NPS contribution (80CCD(1B)) of Rs 50,000 read as an annual amount",
+      "Not mentioned, so treated as not claimed (Rs 0): basic salary (plus DA), HRA received, health-insurance premium for yourself/family, health-insurance premium for your parents, home-loan interest"
+    ],
+    "warnings": [],
+    "tax_input": {
+      "gross_salary": 1440000,
+      "age_category": "below_60",
+      "basic_salary": 0,
+      "hra_received": 0,
+      "rent_paid": 0,
+      "metro_city": false,
+      "section_80c": 150000,
+      "section_80ccd_1b": 50000,
+      "health_insurance_self": 0,
+      "health_insurance_parents": 0,
+      "parents_senior_citizen": false,
+      "home_loan_interest": 0
+    },
+    "meta": {
+      "latency_s": 1.9479381249984726,
+      "input_tokens": 572,
+      "output_tokens": 282,
+      "thinking_tokens": 0,
+      "est_cost_usd": 0.0008766000000000001,
+      "model": "gemini-2.5-flash",
+      "extraction": {
+        "facts": [
+          {
+            "field": "gross_salary",
+            "number": 120000,
+            "period": "monthly",
+            "evidence": "1.2 lakh mahine ki hai"
+          },
+          {
+            "field": "age",
+            "number": 29,
+            "period": "not_applicable",
+            "evidence": "umar 29 saal"
+          },
+          {
+            "field": "section_80c",
+            "number": 150000,
+            "period": "unspecified",
+            "evidence": "80C mein dedh lakh dala hai"
+          },
+          {
+            "field": "section_80ccd_1b",
+            "number": 50000,
+            "period": "unspecified",
+            "evidence": "NPS mein 50 hazaar"
+          },
+          {
+            "field": "rent_paid",
+            "number": 0,
+            "period": "unspecified",
+            "evidence": "Ghar ka kiraya nahi deta"
+          }
+        ],
+        "unquantified_mentions": []
+      }
+    }
+  },
+  "contradictory": {
+    "text": "I earn 15 lakh per annum. My age is 45. Actually after the hike my CTC is 17 lakh. I invested 1 lakh in ELSS.",
+    "status": "needs_clarification",
+    "values": {
+      "age": 45,
+      "section_80c": 100000
+    },
+    "questions": [
+      "Your description gives different values for total annual salary ('15 lakh per annum' vs 'my CTC is 17 lakh'). Which one is correct?"
+    ],
+    "assumptions": [
+      "80C investments of Rs 100,000 read as an annual amount"
+    ],
+    "warnings": [],
+    "tax_input": null,
+    "meta": {
+      "latency_s": 2.1696704579517245,
+      "input_tokens": 552,
+      "output_tokens": 157,
+      "thinking_tokens": 0,
+      "est_cost_usd": 0.0005581000000000001,
+      "model": "gemini-2.5-flash",
+      "extraction": {
+        "facts": [
+          {
+            "field": "gross_salary",
+            "number": 1500000,
+            "period": "annual",
+            "evidence": "15 lakh per annum"
+          },
+          {
+            "field": "age",
+            "number": 45,
+            "period": "not_applicable",
+            "evidence": "age is 45"
+          },
+          {
+            "field": "gross_salary",
+            "number": 1700000,
+            "period": "annual",
+            "evidence": "my CTC is 17 lakh"
+          },
+          {
+            "field": "section_80c",
+            "number": 100000,
+            "period": "unspecified",
+            "evidence": "1 lakh in ELSS"
+          }
+        ],
+        "unquantified_mentions": []
+      }
+    }
+  },
+  "incomplete": {
+    "text": "What's my tax? I have a home loan and some insurance too.",
+    "status": "needs_clarification",
+    "values": {},
+    "questions": [
+      "You mentioned your home-loan interest ('home loan'). How much is it per year?",
+      "You mentioned your health-insurance premium for yourself/family ('insurance'). How much is it per year?",
+      "What is your age? (It changes the old-regime slabs and the 80D limit.)",
+      "What is your total annual salary (gross, before tax)?"
+    ],
+    "assumptions": [],
+    "warnings": [],
+    "tax_input": null,
+    "meta": {
+      "latency_s": 1.5708017920842394,
+      "input_tokens": 531,
+      "output_tokens": 46,
+      "thinking_tokens": 0,
+      "est_cost_usd": 0.00027429999999999995,
+      "model": "gemini-2.5-flash",
+      "extraction": {
+        "facts": [],
+        "unquantified_mentions": [
+          {
+            "field": "home_loan_interest",
+            "evidence": "home loan"
+          },
+          {
+            "field": "health_insurance_self",
+            "evidence": "insurance"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "text": "{\n  \"facts\": [\n    {\n      \"field\": \"age\",\n      \"number\": 28,\n      \"period\": \"not_applicable\",\n      \"evidence\": \"28\"\n    },\n    {\n      \"field\": \"gross_salary\",\n      \"number\": 75000,\n      \"period\": \"monthly\",\n      \"combine\": \"single\",\n      \"evidence\": \"75,000 per month\"\n    }\n  ],\n  \"unquantified_mentions\": []\n}",
+ "latency_s": 1.3640281249536201,
+ "total_latency_s": 10.054597165901214,
+ "attempts": 2,
+ "input_tokens": 605,
+ "output_tokens": 124,
+ "thinking_tokens": 0,
+ "purpose": "project_a",
+ "tag": "",
+ "prompt_sha256": "47e892cc316878c7551d27d4dc2386d59b61435f4c0796cdbc341d3e1264e559"
+}

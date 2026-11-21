@@ -1,0 +1,18 @@
+{
+  "2024-25": {
+    "file": "fy2024_25_20261121T103115Z_reviewed.py",
+    "sha256": "a717e6813880a22cea6477290f02a604f5dfdca042bc49df66f26f6c1524bb35",
+    "reviewer": "claude-code (AI-assisted review; human sign-off pending)",
+    "notes": "Raw generation failed G5/G8: surcharge marginal-relief cap used the band rate AT the threshold ('>=') instead of the previous band ('>'). Fixed 4 comparisons (see REVIEW FIX). 8/8 golden cases pass; differential test vs hand-coded engine: 0/6000 total_tax disagreements, +-1 rupee intermediate rounding differences, standard deduction capped at gross (not post-HRA) salary - tax-neutral.",
+    "approved_at_utc": "2026-11-21T10:32:13+00:00",
+    "golden_cases_passed": 8
+  },
+  "2025-26": {
+    "file": "fy2025_26_20261121T114228Z_reviewed.py",
+    "sha256": "00af15eaa2a03a528732f7594aa16c35b60e921dd88aff70cf9376c7ee403635",
+    "reviewer": "claude-code (AI-assisted review; human sign-off pending)",
+    "notes": "Raw gemini-3.1-flash-lite module: surcharge hard-coded to 0, round_ten rounded to rupee not ten (Decimal('10') exponent 0), floats instead of Decimal, empty clauses. Raw: 4/6 golden, 106/270 suite total_tax. Reviewed: added surcharge+marginal relief, fixed 288A/288B rounding, added clauses -> 6/6 golden, 270/270 suite total_tax (intermediate fields +-1 from float truncation).",
+    "approved_at_utc": "2026-11-21T11:43:57+00:00",
+    "golden_cases_passed": 6
+  }
+}

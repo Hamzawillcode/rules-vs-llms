@@ -1,0 +1,72 @@
+{
+  "static_ok": true,
+  "static_problems": [],
+  "cases": [
+    {
+      "id": "H1_new_rebate_exact_12L",
+      "mismatches": []
+    },
+    {
+      "id": "H2_new_87A_marginal_relief",
+      "mismatches": []
+    },
+    {
+      "id": "H3_new_25L_all_slabs",
+      "mismatches": []
+    },
+    {
+      "id": "H4_old_regime_unchanged_G4",
+      "mismatches": []
+    },
+    {
+      "id": "H5_old_surcharge_unchanged_G5",
+      "mismatches": [
+        {
+          "regime": "old",
+          "field": "surcharge",
+          "expected": 24500,
+          "got": 0
+        },
+        {
+          "regime": "old",
+          "field": "cess",
+          "expected": 53900,
+          "got": 52920
+        },
+        {
+          "regime": "old",
+          "field": "total_tax",
+          "expected": 1401400,
+          "got": 1375920
+        }
+      ]
+    },
+    {
+      "id": "H6_new_surcharge_marginal_relief_50L",
+      "mismatches": [
+        {
+          "regime": "new",
+          "field": "surcharge",
+          "expected": 7000,
+          "got": 0
+        },
+        {
+          "regime": "new",
+          "field": "cess",
+          "expected": 43600,
+          "got": 43320
+        },
+        {
+          "regime": "new",
+          "field": "total_tax",
+          "expected": 1133600,
+          "got": 1126320
+        }
+      ]
+    }
+  ],
+  "passed": 4,
+  "failed": 2,
+  "errors": 0,
+  "ok": false
+}

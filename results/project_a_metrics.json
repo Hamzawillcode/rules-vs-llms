@@ -1,0 +1,2276 @@
+{
+ "rules": {
+  "2024-25": {
+   "implementation": "rules",
+   "fy": "2024-25",
+   "n_cases": 275,
+   "total_tax_exact": 275,
+   "all_fields_exact": 275,
+   "failures": [],
+   "by_category": {
+    "hand-worked golden": "8/8",
+    "new slab boundary": "15/15",
+    "old slab boundary": "36/36",
+    "87A new regime": "11/11",
+    "87A old regime": "6/6",
+    "surcharge / marginal relief": "56/56",
+    "HRA": "10/10",
+    "80C cap": "4/4",
+    "80CCD(1B) cap": "3/3",
+    "80D self": "8/8",
+    "80D parents": "5/5",
+    "home-loan interest": "3/3",
+    "VI-A capped at GTI": "2/2",
+    "standard deduction cap": "4/4",
+    "rounding 288A/288B": "4/4",
+    "random profile": "100/100"
+   },
+   "deterministic_10x": "20/20 inputs",
+   "latency_us_per_request": 42.59606188332492,
+   "llm_calls_per_request": 0,
+   "cost_per_1000_usd": 0.0,
+   "traceability": 1.0
+  },
+  "2025-26": {
+   "implementation": "rules",
+   "fy": "2025-26",
+   "n_cases": 270,
+   "total_tax_exact": 270,
+   "all_fields_exact": 270,
+   "failures": [],
+   "by_category": {
+    "new slab boundary": "18/18",
+    "old slab boundary": "36/36",
+    "87A new regime": "11/11",
+    "87A old regime": "6/6",
+    "surcharge / marginal relief": "56/56",
+    "HRA": "10/10",
+    "80C cap": "4/4",
+    "80CCD(1B) cap": "3/3",
+    "80D self": "8/8",
+    "80D parents": "5/5",
+    "home-loan interest": "3/3",
+    "VI-A capped at GTI": "2/2",
+    "standard deduction cap": "4/4",
+    "rounding 288A/288B": "4/4",
+    "random profile": "100/100"
+   },
+   "deterministic_10x": "20/20 inputs",
+   "latency_us_per_request": 41.153240966162194,
+   "llm_calls_per_request": 0,
+   "cost_per_1000_usd": 0.0,
+   "traceability": 1.0
+  }
+ },
+ "compiled_rules": {
+  "2024-25": {
+   "implementation": "compiled_rules",
+   "fy": "2024-25",
+   "n_cases": 275,
+   "total_tax_exact": 275,
+   "all_fields_exact": 179,
+   "failures": [
+    {
+     "id": "2024-25:new_slab_300000_-10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:new_slab_300000_+10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a",
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:new_slab_700000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:new_slab_1000000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.cess"
+     ]
+    },
+    {
+     "id": "2024-25:new_slab_1000000_+10",
+     "mismatches": [
+      "new.tax_on_slabs"
+     ]
+    },
+    {
+     "id": "2024-25:new_slab_1200000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.tax_on_slabs",
+      "new.cess"
+     ]
+    },
+    {
+     "id": "2024-25:new_slab_1500000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.cess"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_below_60_250000_+10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_below_60_300000_-10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_below_60_300000_+10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_below_60_500000_-10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a",
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_below_60_500000_+10",
+     "mismatches": [
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_below_60_1000000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.cess"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_60_to_79_300000_+10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_60_to_79_500000_-10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a",
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_60_to_79_500000_+10",
+     "mismatches": [
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_60_to_79_1000000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.cess"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_80_plus_500000_-10",
+     "mismatches": [
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_80_plus_500000_+10",
+     "mismatches": [
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2024-25:old_slab_80_plus_1000000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.cess"
+     ]
+    }
+   ],
+   "by_category": {
+    "hand-worked golden": "8/8",
+    "new slab boundary": "15/15",
+    "old slab boundary": "36/36",
+    "87A new regime": "11/11",
+    "87A old regime": "6/6",
+    "surcharge / marginal relief": "56/56",
+    "HRA": "10/10",
+    "80C cap": "4/4",
+    "80CCD(1B) cap": "3/3",
+    "80D self": "8/8",
+    "80D parents": "5/5",
+    "home-loan interest": "3/3",
+    "VI-A capped at GTI": "2/2",
+    "standard deduction cap": "4/4",
+    "rounding 288A/288B": "4/4",
+    "random profile": "100/100"
+   },
+   "deterministic_10x": "20/20 inputs",
+   "latency_us_per_request": 29.537425461140547,
+   "llm_calls_per_request": 0,
+   "cost_per_1000_usd": 0.0,
+   "traceability": 1.0
+  },
+  "2025-26": {
+   "implementation": "compiled_rules",
+   "fy": "2025-26",
+   "n_cases": 270,
+   "total_tax_exact": 270,
+   "all_fields_exact": 156,
+   "failures": [
+    {
+     "id": "2025-26:new_slab_400000_-10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:new_slab_400000_+10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a",
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:new_slab_800000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:new_slab_1200000_-10",
+     "mismatches": [
+      "old.cess"
+     ]
+    },
+    {
+     "id": "2025-26:new_slab_1200000_+10",
+     "mismatches": [
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:new_slab_1600000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.tax_on_slabs",
+      "new.cess"
+     ]
+    },
+    {
+     "id": "2025-26:new_slab_2000000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.cess"
+     ]
+    },
+    {
+     "id": "2025-26:new_slab_2000000_+10",
+     "mismatches": [
+      "new.tax_on_slabs"
+     ]
+    },
+    {
+     "id": "2025-26:new_slab_2400000_-10",
+     "mismatches": [
+      "old.cess",
+      "new.tax_on_slabs",
+      "new.cess"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_below_60_250000_+10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_below_60_300000_-10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_below_60_300000_+10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_below_60_500000_-10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a",
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_below_60_500000_+10",
+     "mismatches": [
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_below_60_1000000_-10",
+     "mismatches": [
+      "old.cess"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_60_to_79_300000_+10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_60_to_79_500000_-10",
+     "mismatches": [
+      "old.tax_on_slabs",
+      "old.rebate_87a",
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_60_to_79_500000_+10",
+     "mismatches": [
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_60_to_79_1000000_-10",
+     "mismatches": [
+      "old.cess"
+     ]
+    },
+    {
+     "id": "2025-26:old_slab_80_plus_500000_-10",
+     "mismatches": [
+      "new.tax_on_slabs",
+      "new.rebate_87a"
+     ]
+    }
+   ],
+   "by_category": {
+    "new slab boundary": "18/18",
+    "old slab boundary": "36/36",
+    "87A new regime": "11/11",
+    "87A old regime": "6/6",
+    "surcharge / marginal relief": "56/56",
+    "HRA": "10/10",
+    "80C cap": "4/4",
+    "80CCD(1B) cap": "3/3",
+    "80D self": "8/8",
+    "80D parents": "5/5",
+    "home-loan interest": "3/3",
+    "VI-A capped at GTI": "2/2",
+    "standard deduction cap": "4/4",
+    "rounding 288A/288B": "4/4",
+    "random profile": "100/100"
+   },
+   "deterministic_10x": "20/20 inputs",
+   "latency_us_per_request": 18.997684862740613,
+   "llm_calls_per_request": 0,
+   "cost_per_1000_usd": 0.0,
+   "traceability": 1.0
+  }
+ },
+ "parser": {
+  "implementation": "parser",
+  "n": 50,
+  "correct": 48,
+  "batch_size": 10,
+  "status_accuracy": 0.98,
+  "guessed_when_should_ask": 0,
+  "asked_when_complete": 1,
+  "by_style": {
+   "english": "9/10",
+   "formal": "2/2",
+   "informal": "3/3",
+   "hinglish": "9/10",
+   "incomplete": "10/10",
+   "contradictory": "8/8",
+   "tricky": "7/7"
+  },
+  "single_call_latency_s": [
+   1.3795812079915777,
+   11.298433999996632,
+   1.3640281249536201
+  ],
+  "rows": [
+   {
+    "id": "D01",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1200000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D02",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 2500000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 50000,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D03",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 900000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D04",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1800000,
+     "age_category": "below_60",
+     "basic_salary": 900000,
+     "hra_received": 360000,
+     "rent_paid": 480000,
+     "metro_city": true,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D05",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 900000,
+     "age_category": "60_to_79",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 40000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D06",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 12000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 240000
+    }
+   },
+   {
+    "id": "D07",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "needs_clarification",
+    "questions": [
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [
+     "gross_salary: evidence 'salary of 6 lakh per year' not found in the text - fact discarded"
+    ],
+    "correct": false,
+    "got": null
+   },
+   {
+    "id": "D08",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 3000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 25000,
+     "health_insurance_parents": 45000,
+     "parents_senior_citizen": true,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D09",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 5500000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D10",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1400000,
+     "age_category": "below_60",
+     "basic_salary": 700000,
+     "hra_received": 280000,
+     "rent_paid": 240000,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D11",
+    "style": "formal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 2250000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 140000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 18000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D12",
+    "style": "formal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1500000,
+     "age_category": "60_to_79",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 55000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D13",
+    "style": "informal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1050000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D14",
+    "style": "informal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 720000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D15",
+    "style": "informal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 800000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 50000,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D16",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1800000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D17",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 2000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D18",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 600000,
+     "age_category": "60_to_79",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 30000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D19",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1600000,
+     "age_category": "below_60",
+     "basic_salary": 800000,
+     "hra_received": 320000,
+     "rent_paid": 300000,
+     "metro_city": true,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D20",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 900000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D21",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 3500000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 50000,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 200000
+    }
+   },
+   {
+    "id": "D22",
+    "style": "hinglish",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Is your total annual salary of Rs 1,200,000 per month or per year?",
+     "What is your age? (It changes the old-regime slabs and the 80D limit.)",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D23",
+    "style": "hinglish",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Does your salary include HRA? If yes, how much HRA do you receive per year?",
+     "What is your basic salary (plus DA) per year? It is needed for the HRA exemption.",
+     "Which city do you rent in? (Delhi, Mumbai, Kolkata and Chennai get a higher HRA limit.)"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D24",
+    "style": "hinglish",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Is either of your parents 60 or older? (It raises the 80D limit for parents to Rs 50,000.)"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D25",
+    "style": "hinglish",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Is your total annual salary of Rs 800,000 per month or per year?"
+    ],
+    "warnings": [],
+    "correct": false,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D26",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your home-loan interest ('home loan'). How much is it per year?",
+     "You mentioned your health-insurance premium for yourself/family ('some insurance'). How much is it per year?",
+     "What is your age? (It changes the old-regime slabs and the 80D limit.)",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D27",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your rent paid ('pay rent'). How much is it per year?",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D28",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Is your total annual salary of Rs 90,000 per month or per year?",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D29",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your 80C investments ('invest in PPF'). How much is it per year?",
+     "What is your age? (It changes the old-regime slabs and the 80D limit.)"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D30",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You said you are a senior citizen. Are you between 60 and 79, or 80 or older?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D31",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Does your salary include HRA? If yes, how much HRA do you receive per year?",
+     "What is your basic salary (plus DA) per year? It is needed for the HRA exemption."
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D32",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your health-insurance premium for your parents ('pay health insurance for my parents'). How much is it per year?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D33",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "What is your age? (It changes the old-regime slabs and the 80D limit.)",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D34",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You receive HRA. Do you pay rent? If yes, how much per year?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D35",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your home-loan interest ('home loan EMI is 40k a month'). How much is it per year?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D36",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for total annual salary ('15 lakh per annum' vs 'CTC is 17 lakh'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D37",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for age ('I am 35' vs 'turned 61'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D38",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for total annual salary ('monthly salary is 1 lakh' vs '15 lakh a year'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D39",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "The figures do not add up: basic_salary cannot exceed gross_salary. Could you check them?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D40",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for 80C investments ('1.5 lakh in 80C' vs '1.2 lakh in PPF'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D41",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for metro_city ('Mumbai' vs 'Pune'). Which one is correct?",
+     "Your description gives different values for city ('Mumbai' vs 'Pune'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D42",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for own NPS contribution (80CCD(1B)) ('My own NPS contribution is 50,000' vs 'it is 80,000'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D43",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "The figures do not add up: hra_received cannot exceed gross_salary. Could you check them?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D44",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 12000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D45",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 750000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 50000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D46",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D47",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 25000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 50000,
+     "health_insurance_self": 25000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D48",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1500000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D49",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1200000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 24000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D50",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 4000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 30000,
+     "health_insurance_parents": 60000,
+     "parents_senior_citizen": true,
+     "home_loan_interest": 180000
+    }
+   }
+  ]
+ },
+ "parser_v1": {
+  "implementation": "parser",
+  "n": 50,
+  "correct": 46,
+  "batch_size": 10,
+  "status_accuracy": 0.94,
+  "guessed_when_should_ask": 0,
+  "asked_when_complete": 3,
+  "by_style": {
+   "english": "9/10",
+   "formal": "2/2",
+   "informal": "2/3",
+   "hinglish": "8/10",
+   "incomplete": "10/10",
+   "contradictory": "8/8",
+   "tricky": "7/7"
+  },
+  "single_call_latency_s": [
+   1.3795812079915777,
+   11.298433999996632,
+   1.3640281249536201
+  ],
+  "rows": [
+   {
+    "id": "D01",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1200000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D02",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 2500000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 50000,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D03",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 900000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D04",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1800000,
+     "age_category": "below_60",
+     "basic_salary": 900000,
+     "hra_received": 360000,
+     "rent_paid": 480000,
+     "metro_city": true,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D05",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 900000,
+     "age_category": "60_to_79",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 40000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D06",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 12000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 240000
+    }
+   },
+   {
+    "id": "D07",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "needs_clarification",
+    "questions": [
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [
+     "gross_salary: evidence 'salary of 6 lakh per year' not found in the text - fact discarded"
+    ],
+    "correct": false,
+    "got": null
+   },
+   {
+    "id": "D08",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 3000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 25000,
+     "health_insurance_parents": 45000,
+     "parents_senior_citizen": true,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D09",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 5500000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D10",
+    "style": "english",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1400000,
+     "age_category": "below_60",
+     "basic_salary": 700000,
+     "hra_received": 280000,
+     "rent_paid": 240000,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D11",
+    "style": "formal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 2250000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 140000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 18000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D12",
+    "style": "formal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1500000,
+     "age_category": "60_to_79",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 55000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D13",
+    "style": "informal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1050000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D14",
+    "style": "informal",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 720000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D15",
+    "style": "informal",
+    "expected_status": "complete",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your rent paid ('no rent'). How much is it per year?",
+     "You mentioned your home-loan interest ('no loan'). How much is it per year?"
+    ],
+    "warnings": [],
+    "correct": false,
+    "got": null
+   },
+   {
+    "id": "D16",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1800000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D17",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 2000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D18",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 600000,
+     "age_category": "60_to_79",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 30000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D19",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1600000,
+     "age_category": "below_60",
+     "basic_salary": 800000,
+     "hra_received": 320000,
+     "rent_paid": 300000,
+     "metro_city": true,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D20",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your rent paid ('Ghar ka kiraya nahi deta'). How much is it per year?"
+    ],
+    "warnings": [],
+    "correct": false,
+    "got": null
+   },
+   {
+    "id": "D21",
+    "style": "hinglish",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 3500000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 150000,
+     "section_80ccd_1b": 50000,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 200000
+    }
+   },
+   {
+    "id": "D22",
+    "style": "hinglish",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Is your total annual salary of Rs 1,200,000 per month or per year?",
+     "What is your age? (It changes the old-regime slabs and the 80D limit.)",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D23",
+    "style": "hinglish",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Does your salary include HRA? If yes, how much HRA do you receive per year?",
+     "What is your basic salary (plus DA) per year? It is needed for the HRA exemption.",
+     "Which city do you rent in? (Delhi, Mumbai, Kolkata and Chennai get a higher HRA limit.)"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D24",
+    "style": "hinglish",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Is either of your parents 60 or older? (It raises the 80D limit for parents to Rs 50,000.)"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D25",
+    "style": "hinglish",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Is your total annual salary of Rs 800,000 per month or per year?"
+    ],
+    "warnings": [],
+    "correct": false,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D26",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your home-loan interest ('home loan'). How much is it per year?",
+     "You mentioned your health-insurance premium for yourself/family ('some insurance'). How much is it per year?",
+     "What is your age? (It changes the old-regime slabs and the 80D limit.)",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D27",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your rent paid ('pay rent'). How much is it per year?",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D28",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Is your total annual salary of Rs 90,000 per month or per year?",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D29",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your 80C investments ('invest in PPF'). How much is it per year?",
+     "What is your age? (It changes the old-regime slabs and the 80D limit.)"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D30",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You said you are a senior citizen. Are you between 60 and 79, or 80 or older?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D31",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Does your salary include HRA? If yes, how much HRA do you receive per year?",
+     "What is your basic salary (plus DA) per year? It is needed for the HRA exemption."
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D32",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your health-insurance premium for your parents ('pay health insurance for my parents'). How much is it per year?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D33",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "What is your age? (It changes the old-regime slabs and the 80D limit.)",
+     "What is your total annual salary (gross, before tax)?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D34",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You receive HRA. Do you pay rent? If yes, how much per year?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D35",
+    "style": "incomplete",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "You mentioned your home-loan interest ('home loan EMI is 40k a month'). How much is it per year?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D36",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for total annual salary ('15 lakh per annum' vs 'CTC is 17 lakh'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D37",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for age ('I am 35' vs 'turned 61'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D38",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for total annual salary ('monthly salary is 1 lakh' vs '15 lakh a year'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D39",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "The figures do not add up: basic_salary cannot exceed gross_salary. Could you check them?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D40",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for 80C investments ('1.5 lakh in 80C' vs '1.2 lakh in PPF'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D41",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for metro_city ('Mumbai' vs 'Pune'). Which one is correct?",
+     "Your description gives different values for city ('Mumbai' vs 'Pune'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D42",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "Your description gives different values for own NPS contribution (80CCD(1B)) ('My own NPS contribution is 50,000' vs 'it is 80,000'). Which one is correct?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D43",
+    "style": "contradictory",
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "questions": [
+     "The figures do not add up: hra_received cannot exceed gross_salary. Could you check them?"
+    ],
+    "warnings": [],
+    "correct": true,
+    "guessed_instead_of_asking": false
+   },
+   {
+    "id": "D44",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 12000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D45",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 750000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 50000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D46",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D47",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 25000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 50000,
+     "health_insurance_self": 25000,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D48",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1500000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D49",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 1200000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 24000,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 0,
+     "health_insurance_parents": 0,
+     "parents_senior_citizen": false,
+     "home_loan_interest": 0
+    }
+   },
+   {
+    "id": "D50",
+    "style": "tricky",
+    "expected_status": "complete",
+    "status": "complete",
+    "questions": [],
+    "warnings": [],
+    "correct": true,
+    "got": {
+     "gross_salary": 4000000,
+     "age_category": "below_60",
+     "basic_salary": 0,
+     "hra_received": 0,
+     "rent_paid": 0,
+     "metro_city": false,
+     "section_80c": 0,
+     "section_80ccd_1b": 0,
+     "health_insurance_self": 30000,
+     "health_insurance_parents": 60000,
+     "parents_senior_citizen": true,
+     "home_loan_interest": 180000
+    }
+   }
+  ],
+  "note": "v1: before error analysis (no negation rule)"
+ }
+}

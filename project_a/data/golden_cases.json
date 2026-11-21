@@ -1,0 +1,198 @@
+{
+  "description": "Hand-worked FY 2024-25 cases. Expected values were computed by hand from the provisions (working shown), NOT by running any implementation. Used to test the rule engine and to validate LLM-compiled rules. Phase 3 extends this to 200+ cases and >=30 official-calculator checks.",
+  "fy": "2024-25",
+  "cases": [
+    {
+      "id": "G1_basic_12L",
+      "input": {
+        "gross_salary": 1200000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "old": {
+          "taxable_income": 1150000,
+          "tax_on_slabs": 157500,
+          "rebate_87a": 0,
+          "surcharge": 0,
+          "cess": 6300,
+          "total_tax": 163800
+        },
+        "new": {
+          "taxable_income": 1125000,
+          "tax_on_slabs": 68750,
+          "rebate_87a": 0,
+          "surcharge": 0,
+          "cess": 2750,
+          "total_tax": 71500
+        }
+      },
+      "working": "NEW: 12,00,000-75,000=11,25,000; 3-7L 5%=20,000; 7-10L 10%=30,000; 10-11.25L 15%=18,750; tax 68,750; cess 2,750; total 71,500. OLD: 12,00,000-50,000=11,50,000; 2.5-5L 12,500; 5-10L 1,00,000; 30% of 1,50,000=45,000; tax 1,57,500; cess 6,300; total 1,63,800."
+    },
+    {
+      "id": "G2_new_rebate_exact_7L",
+      "input": {
+        "gross_salary": 775000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "old": {
+          "taxable_income": 725000,
+          "tax_on_slabs": 57500,
+          "rebate_87a": 0,
+          "cess": 2300,
+          "total_tax": 59800
+        },
+        "new": {
+          "taxable_income": 700000,
+          "tax_on_slabs": 20000,
+          "rebate_87a": 20000,
+          "cess": 0,
+          "total_tax": 0
+        }
+      },
+      "working": "NEW: 7,75,000-75,000=7,00,000 (<=7L) tax 20,000 fully rebated u/s 87A. OLD: 7,25,000: 12,500 + 20% of 2,25,000 = 57,500; cess 2,300; 59,800."
+    },
+    {
+      "id": "G3_new_87A_marginal_relief",
+      "input": {
+        "gross_salary": 785000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "new": {
+          "taxable_income": 710000,
+          "tax_on_slabs": 21000,
+          "rebate_87a": 11000,
+          "cess": 400,
+          "total_tax": 10400
+        }
+      },
+      "working": "NEW: 7,10,000; slab tax 20,000 + 10% of 10,000 = 21,000; income above 7L = 10,000 < 21,000 so tax limited to 10,000 (rebate 11,000); cess 400; total 10,400."
+    },
+    {
+      "id": "G4_old_all_deductions",
+      "input": {
+        "gross_salary": 1000000,
+        "age_category": "below_60",
+        "basic_salary": 500000,
+        "hra_received": 200000,
+        "rent_paid": 240000,
+        "metro_city": true,
+        "section_80c": 150000,
+        "section_80ccd_1b": 50000,
+        "health_insurance_self": 25000,
+        "health_insurance_parents": 30000,
+        "parents_senior_citizen": true,
+        "home_loan_interest": 250000
+      },
+      "expected": {
+        "old": {
+          "hra_exemption": 190000,
+          "standard_deduction": 50000,
+          "house_property_loss": 200000,
+          "gross_total_income": 560000,
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 50000,
+          "deduction_80d": 55000,
+          "total_deductions": 255000,
+          "taxable_income": 305000,
+          "tax_on_slabs": 2750,
+          "rebate_87a": 2750,
+          "cess": 0,
+          "total_tax": 0
+        },
+        "new": {
+          "hra_exemption": 0,
+          "house_property_loss": 0,
+          "total_deductions": 0,
+          "taxable_income": 925000,
+          "tax_on_slabs": 42500,
+          "cess": 1700,
+          "total_tax": 44200
+        }
+      },
+      "working": "HRA = least(2,00,000; 2,40,000-50,000=1,90,000; 50% of 5,00,000=2,50,000) = 1,90,000. OLD: 10,00,000-1,90,000-50,000=7,60,000; HP loss capped 2,00,000 -> GTI 5,60,000; VI-A 1,50,000+50,000+25,000+30,000 (parents senior cap 50k)=2,55,000 -> 3,05,000; tax 5% of 55,000=2,750, rebated (<=5L) -> 0. NEW: no HRA/HP/VI-A; 10,00,000-75,000 = 9,25,000; 20,000 (3-7L) + 10% of 2,25,000 = 22,500 -> tax 42,500; cess 1,700; total 44,200."
+    },
+    {
+      "id": "G5_surcharge_marginal_relief_50L",
+      "input": {
+        "gross_salary": 5085000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "old": {
+          "taxable_income": 5035000,
+          "tax_on_slabs": 1323000,
+          "surcharge": 24500,
+          "cess": 53900,
+          "total_tax": 1401400
+        },
+        "new": {
+          "taxable_income": 5010000,
+          "tax_on_slabs": 1193000,
+          "surcharge": 7000,
+          "cess": 48000,
+          "total_tax": 1248000
+        }
+      },
+      "working": "NEW: tax(50,10,000)=1,40,000+30% of 35,10,000=11,93,000; 10% surcharge 1,19,300 but cap = tax(50L) 11,90,000 + 10,000 = 12,00,000 -> surcharge 7,000; cess 48,000; 12,48,000. OLD: 50,35,000: 1,12,500 + 30% of 40,35,000 = 13,23,000; cap = 13,12,500 + 35,000 = 13,47,500 -> surcharge 24,500; cess 53,900; 14,01,400."
+    },
+    {
+      "id": "G6_super_senior_old",
+      "input": {
+        "gross_salary": 600000,
+        "age_category": "80_plus"
+      },
+      "expected": {
+        "old": {
+          "taxable_income": 550000,
+          "tax_on_slabs": 10000,
+          "rebate_87a": 0,
+          "cess": 400,
+          "total_tax": 10400
+        },
+        "new": {
+          "taxable_income": 525000,
+          "tax_on_slabs": 11250,
+          "rebate_87a": 11250,
+          "total_tax": 0
+        }
+      },
+      "working": "OLD 80+: nil up to 5L; 20% of 50,000 = 10,000; income > 5L so no 87A; cess 400. NEW: 5,25,000: 5% of 2,25,000 = 11,250, rebated."
+    },
+    {
+      "id": "G7_rounding_288A_288B",
+      "input": {
+        "gross_salary": 800017,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "new": {
+          "taxable_income": 725020,
+          "tax_on_slabs": 22502,
+          "rebate_87a": 0,
+          "cess": 900,
+          "total_tax": 23400
+        }
+      },
+      "working": "NEW: 7,25,017 -> 288A -> 7,25,020. Tax 20,000 + 10% of 25,020 = 22,502. Income above 7L = 25,020 > 22,502 so no 87A relief. Cess 900.08 -> total 23,402.08 -> ignore paise 23,402 -> 288B -> 23,400."
+    },
+    {
+      "id": "G8_surcharge_15pct_marginal_relief_1Cr",
+      "input": {
+        "gross_salary": 10085000,
+        "age_category": "below_60"
+      },
+      "expected": {
+        "new": {
+          "taxable_income": 10010000,
+          "tax_on_slabs": 2693000,
+          "surcharge": 276000,
+          "cess": 118760,
+          "total_tax": 3087760
+        }
+      },
+      "working": "NEW: tax(1,00,10,000) = 1,40,000 + 30% of 85,10,000 = 26,93,000. 15% = 4,03,950. Cap: tax(1Cr) 26,90,000 x 1.10 = 29,59,000 + 10,000 = 29,69,000 -> surcharge 2,76,000. Cess 1,18,760. Total 30,87,760."
+    }
+  ]
+}

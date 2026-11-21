@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "text": "{\n  \"facts\": [\n    {\n      \"field\": \"age\",\n      \"number\": 30,\n      \"period\": \"not_applicable\",\n      \"evidence\": \"30 years old\"\n    },\n    {\n      \"field\": \"gross_salary\",\n      \"number\": 1200000,\n      \"period\": \"annual\",\n      \"evidence\": \"annual salary is 12 lakh\"\n    },\n    {\n      \"field\": \"section_80c\",\n      \"number\": 150000,\n      \"period\": \"annual\",\n      \"combine\": \"single\",\n      \"evidence\": \"invest 1.5 lakh in PPF every year\"\n    }\n  ],\n  \"unquantified_mentions\": []\n}",
+ "latency_s": 1.3795812079915777,
+ "total_latency_s": 7.442718375008553,
+ "attempts": 2,
+ "input_tokens": 619,
+ "output_tokens": 184,
+ "thinking_tokens": 0,
+ "purpose": "project_a",
+ "tag": "",
+ "prompt_sha256": "07df98312afc9d169eca7b18d2dda383e0ed311d628e1072a8142e8ec81fe7b9"
+}

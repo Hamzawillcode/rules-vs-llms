@@ -1,0 +1,13 @@
+{
+ "model": "gemma-4-31b-it",
+ "text": "{\"batch_issues\": [], \"row_issues\": []}",
+ "latency_s": 68.85274129197933,
+ "total_latency_s": 154.20010420901235,
+ "attempts": 4,
+ "input_tokens": 6736,
+ "output_tokens": 13,
+ "thinking_tokens": 0,
+ "purpose": "project_b",
+ "tag": "type_change-0",
+ "prompt_sha256": "225b1630a6fe41a1d354be26d2af3734f8c53d1f916e308b4f0fe637d828696e"
+}
