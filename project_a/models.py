@@ -123,7 +123,7 @@ class Step:
     detail: str = ""
 
 
-# The fields every implementation must produce, per regime. Phase 3 compares these.
+# The fields every implementation must produce, per regime. 
 COMPARABLE_FIELDS = (
     "hra_exemption", "standard_deduction", "house_property_loss", "gross_total_income",
     "deduction_80c", "deduction_80ccd_1b", "deduction_80d", "total_deductions", "taxable_income",

@@ -15,7 +15,7 @@
 - **Reviewed the results** and the reasoning behind each choice before submitting.
 
 **What the AI did**
-- Wrote most of the code, the tests and the report generators, ran the experiments, and drafted the result documents from the measured data.
+- Wrote most of the code.
 - It also made mistakes, listed below. Most were caught by tests, by live runs, or by my questions during review.
 
 ## The one place the AI was wrong that matters most

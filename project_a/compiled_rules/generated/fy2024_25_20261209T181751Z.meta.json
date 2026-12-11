@@ -1,0 +1,25 @@
+{
+  "fy": "2024-25",
+  "model": "gemini-3.5-flash",
+  "generated_at_utc": "20261209T181751Z",
+  "provisions_file": "fy2024_25.md",
+  "provisions_sha256": "334370da0fb8cf2f76104b23b6360843a92c87457ea5fadec96b469f98c49e5b",
+  "code_sha256": "9e475200d2a5346ac993add432be3c001b2b25d548e55903d251552e180f68ae",
+  "latency_s": 70.59545908297878,
+  "input_tokens": 2440,
+  "output_tokens": 4151,
+  "thinking_tokens": 8443,
+  "est_cost_usd": null,
+  "ref_cost_usd": 0.032217,
+  "model_assumptions": [
+    "Salary for Rule 2A (HRA exemption) is assumed to be basic_salary provided in input.",
+    "House property loss is limited to self-occupied property interest capped at Rs 2,00,000 under Section 24(b) second proviso and set off against salary under Section 71(3A).",
+    "Under Section 80D, self age category determines the limit (Rs 50,000 for 60+ else Rs 25,000), and parents_senior_citizen determines parents' limit (Rs 50,000 if True else Rs 25,000).",
+    "Section 288A rounding applies to rounding total income to nearest 10, ignoring fraction and rounding up if last digit is 5 or more.",
+    "Section 288B rounding applies to total tax payable rounded to nearest 10."
+  ],
+  "static_check": {
+    "ok": true,
+    "problems": []
+  }
+}

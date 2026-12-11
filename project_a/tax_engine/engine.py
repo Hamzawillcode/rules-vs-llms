@@ -1,14 +1,7 @@
-"""Implementation A — hand-coded rules.
-
-Tax-rule DATA lives in rules/fy*.json (slabs, limits, rates, clause references).
-This file holds only the calculation LOGIC, in statutory order:
-
+""" hand-coded rules.
   salary -> HRA exemption -> standard deduction -> house-property loss
   -> gross total income -> Chapter VI-A deductions -> total income (288A)
-  -> tax on slabs -> 87A rebate -> surcharge (+ marginal relief) -> cess -> 288B
-
-All arithmetic uses Decimal; every amount appended to `steps` carries the clause
-it comes from, so each rupee in the answer is traceable.
+  -> tax on slabs -> 87A rebate -> surcharge (+ marginal relief) -> cess -> final tax.
 """
 from __future__ import annotations
 
