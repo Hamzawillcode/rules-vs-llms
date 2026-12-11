@@ -39,11 +39,231 @@
  },
  "n_agencies": 14,
  "n_complaint_types": 216,
- "issues": {
+ "known_problem_types": {
+  "renamed_or_dropped_column": {
+   "title": "a) Renamed or dropped column",
+   "count": 0,
+   "pct": 0.0,
+   "verdict": "Not found",
+   "check": "Rule (schema)",
+   "summary": "All 365 daily files carry exactly the 12 expected columns.",
+   "breakdown": {
+    "daily_files_checked": 365,
+    "files_with_other_columns": [],
+    "missing_columns": []
+   },
+   "examples": []
+  },
+  "type_change": {
+   "title": "b) Column type change",
+   "count": 3,
+   "pct": 0.0,
+   "verdict": "Not found",
+   "check": "Rule (schema / parse)",
+   "summary": "Every value parses as its column's type. The only exceptions are 3 ZIPs written as 'N/A', 'NA' and 'na', which are placeholders (see new issues), not a type change.",
+   "breakdown": {
+    "unique_key (8 digits)": 0,
+    "created_date": 0,
+    "closed_date": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "incident_zip (5 digits)": 3
+   },
+   "examples": []
+  },
+  "date_format_switch": {
+   "title": "c) Date format switch",
+   "count": 0,
+   "pct": 0.0,
+   "verdict": "Not found",
+   "check": "Rule (format)",
+   "summary": "One timestamp format throughout. What does vary is precision: some sources store dates only or whole minutes (see new issues).",
+   "breakdown": {
+    "created_date": {
+     "dddd-dd-ddTdd:dd:dd.ddd": 3224723
+    },
+    "closed_date": {
+     "dddd-dd-ddTdd:dd:dd.ddd": 3162861
+    }
+   },
+   "examples": []
+  },
+  "lat_lon_swap": {
+   "title": "d) Latitude and longitude swapped",
+   "count": 0,
+   "pct": 0.0,
+   "verdict": "Not found",
+   "check": "Rule (bounding box)",
+   "summary": "No swapped pairs and no coordinates outside the NYC bounding box; latitude and longitude are always missing together.",
+   "breakdown": {
+    "outside_bbox": 0,
+    "only_one_of_lat_lon": 0
+   },
+   "examples": []
+  },
+  "exact_duplicates": {
+   "title": "e) Exact duplicates",
+   "count": 0,
+   "pct": 0.0,
+   "verdict": "Not found",
+   "check": "Rule",
+   "summary": "No row repeats in full and every unique_key is distinct.",
+   "breakdown": {
+    "duplicate_unique_key": 0
+   },
+   "examples": []
+  },
+  "near_duplicates": {
+   "title": "f) Near-duplicates",
+   "count": 20227,
+   "pct": 0.627,
+   "verdict": "Potential issue",
+   "check": "Rule (candidates); needs more columns to confirm",
+   "summary": "Rows identical in all 11 other columns, down to the second. 91% are HPD and their keys were issued hours apart, so most look like separate requests the system created together, not double submissions.",
+   "breakdown": {
+    "rows_in_groups": 38809,
+    "groups": 18582,
+    "by_agency": {
+     "HPD": 35293,
+     "DEP": 2055,
+     "DOT": 983,
+     "DPR": 218,
+     "DSNY": 112
+    },
+    "median_key_gap": 2876.0,
+    "groups_with_key_gap_le_5": 542
+   },
+   "examples": [
+    {
+     "unique_key": "56411233",
+     "created_date": "2023-01-01T00:18:00.000",
+     "agency": "DOT",
+     "complaint_type": "Traffic Signal Condition",
+     "descriptor": "Controller"
+    },
+    {
+     "unique_key": "56414918",
+     "created_date": "2023-01-01T14:36:51.000",
+     "agency": "HPD",
+     "complaint_type": "PLUMBING",
+     "descriptor": "TOILET"
+    },
+    {
+     "unique_key": "56415837",
+     "created_date": "2023-01-01T02:12:05.000",
+     "agency": "HPD",
+     "complaint_type": "UNSANITARY CONDITION",
+     "descriptor": "PESTS"
+    }
+   ]
+  },
+  "null_spike_agency": {
+   "title": "g) Null spike in one agency",
+   "count": 29131,
+   "pct": 0.903,
+   "verdict": "Confirmed issue",
+   "check": "Statistics (per-agency weekly null rate)",
+   "summary": "Three agencies spike. HPD's and DEP's missing resolution text is the November back-fill of flood-period requests, which arrived without it (a real defect). EDC's helicopter-noise requests are still In Progress for whole weeks, so their missing closing data is correct.",
+   "breakdown": {
+    "spikes": [
+     {
+      "agency": "EDC",
+      "column": "closed_date",
+      "weeks": 10,
+      "first_week": "2023-02-13",
+      "last_week": "2023-12-11",
+      "flagged_weeks": [
+       "2023-02-13",
+       "2023-02-20",
+       "2023-02-27",
+       "2023-06-19",
+       "2023-06-26",
+       "2023-08-14",
+       "2023-11-20",
+       "2023-11-27",
+       "2023-12-04",
+       "2023-12-11"
+      ],
+      "peak_null_pct": 100.0,
+      "typical_null_pct": 0.4,
+      "null_rows": 12916,
+      "share_still_open_pct": 100.0,
+      "share_in_backfill_pct": 0.0
+     },
+     {
+      "agency": "DEP",
+      "column": "resolution_description",
+      "weeks": 1,
+      "first_week": "2023-09-25",
+      "last_week": "2023-09-25",
+      "flagged_weeks": [
+       "2023-09-25"
+      ],
+      "peak_null_pct": 32.9,
+      "typical_null_pct": 0.6,
+      "null_rows": 2626,
+      "share_still_open_pct": 2.1,
+      "share_in_backfill_pct": 99.1
+     },
+     {
+      "agency": "EDC",
+      "column": "resolution_description",
+      "weeks": 10,
+      "first_week": "2023-02-13",
+      "last_week": "2023-12-11",
+      "flagged_weeks": [
+       "2023-02-13",
+       "2023-02-20",
+       "2023-02-27",
+       "2023-06-19",
+       "2023-06-26",
+       "2023-08-14",
+       "2023-11-20",
+       "2023-11-27",
+       "2023-12-04",
+       "2023-12-11"
+      ],
+      "peak_null_pct": 100.0,
+      "typical_null_pct": 0.4,
+      "null_rows": 12916,
+      "share_still_open_pct": 100.0,
+      "share_in_backfill_pct": 0.0
+     },
+     {
+      "agency": "HPD",
+      "column": "resolution_description",
+      "weeks": 2,
+      "first_week": "2023-09-25",
+      "last_week": "2023-10-02",
+      "flagged_weeks": [
+       "2023-09-25",
+       "2023-10-02"
+      ],
+      "peak_null_pct": 36.2,
+      "typical_null_pct": 0.0,
+      "null_rows": 13589,
+      "share_still_open_pct": 21.3,
+      "share_in_backfill_pct": 100.0
+     }
+    ]
+   },
+   "examples": []
+  },
   "closed_before_created": {
+   "title": "h) Closed date earlier than created date",
    "count": 4313,
    "pct": 0.134,
-   "note": "closed_date earlier than created_date (negative resolution time)",
+   "verdict": "Confirmed issue",
+   "check": "Rule, with the exceptions built in",
+   "summary": "4,313 rows, but only 39 have no explanation: 3,802 are one DOT workflow, 319 HPD rows of the November back-fill, the rest daylight saving or timestamp precision.",
+   "breakdown": {
+    "DOT street-light 'Pending': closed_date holds an earlier date": 3802,
+    "HPD rows of the November back-fill: closing time stored as midnight": 319,
+    "Daylight saving: clock went back on 2023-11-05 01:00-01:59": 104,
+    "Closing time truncated to the minute": 9,
+    "Closing date stored without a time (same day)": 40,
+    "Unexplained": 39
+   },
    "examples": [
     {
      "unique_key": "56426495",
@@ -66,212 +286,32 @@
      "agency": "DOT",
      "status": "Pending"
     }
-   ]
-  },
-  "closed_equals_created": {
-   "count": 62611,
-   "pct": 1.942,
-   "note": "closed at the exact same second as created (often auto-closed / placeholder)",
-   "examples": [
-    {
-     "unique_key": "56412696",
-     "created_date": "2023-01-01T22:26:23.000",
-     "closed_date": "2023-01-01T22:26:23.000",
-     "agency": "DOHMH"
-    },
-    {
-     "unique_key": "56412810",
-     "created_date": "2023-01-01T13:58:07.000",
-     "closed_date": "2023-01-01T13:58:07.000",
-     "agency": "DOHMH"
-    },
-    {
-     "unique_key": "56413014",
-     "created_date": "2023-01-01T13:52:36.000",
-     "closed_date": "2023-01-01T13:52:36.000",
-     "agency": "DOHMH"
-    }
-   ]
-  },
-  "closed_far_future": {
-   "count": 1708,
-   "pct": 0.053,
-   "note": "closed_date years in the future",
-   "examples": [
-    {
-     "unique_key": "56416054",
-     "created_date": "2023-01-01T14:26:00.000",
-     "closed_date": "2026-07-16T10:00:00.000",
-     "agency": "DEP"
-    },
-    {
-     "unique_key": "56417515",
-     "created_date": "2023-01-01T04:50:00.000",
-     "closed_date": "2026-07-16T10:00:00.000",
-     "agency": "DEP"
-    },
-    {
-     "unique_key": "56422393",
-     "created_date": "2023-01-02T17:05:00.000",
-     "closed_date": "2026-07-16T10:00:00.000",
-     "agency": "DEP"
-    }
-   ]
-  },
-  "created_exactly_midnight": {
-   "count": 2439,
-   "pct": 0.076,
-   "note": "created at exactly 00:00:00 - likely date-only timestamps (time unknown)",
-   "examples": [
-    {
-     "unique_key": "56416396",
-     "created_date": "2023-01-01T00:00:00.000",
-     "agency": "DOHMH",
-     "complaint_type": "Food Poisoning"
-    },
-    {
-     "unique_key": "56425635",
-     "created_date": "2023-01-02T00:00:00.000",
-     "agency": "DOHMH",
-     "complaint_type": "Food Poisoning"
-    },
-    {
-     "unique_key": "56422754",
-     "created_date": "2023-01-03T00:00:00.000",
-     "agency": "DSNY",
-     "complaint_type": "Derelict Vehicles"
-    }
-   ]
-  },
-  "status_closed_no_closed_date": {
-   "count": 20251,
-   "pct": 0.628,
-   "note": "status Closed but no closed_date",
-   "examples": [
-    {
-     "unique_key": "56686328",
-     "status": "Closed",
-     "closed_date": NaN,
-     "agency": "DSNY"
-    },
-    {
-     "unique_key": "57041474",
-     "status": "Closed",
-     "closed_date": NaN,
-     "agency": "DSNY"
-    },
-    {
-     "unique_key": "57151736",
-     "status": "Closed",
-     "closed_date": NaN,
-     "agency": "DSNY"
-    }
-   ]
-  },
-  "status_open_with_closed_date": {
-   "count": 5477,
-   "pct": 0.17,
-   "note": "open-type status but a closed_date is set",
-   "examples": [
-    {
-     "unique_key": "56420192",
-     "status": "Open",
-     "closed_date": "2023-01-02T18:03:44.000",
-     "agency": "DOB"
-    },
-    {
-     "unique_key": "56503858",
-     "status": "Assigned",
-     "closed_date": "2023-01-04T15:30:00.000",
-     "agency": "DOHMH"
-    },
-    {
-     "unique_key": "56426495",
-     "status": "Pending",
-     "closed_date": "2022-12-30T09:34:00.000",
-     "agency": "DOT"
-    }
-   ]
-  },
-  "missing_coordinates": {
-   "count": 48579,
-   "pct": 1.506,
-   "note": "latitude/longitude missing",
-   "examples": [
-    {
-     "unique_key": "56408061",
-     "incident_zip": NaN,
-     "borough": "BROOKLYN",
-     "agency": "DOT"
-    },
-    {
-     "unique_key": "56412433",
-     "incident_zip": NaN,
-     "borough": "BROOKLYN",
-     "agency": "DOT"
-    },
-    {
-     "unique_key": "56412512",
-     "incident_zip": NaN,
-     "borough": "BROOKLYN",
-     "agency": "NYPD"
-    }
-   ]
-  },
-  "coordinates_outside_nyc": {
-   "count": 0,
-   "pct": 0.0,
-   "note": "coordinates outside the NYC bounding box",
-   "examples": []
-  },
-  "zip_bad_format": {
-   "count": 3,
-   "pct": 0.0,
-   "note": "incident_zip not a 5-digit code",
-   "examples": [
-    {
-     "unique_key": "56867722",
-     "incident_zip": "N/A",
-     "borough": "Unspecified"
-    },
-    {
-     "unique_key": "57046995",
-     "incident_zip": "na",
-     "borough": "Unspecified"
-    },
-    {
-     "unique_key": "58960408",
-     "incident_zip": "NA",
-     "borough": "Unspecified"
-    }
-   ]
-  },
-  "zip_outside_nyc": {
-   "count": 240,
-   "pct": 0.007,
-   "note": "valid 5-digit ZIP but not an NYC ZIP range",
-   "examples": [
-    {
-     "unique_key": "56460952",
-     "incident_zip": "07740",
-     "borough": "Unspecified"
-    },
-    {
-     "unique_key": "56481252",
-     "incident_zip": "10801",
-     "borough": "Unspecified"
-    },
-    {
-     "unique_key": "56482573",
-     "incident_zip": "07071",
-     "borough": "Unspecified"
-    }
-   ]
+   ],
+   "unexplained": 39
   },
   "zip_borough_mismatch": {
+   "title": "i) ZIP code inconsistent with borough",
    "count": 1614,
    "pct": 0.05,
-   "note": "ZIP prefix belongs to a different borough (prefix rule; some ZIPs legitimately straddle boroughs)",
+   "verdict": "Potential issue",
+   "check": "Rule + reference table with exceptions",
+   "summary": "The prefix rule flags 1,614 rows, but 1,596 are real geography (Marble Hill, Rikers Island). 18 border-ZIP rows remain.",
+   "breakdown": {
+    "flagged_by_prefix_rule": 1614,
+    "real_geography": {
+     "Marble Hill: part of Manhattan, on the Bronx mainland": 1584,
+     "Rikers Island: Queens ZIP, Bronx borough": 12
+    },
+    "remaining_border_zips": 18,
+    "zip_outside_nyc": 193,
+    "zip_outside_nyc_by_agency": {
+     "DCWP": 180,
+     "DSNY": 7,
+     "NYPD": 3,
+     "DOT": 1,
+     "DPR": 1
+    }
+   },
    "examples": [
     {
      "unique_key": "56413505",
@@ -288,182 +328,809 @@
      "incident_zip": "10463",
      "borough": "MANHATTAN"
     }
-   ]
+   ],
+   "remaining": 18
   },
-  "borough_unspecified": {
-   "count": 5994,
-   "pct": 0.186,
-   "note": "borough Unspecified or missing",
+  "complaint_descriptor_mismatch": {
+   "title": "j) Complaint type inconsistent with descriptor",
+   "count": 172,
+   "pct": 0.005,
+   "verdict": "Potential issue",
+   "check": "Statistics (candidates) + LLM (judgement)",
+   "summary": "82 combinations are very rare within a well-populated type (P < 0.1%, at most 5 rows). Most are real but rare sub-categories; a few look mis-filed. Deciding which needs meaning, not counts.",
+   "breakdown": {
+    "rare_pairs": 82,
+    "examples": [
+     {
+      "complaint_type": "Street Condition",
+      "descriptor": "Crack Sealing",
+      "n": "1"
+     },
+     {
+      "complaint_type": "Street Condition",
+      "descriptor": "Suspected Street Cut",
+      "n": "1"
+     },
+     {
+      "complaint_type": "Noise",
+      "descriptor": "Noise: Loud Music/Daytime (Mark Date And Time) (NN1)",
+      "n": "1"
+     },
+     {
+      "complaint_type": "Traffic Signal Condition",
+      "descriptor": "Supervisory",
+      "n": "1"
+     },
+     {
+      "complaint_type": "Traffic Signal Condition",
+      "descriptor": "Conflict Monitor",
+      "n": "1"
+     },
+     {
+      "complaint_type": "Traffic Signal Condition",
+      "descriptor": "Messenger",
+      "n": "1"
+     },
+     {
+      "complaint_type": "Traffic Signal Condition",
+      "descriptor": "Dead End Sign",
+      "n": "1"
+     },
+     {
+      "complaint_type": "Traffic Signal Condition",
+      "descriptor": "P.E. Cell",
+      "n": "1"
+     }
+    ]
+   },
    "examples": [
     {
-     "unique_key": "56414169",
-     "borough": "Unspecified",
-     "incident_zip": NaN,
-     "agency": "DOT"
-    },
-    {
-     "unique_key": "56416657",
-     "borough": "Unspecified",
-     "incident_zip": NaN,
-     "agency": "DOT"
-    },
-    {
-     "unique_key": "56419618",
-     "borough": "Unspecified",
-     "incident_zip": NaN,
-     "agency": "NYPD"
-    }
-   ]
-  },
-  "exact_duplicates_except_key": {
-   "count": 20227,
-   "pct": 0.627,
-   "note": "rows identical in every column except unique_key",
-   "examples": [
-    {
-     "unique_key": "56411233",
-     "created_date": "2023-01-01T00:18:00.000",
+     "unique_key": "56418559",
      "complaint_type": "Traffic Signal Condition",
-     "incident_zip": "11208"
+     "descriptor": "Telco Connection Blk"
     },
     {
-     "unique_key": "56414918",
-     "created_date": "2023-01-01T14:36:51.000",
-     "complaint_type": "PLUMBING",
-     "incident_zip": "11237"
+     "unique_key": "56434881",
+     "complaint_type": "Special Projects Inspection Team (SPIT)",
+     "descriptor": "Contrary To LL 58/87(Handicapped Access)"
     },
     {
-     "unique_key": "56415837",
-     "created_date": "2023-01-01T02:12:05.000",
-     "complaint_type": "UNSANITARY CONDITION",
-     "incident_zip": "10452"
+     "unique_key": "56469438",
+     "complaint_type": "Street Sign - Damaged",
+     "descriptor": "Honorary"
     }
    ]
   },
-  "mojibake_text": {
-   "count": 75829,
-   "pct": 2.351,
-   "note": "double-encoded UTF-8 (e.g. a right quote stored as a-circumflex + control chars)",
+  "resolution_status_contradiction": {
+   "title": "k) Resolution description contradicting status",
+   "count": 8,
+   "pct": 0.0,
+   "verdict": "Confirmed issue",
+   "check": "LLM on candidates (keyword rule is ~0.5% precise)",
+   "summary": "A keyword rule flags 1,777 open requests whose text says closed/resolved/completed; only 8 really say the request is closed. The rest are future tense, conditionals or 'the completed form'.",
+   "breakdown": {
+    "keyword_rule_hits": 1777,
+    "genuine": 8,
+    "keyword_rule_precision_pct": 0.5,
+    "hits_by_template": [
+     {
+      "status": "In Progress",
+      "agency": "DCWP",
+      "text": "The Department of Consumer and Worker Protection (DCWP) sent you a complaint form.  To hel",
+      "rows": 1188
+     },
+     {
+      "status": "Started",
+      "agency": "DEP",
+      "text": "The Department of Environmental Protection has inspected your complaint and determined tha",
+      "rows": 448
+     },
+     {
+      "status": "In Progress",
+      "agency": "DPR",
+      "text": "NYC Parks will inspect the site to determine if it is suitable for a new street tree, incl",
+      "rows": 103
+     },
+     {
+      "status": "In Progress",
+      "agency": "TLC",
+      "text": "The Taxi and Limousine Commission (TLC) called and left a message for you. They need to sp",
+      "rows": 22
+     },
+     {
+      "status": "Open",
+      "agency": "HPD",
+      "text": "The Department of Housing Preservation and Development inspected the following conditions.",
+      "rows": 5
+     },
+     {
+      "status": "Pending",
+      "agency": "DOT",
+      "text": "The Department of Transportation's work on this complaint is still in progress. The excava",
+      "rows": 4
+     },
+     {
+      "status": "In Progress",
+      "agency": "DEP",
+      "text": "The Department of Environmental Protection has inspected your complaint and determined tha",
+      "rows": 4
+     },
+     {
+      "status": "In Progress",
+      "agency": "DSNY",
+      "text": "The Department of Sanitation (DSNY) found an open Service Request already exists for the s",
+      "rows": 2
+     },
+     {
+      "status": "In Progress",
+      "agency": "DOHMH",
+      "text": "This SR was administratively closed. The issue you reported was addressed.",
+      "rows": 1
+     }
+    ],
+    "distinct_resolution_texts": 794,
+    "closed_but_text_describes_future_work": 18600
+   },
+   "examples": [
+    {
+     "unique_key": "56717517",
+     "status": "Open",
+     "agency": "HPD",
+     "resolution_description": "The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed."
+    },
+    {
+     "unique_key": "56754360",
+     "status": "Open",
+     "agency": "HPD",
+     "resolution_description": "The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed."
+    },
+    {
+     "unique_key": "56862186",
+     "status": "Open",
+     "agency": "HPD",
+     "resolution_description": "The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed."
+    }
+   ]
+  },
+  "pii_in_text": {
+   "title": "l) Personal data in free text",
+   "count": 0,
+   "pct": 0.0,
+   "verdict": "Not found",
+   "check": "Rule + frequency allow-list",
+   "summary": "Phone patterns match 108,680 rows, but these are 53 numbers, all agency or referral hotlines repeated inside templates; e-mails are 3 government addresses; the name pattern's 4 hits are 'contact National Grid' and 'contact Con Ed'. No personal data.",
+   "breakdown": {
+    "phone_rows": 108680,
+    "distinct_numbers": 53,
+    "numbers_seen_lt_5_times": 16,
+    "top_numbers_masked": {
+     "212-639-XXXX": 92556,
+     "(212) 639-XXXX": 4159,
+     "(212) 676-XXXX": 4068,
+     "(212) 487-XXXX": 3947,
+     "(646) 632-XXXX": 1439
+    },
+    "email_rows": 4621,
+    "distinct_emails": 3,
+    "email_domains": [
+     "dec.ny.gov",
+     "dsny.nyc.gov",
+     "health.nyc.gov"
+    ],
+    "descriptor_phone_rows": 0,
+    "name_pattern_rows": 4
+   },
+   "examples": []
+  }
+ },
+ "new_issues": {
+  "mojibake": {
+   "title": "Mojibake: UTF-8 text decoded as Latin-1",
+   "count": 136097,
+   "pct": 4.22,
+   "verdict": "Confirmed issue",
+   "check": "Rule (signature regex) + exact repair",
+   "summary": "14 template texts, each repaired exactly by re-encoding as Latin-1 and decoding as UTF-8.",
+   "breakdown": {
+    "distinct_texts": 14,
+    "repairable_texts": 14,
+    "sequences": {
+     "'Â\\xa0'": 105148,
+     "'â\\x80\\x99'": 76765,
+     "'â\\x80\\x9c'": 65037,
+     "'â\\x80\\x9d'": 65037
+    },
+    "by_agency": {
+     "DOT": 65057,
+     "EDC": 44193,
+     "DSNY": 12294,
+     "DPR": 9453,
+     "DEP": 4151,
+     "DOHMH": 949
+    },
+    "old_pattern_rows": 75829
+   },
    "examples": [
     {
      "unique_key": "56408061",
-     "resolution_description": "Service Request status for this request is available on the Department of Transportation\u00e2\u0080\u0099s website. Please click the \u00e2\u0080\u009cLearn More\u00e2\u0080\u009d link below."
+     "agency": "DOT",
+     "resolution_description": "Service Request status for this request is available on the Department of Transportationâs website. Please click the âLearn Moreâ link below."
     },
     {
      "unique_key": "56409451",
-     "resolution_description": "Service Request status for this request is available on the Department of Transportation\u00e2\u0080\u0099s website. Please click the \u00e2\u0080\u009cLearn More\u00e2\u0080\u009d link below."
+     "agency": "DOT",
+     "resolution_description": "Service Request status for this request is available on the Department of Transportationâs website. Please click the âLearn Moreâ link below."
     },
     {
      "unique_key": "56410624",
-     "resolution_description": "Service Request status for this request is available on the Department of Transportation\u00e2\u0080\u0099s website. Please click the \u00e2\u0080\u009cLearn More\u00e2\u0080\u009d link below."
+     "agency": "DOT",
+     "resolution_description": "Service Request status for this request is available on the Department of Transportationâs website. Please click the âLearn Moreâ link below."
+    }
+   ],
+   "example_repair": {
+    "broken": "nt of Transportation\\xe2\\x80\\x99s website",
+    "repaired": "nt of Transportation’s website"
+   }
+  },
+  "placeholder_values": {
+   "title": "Placeholder strings instead of missing values",
+   "count": 72565,
+   "pct": 2.25,
+   "verdict": "Confirmed issue",
+   "check": "Rule (placeholder list)",
+   "summary": "'N/A' descriptors (NYPD, DHS), 'N/A' resolutions (DSNY) and dummy ZIPs such as '12345'. A null check sees none of them as missing.",
+   "breakdown": {
+    "descriptor = 'N/A'": 58550,
+    "resolution_description = 'N/A'": 13059,
+    "resolution_description = 'N/A; SR auto closes'": 906,
+    "incident_zip = 'N/A'": 1,
+    "incident_zip = 'NA'": 1,
+    "incident_zip = 'na'": 1,
+    "incident_zip = '00000'": 1,
+    "incident_zip = '12345'": 46
+   },
+   "examples": [
+    {
+     "unique_key": "56412518",
+     "agency": "NYPD",
+     "descriptor": "N/A",
+     "incident_zip": "10456"
+    },
+    {
+     "unique_key": "56412540",
+     "agency": "NYPD",
+     "descriptor": "N/A",
+     "incident_zip": "10035"
+    },
+    {
+     "unique_key": "56412595",
+     "agency": "NYPD",
+     "descriptor": "N/A",
+     "incident_zip": "11201"
     }
    ]
   },
-  "pii_phone_in_text": {
-   "count": 108680,
-   "pct": 3.37,
-   "note": "phone-number-like pattern inside resolution_description",
+  "closed_without_closed_date": {
+   "title": "Status Closed but no closed_date",
+   "count": 20251,
+   "pct": 0.628,
+   "verdict": "Confirmed issue",
+   "check": "Rule + per-agency rate",
+   "summary": "Almost all DHS 'Homeless Person Assistance': about half of that type's closed requests have no closing time.",
+   "breakdown": {
+    "DHS / Homeless Person Assistance": 20137,
+    "DOT / Street Condition": 103,
+    "DSNY / Graffiti": 8,
+    "DSNY / Derelict Vehicles": 3
+   },
+   "examples": [
+    {
+     "unique_key": "57896350",
+     "agency": "DHS",
+     "complaint_type": "Homeless Person Assistance",
+     "status": "Closed"
+    },
+    {
+     "unique_key": "57915667",
+     "agency": "DHS",
+     "complaint_type": "Homeless Person Assistance",
+     "status": "Closed"
+    },
+    {
+     "unique_key": "57921605",
+     "agency": "DHS",
+     "complaint_type": "Homeless Person Assistance",
+     "status": "Closed"
+    }
+   ]
+  },
+  "november_backfill": {
+   "title": "November back-fill of flood-period requests",
+   "count": 17060,
+   "pct": 0.529,
+   "verdict": "Confirmed issue",
+   "check": "Statistics (unique_key as a clock) + format mix per agency",
+   "summary": "17,060 requests, almost all created 28 Sep to 6 Oct 2023 (the flash flood and the week after), were keyed 13 to 16 Nov 2023, about six weeks late: 13,612 HPD, 3,195 DEP, 253 DOB. None of them has resolution text, and HPD's arrived in Title Case (every other HPD row is UPPER CASE) with closing dates without a time.",
+   "breakdown": {
+    "by_agency": {
+     "HPD": 13612,
+     "DEP": 3195,
+     "DOB": 253
+    },
+    "created_window": [
+     "2023-09-28",
+     "2023-10-06"
+    ],
+    "created_before_window": 24,
+    "keyed_alongside_requests_created": [
+     "2023-11-13 16:30:20",
+     "2023-11-16 02:10:04"
+    ],
+    "median_entry_lag_days": 44.9,
+    "resolution_missing_pct": {
+     "HPD": 100.0,
+     "DEP": 100.0,
+     "DOB": 100.0
+    },
+    "hpd_title_case_rows": 13612,
+    "other_hpd_rows_upper_case": 673335,
+    "hpd_closing_time_midnight_pct": 99.6,
+    "hpd_in_progress_pct": 21.3
+   },
+   "examples": [
+    {
+     "unique_key": "59435179",
+     "agency": "HPD",
+     "created_date": "2023-09-28T23:01:07.000",
+     "complaint_type": "Plumbing",
+     "descriptor": "Water Supply",
+     "closed_date": "2023-10-06T00:00:00.000"
+    },
+    {
+     "unique_key": "59435182",
+     "agency": "HPD",
+     "created_date": "2023-09-28T23:16:20.000",
+     "complaint_type": "Plumbing",
+     "descriptor": "Water Supply",
+     "closed_date": NaN
+    },
+    {
+     "unique_key": "59436025",
+     "agency": "HPD",
+     "created_date": "2023-09-28T23:19:35.000",
+     "complaint_type": "Water Leak",
+     "descriptor": "Slow Leak",
+     "closed_date": NaN
+    }
+   ]
+  },
+  "late_entries": {
+   "title": "Other rows entered more than 30 days after created_date",
+   "count": 263,
+   "pct": 0.008,
+   "verdict": "Potential issue",
+   "check": "Statistics (unique_key as a clock)",
+   "summary": "Outside the back-fill, 263 rows were keyed more than 30 days after their created_date, mostly DOT and OTI, some a year late. created_date records when the problem was reported, not when the record arrived.",
+   "breakdown": {
+    "by_agency": {
+     "DOT": {
+      "rows": 104,
+      "median_lag_days": 370.8
+     },
+     "OTI": {
+      "rows": 86,
+      "median_lag_days": 129.8
+     },
+     "DOB": {
+      "rows": 66,
+      "median_lag_days": 47.7
+     },
+     "HPD": {
+      "rows": 4,
+      "median_lag_days": 44.0
+     },
+     "DEP": {
+      "rows": 3,
+      "median_lag_days": 70.0
+     }
+    },
+    "typical_lag_days_p50_p99": [
+     0.0,
+     1.6
+    ]
+   },
+   "examples": [
+    {
+     "unique_key": "61759317",
+     "agency": "DOT",
+     "complaint_type": "Street Condition",
+     "created_date": "2023-06-02T23:41:51.000"
+    },
+    {
+     "unique_key": "61760608",
+     "agency": "DOT",
+     "complaint_type": "Street Condition",
+     "created_date": "2023-06-02T23:38:40.000"
+    },
+    {
+     "unique_key": "61761893",
+     "agency": "DOT",
+     "complaint_type": "Street Condition",
+     "created_date": "2023-06-02T14:56:14.000"
+    }
+   ]
+  },
+  "masked_coordinates": {
+   "title": "Default or masked coordinates (Queens 'Drug Activity')",
+   "count": 13973,
+   "pct": 0.433,
+   "verdict": "Potential issue",
+   "check": "Statistics (exact-point frequency)",
+   "summary": "Most Drug Activity complaints sit on a few exact points, almost all in Queens, while elsewhere they are spread normally: the location looks replaced by a fixed point.",
+   "breakdown": {
+    "points_with_1000_plus_rows": 53,
+    "rows_on_those_points": 114498,
+    "drug_activity_on_points_pct": 73.0,
+    "drug_activity_on_points_by_borough": {
+     "QUEENS": 13973,
+     "MANHATTAN": 33
+    }
+   },
+   "examples": [
+    {
+     "unique_key": "56414071",
+     "complaint_type": "Drug Activity",
+     "borough": "QUEENS",
+     "latitude": "40.73009934988612",
+     "longitude": "-73.81090754397326"
+    },
+    {
+     "unique_key": "56414232",
+     "complaint_type": "Drug Activity",
+     "borough": "QUEENS",
+     "latitude": "40.720328269590894",
+     "longitude": "-73.80776061338688"
+    },
+    {
+     "unique_key": "56414235",
+     "complaint_type": "Drug Activity",
+     "borough": "QUEENS",
+     "latitude": "40.71724956934783",
+     "longitude": "-73.80343340538089"
+    }
+   ]
+  },
+  "date_only_timestamps": {
+   "title": "Date-only timestamps (time stored as 00:00:00)",
+   "count": 102419,
+   "pct": 3.176,
+   "verdict": "Potential issue",
+   "check": "Statistics (share of midnight values per agency)",
+   "summary": "The date is right but the time of day is unknown, so durations and hour-of-day analysis are off by up to a day.",
+   "breakdown": {
+    "created_at_midnight": 2439,
+    "created_at_midnight_top": {
+     "DOHMH / Food Poisoning": 2361,
+     "DSNY / Derelict Vehicles": 20,
+     "DOT / Street Light Condition": 13
+    },
+    "closed_at_midnight_by_agency": {
+     "DOB": 88206,
+     "DSNY": 8826,
+     "DOT": 1738,
+     "DEP": 1164,
+     "NYPD": 28
+    }
+   },
    "examples": [
     {
      "unique_key": "56412539",
-     "resolution_description": "The Department of Buildings reviewed this complaint and closed it. If the problem still exists, please call 311 and file a new complaint. If you are outside of New York City, please call (212) NEW-YORK (212-639-9675)."
+     "agency": "DOB",
+     "created_date": "2023-01-01T13:09:51.000",
+     "closed_date": "2023-01-11T00:00:00.000"
     },
     {
-     "unique_key": "56412602",
-     "resolution_description": "The Department of Environmental Protection (DEP) didn't observe a violation of the NYC Air or Noise Code at the time of inspection and couldn't issue a summons.  If the problem still exists, please go to nyc.gov/311 or call 311 to file a new Service Request. If you're outside of New York City, please call (212) NEW-YORK (212-639-9675)."
+     "unique_key": "56412585",
+     "agency": "DSNY",
+     "created_date": "2023-01-01T18:48:37.000",
+     "closed_date": "2023-04-28T00:00:00.000"
     },
     {
      "unique_key": "56412618",
-     "resolution_description": "The Department of Buildings reviewed this complaint and closed it. If the problem still exists, please call 311 and file a new complaint. If you are outside of New York City, please call (212) NEW-YORK (212-639-9675)."
+     "agency": "DOB",
+     "created_date": "2023-01-01T00:38:39.000",
+     "closed_date": "2023-01-11T00:00:00.000"
     }
    ]
   },
-  "pii_email_in_text": {
-   "count": 4621,
-   "pct": 0.143,
-   "note": "email address inside resolution_description",
+  "minute_precision": {
+   "title": "Minute-precision timestamps",
+   "count": 307382,
+   "pct": 9.532,
+   "verdict": "Legitimate behaviour",
+   "check": "Statistics (share of :00 seconds per agency)",
+   "summary": "Some sources record time to the minute (1.7% of times would end in :00 by chance). Not an error, but duplicate and duration checks must allow for it.",
+   "breakdown": {
+    "DEP": 98.1,
+    "DOT": 39.4,
+    "DSNY": 21.1,
+    "DOHMH": 4.3
+   },
    "examples": [
     {
-     "unique_key": "56418215",
-     "resolution_description": "The NYC Health Department has responded to your service request. For inspection results, please call (212) 676-1600 or email infobfscs@health.nyc.gov to request an inspection report. This service request has been closed."
+     "unique_key": "56408061",
+     "agency": "DOT",
+     "created_date": "2023-01-01T00:32:00.000"
     },
     {
-     "unique_key": "56414270",
-     "resolution_description": "The NYC Health Department has responded to your service request. For inspection results, please call (212) 676-1600 or email infobfscs@health.nyc.gov to request an inspection report. This service request has been closed."
+     "unique_key": "56408676",
+     "agency": "DSNY",
+     "created_date": "2023-01-01T00:43:00.000"
     },
     {
-     "unique_key": "56423241",
-     "resolution_description": "The Department of Sanitation (DSNY) will only remove abandoned motor vehicles (no boats) without license plates from private property.\u00c2\u00a0 If a motor vehicle is left abandoned on your property, you may ask the DSNY to remove it. Vehicles owned by the property owner are not eligible for this service. The property owner must complete a waiver and email it to customerservice@dsny.nyc.gov.\u00c2\u00a0 Access to the property is required and there will be a fee for removal."
+     "unique_key": "56409451",
+     "agency": "DOT",
+     "created_date": "2023-01-01T00:18:00.000"
     }
    ]
   },
-  "pii_phone_frequency_analysis": {
-   "count": 30,
-   "distinct_numbers": 53,
-   "matches_total": 108680,
-   "top_numbers": {
-    "212-639-9675": 92556,
-    "(212) 639-9675": 4159,
-    "(212) 676-1600": 4068,
-    "(212) 487-4110": 3947,
-    "(646) 632-6101": 1439
+  "open_with_closed_date": {
+   "title": "Open status but a closed_date is set (outside the street-light workflow)",
+   "count": 1691,
+   "pct": 0.052,
+   "verdict": "Potential issue",
+   "check": "Rule + documentation",
+   "summary": "Every open DOB request has a closed_date, usually its creation day: 311 closes its own ticket when it hands the case to DOB, while status follows DOB.",
+   "breakdown": {
+    "DOB hand-off": 1481,
+    "other agencies": 210
    },
-   "note": "phone-like matches are overwhelmingly a few institutional hotlines repeated thousands of times; 'count' = matches of numbers seen <5 times (the only candidates for personal data). A regex-only PII rule would raise every match as a false alarm."
+   "examples": [
+    {
+     "unique_key": "56420192",
+     "agency": "DOB",
+     "status": "Open",
+     "closed_date": "2023-01-02T18:03:44.000"
+    },
+    {
+     "unique_key": "56503858",
+     "agency": "DOHMH",
+     "status": "Assigned",
+     "closed_date": "2023-01-04T15:30:00.000"
+    },
+    {
+     "unique_key": "56427759",
+     "agency": "DOB",
+     "status": "Open",
+     "closed_date": "2023-01-03T17:04:08.000"
+    }
+   ]
   },
-  "pii_phone_in_descriptor": {
-   "count": 0,
+  "status_unspecified": {
+   "title": "Status 'Unspecified'",
+   "count": 1414,
+   "pct": 0.044,
+   "verdict": "Potential issue",
+   "check": "Rule (+ the text tells the real status)",
+   "summary": "Mostly DSNY; nearly all have a closed_date and a text describing finished work.",
+   "breakdown": {
+    "by_agency": {
+     "DSNY": 1310,
+     "DPR": 44,
+     "NYPD": 20,
+     "HPD": 13,
+     "DCWP": 8
+    },
+    "with_closed_date": 1381
+   },
+   "examples": [
+    {
+     "unique_key": "56421800",
+     "agency": "DSNY",
+     "closed_date": "2023-01-12T14:34:53.000",
+     "resolution_description": "The Department of Sanitation investigated this complaint and found no condition at the location."
+    },
+    {
+     "unique_key": "56439366",
+     "agency": "DSNY",
+     "closed_date": "2023-01-09T12:29:39.000",
+     "resolution_description": "The Department of Sanitation collected the requested items."
+    },
+    {
+     "unique_key": "56443123",
+     "agency": "DSNY",
+     "closed_date": "2023-01-09T12:29:40.000",
+     "resolution_description": "The Department of Sanitation collected the requested items."
+    }
+   ]
+  },
+  "zero_duration": {
+   "title": "Closed in the same second as created",
+   "count": 62611,
+   "pct": 1.942,
+   "verdict": "Potential issue",
+   "check": "Rule + per-agency share",
+   "summary": "Concentrated in inspection-type complaints (DOHMH rodents, DOT street lights) whose texts state an outcome: likely records entered after the work, so their durations are meaningless.",
+   "breakdown": {
+    "DOHMH / Rodent": 25835,
+    "DOT / Street Light Condition": 7580,
+    "DOB / General Construction/Plumbing": 6197,
+    "DEP / Water System": 5266,
+    "DOT / Street Condition": 4484
+   },
+   "examples": [
+    {
+     "unique_key": "56412696",
+     "agency": "DOHMH",
+     "complaint_type": "Rodent",
+     "created_date": "2023-01-01T22:26:23.000"
+    },
+    {
+     "unique_key": "56412810",
+     "agency": "DOHMH",
+     "complaint_type": "Rodent",
+     "created_date": "2023-01-01T13:58:07.000"
+    },
+    {
+     "unique_key": "56413014",
+     "agency": "DOHMH",
+     "complaint_type": "Rodent",
+     "created_date": "2023-01-01T13:52:36.000"
+    }
+   ]
+  },
+  "test_records": {
+   "title": "Test records in production data",
+   "count": 2,
    "pct": 0.0,
-   "note": "phone-like pattern in descriptor",
+   "verdict": "Confirmed issue",
+   "check": "Rule",
+   "summary": "DEP '311 Integration Test' records.",
+   "breakdown": {
+    "internal_use_categories": 31
+   },
+   "examples": [
+    {
+     "unique_key": "56588939",
+     "agency": "DEP",
+     "complaint_type": "ZTESTINT",
+     "resolution_description": "The Department of Environmental Protection (DEP) - 311 Integration Test"
+    },
+    {
+     "unique_key": "56715334",
+     "agency": "DEP",
+     "complaint_type": "ZTESTINT",
+     "resolution_description": "The Department of Environmental Protection (DEP) - 311 Integration Test"
+    }
+   ]
+  },
+  "bulk_closure": {
+   "title": "Bulk administrative closure",
+   "count": 3600,
+   "pct": 0.112,
+   "verdict": "Legitimate behaviour",
+   "check": "Statistics (rows per closing second)",
+   "summary": "Thousands of requests created across the year, closed within two seconds by a batch job. Their durations measure the batch, not the work.",
+   "breakdown": {
+    "closing_seconds": {
+     "2023-12-20T11:07:09.000": 2539,
+     "2023-12-20T11:07:10.000": 1061
+    },
+    "by_agency_type": {
+     "DSNY / Graffiti": 3600
+    }
+   },
+   "examples": [
+    {
+     "unique_key": "56421749",
+     "agency": "DSNY",
+     "complaint_type": "Graffiti",
+     "created_date": "2023-01-02T07:06:22.000",
+     "closed_date": "2023-12-20T11:07:09.000"
+    },
+    {
+     "unique_key": "56426185",
+     "agency": "DSNY",
+     "complaint_type": "Graffiti",
+     "created_date": "2023-01-03T13:03:14.000",
+     "closed_date": "2023-12-20T11:07:10.000"
+    },
+    {
+     "unique_key": "56426801",
+     "agency": "DSNY",
+     "complaint_type": "Graffiti",
+     "created_date": "2023-01-03T12:52:53.000",
+     "closed_date": "2023-12-20T11:07:10.000"
+    }
+   ]
+  },
+  "volume_spike": {
+   "title": "Daily volume spike",
+   "count": 31365,
+   "pct": 0.973,
+   "verdict": "Legitimate behaviour",
+   "check": "Statistics (robust z-score of daily volume)",
+   "summary": "29 Sep 2023, New York's flash flood, and the Monday after it. 5,930 of the 17,962 requests on 29 Sep arrived in the November back-fill; without them it is still the busiest day of the year, but its robust z drops from 8.4 to 3.0.",
+   "breakdown": {
+    "2023-09-29": {
+     "rows": 17962,
+     "robust_z": 8.4,
+     "backfilled_rows": 5930,
+     "robust_z_without_backfill": 3.0
+    },
+    "2023-10-02": {
+     "rows": 13403,
+     "robust_z": 4.2,
+     "backfilled_rows": 2320,
+     "robust_z_without_backfill": 2.1
+    },
+    "median_day": 8869
+   },
    "examples": []
   },
-  "complaint_type_case_variants": {
-   "count": 13,
-   "note": "complaint_type values differing only by letter case",
+  "missing_coordinates": {
+   "title": "Missing coordinates",
+   "count": 48579,
+   "pct": 1.506,
+   "verdict": "Potential issue",
+   "check": "Rule + per-type baseline",
+   "summary": "Structural for Highway Condition (no single address); a geocoding gap for Street Condition and others.",
+   "breakdown": {
+    "Street Condition": 17267,
+    "Derelict Vehicles": 4385,
+    "Illegal Parking": 3277,
+    "Highway Condition": 3181,
+    "Traffic Signal Condition": 2695
+   },
    "examples": [
-    [
-     "APPLIANCE",
-     "Appliance"
-    ],
-    [
-     "DOOR/WINDOW",
-     "Door/Window"
-    ],
-    [
-     "ELECTRIC",
-     "Electric"
-    ],
-    [
-     "Elevator",
-     "ELEVATOR"
-    ],
-    [
-     "FLOORING/STAIRS",
-     "Flooring/Stairs"
-    ]
+    {
+     "unique_key": "56408061",
+     "agency": "DOT",
+     "complaint_type": "Traffic Signal Condition"
+    },
+    {
+     "unique_key": "56412433",
+     "agency": "DOT",
+     "complaint_type": "Traffic Signal Condition"
+    },
+    {
+     "unique_key": "56412512",
+     "agency": "NYPD",
+     "complaint_type": "Traffic"
+    }
    ]
   },
-  "open_status_but_resolution_says_closed": {
-   "count": 1325,
-   "pct": 0.041,
-   "note": "status is open-type but resolution text says the request was closed/resolved",
+  "borough_unspecified": {
+   "title": "Borough 'Unspecified'",
+   "count": 5994,
+   "pct": 0.186,
+   "verdict": "Potential issue",
+   "check": "Rule",
+   "summary": "A placeholder; part of these rows still have coordinates, so the borough could be recovered.",
+   "breakdown": {
+    "with_coordinates": 2729
+   },
    "examples": [
     {
-     "unique_key": "56427366",
-     "status": "In Progress",
-     "resolution_description": "NYC Parks will inspect the site to determine if it is suitable for a new street tree, including a review of potential conflicts with other infrastructure. If the site is found to be suitable, a tree will be planted during the next available planting season. You may review recently completed and upcoming street tree plantings in your neighborhood by visiting the NYC Parks Tree Work Hub at nyc.gov/parks/treework."
+     "unique_key": "56414169",
+     "agency": "DOT",
+     "complaint_type": "Ferry Complaint",
+     "incident_zip": NaN
     },
     {
-     "unique_key": "56432212",
-     "status": "In Progress",
-     "resolution_description": "The Taxi and Limousine Commission (TLC) called and left a message for you. They need to speak with you to confirm the details of your complaint. If you do not respond within 14 days, your complaint will be closed."
+     "unique_key": "56416657",
+     "agency": "DOT",
+     "complaint_type": "Ferry Complaint",
+     "incident_zip": NaN
     },
     {
-     "unique_key": "56477209",
-     "status": "In Progress",
-     "resolution_description": "NYC Parks will inspect the site to determine if it is suitable for a new street tree, including a review of potential conflicts with other infrastructure. If the site is found to be suitable, a tree will be planted during the next available planting season. You may review recently completed and upcoming street tree plantings in your neighborhood by visiting the NYC Parks Tree Work Hub at nyc.gov/parks/treework."
+     "unique_key": "56419618",
+     "agency": "NYPD",
+     "complaint_type": "Illegal Parking",
+     "incident_zip": NaN
     }
    ]
   }
  },
- "profile_seconds": 29.9
+ "profile_seconds": 56.2
 }

@@ -225,7 +225,7 @@ def llm_summary() -> dict[str, Any]:
 def results_b() -> str:
     cfg = B["config"]
     ls = llm_summary()
-    issues = P["issues"]
+    known, found = P["known_problem_types"], P["new_issues"]
     rows = [["Problem", "Rules: det / false alarm", "Stats: det / false alarm", "LLM: det / false alarm", "Rules rows/s", "Stats rows/s", "Explainability"]]
     expl = {"rules": "exact condition", "stats": "score vs threshold", "llm": "free text"}
     for p, L in LETTER.items():
@@ -245,20 +245,52 @@ def results_b() -> str:
         hy_rows.append([p, any_variant["per_type"][p]["owner"]] +
                        [f"{pct(v[k]['per_type'][p]['detection_rate'], 0)} / {v[k]['per_type'][p]['false_alarms_in_mixed_batch']}" for k in v])
     s2 = H.get("stage2_only_status", {})
-    real = [["Issue found in the real 2023 data", "Count", "% of rows", "Example / note"]]
-    for k, it in issues.items():
-        ex = it.get("examples", [])
-        ex_s = json.dumps(ex[0])[:110] if ex else ""
-        real.append([k, num(it.get("count")), (f"{it['pct']}%" if "pct" in it else ""), (it.get("note", "") + (" e.g. " + ex_s if ex_s else "")).replace("|", "/")])
+    # 1a: the brief's 12 problem types, measured on the real data; 1b: what we found beyond them
+    known_rows = [["Problem type (from the brief)", "In the 2023 data?", "Rows", "% of rows", "What it really is", "Best check"]]
+    for it in known.values():
+        known_rows.append([it["title"], "no" if it["verdict"] == "Not found" else f"yes: {it['verdict'].lower()}",
+                           num(it["count"]), f"{it['pct']}%", it["summary"], it["check"]])
+    order = {"Confirmed issue": 0, "Potential issue": 1, "Legitimate behaviour": 2}
+    found_rows = [["Issue found beyond the 12", "Rows", "% of rows", "Verdict", "What it is", "Best check", "Example"]]
+    for it in sorted(found.values(), key=lambda i: (order.get(i["verdict"], 3), -i["count"])):
+        ex = it["examples"][0] if it["examples"] else {}
+        example = ", ".join(f"{k}={str(v)[:40]}" for k, v in ex.items())
+        if "example_repair" in it:   # mojibake: the broken bytes are invisible, so show them escaped, then repaired
+            example = f"`…{it['example_repair']['broken']}…` → “…{it['example_repair']['repaired']}…”"
+        found_rows.append([it["title"], num(it["count"]), f"{it['pct']}%", it["verdict"], it["summary"], it["check"],
+                           example])
+    h, i, k = known["closed_before_created"], known["zip_borough_mismatch"], known["resolution_status_contradiction"]
+    absent = [it["title"].split(")")[0] for it in known.values() if it["verdict"] == "Not found"]
+    pii = known["pii_in_text"]["breakdown"]
+    bf = found["november_backfill"]
+    bf_agencies = ", ".join(f"{num(n)} {a}" for a, n in bf["breakdown"]["by_agency"].items())
+    takeaways = (
+        f"\n**What the profile says about rules vs LLMs.** {len(absent)} of the 12 problem types ({', '.join(absent)}) never occur in the 2023 data, "
+        "which is why detection is measured on injected corruption (section 2). Where a type does occur, the raw rule count overstates it: "
+        f"closed-before-created flags {num(h['count'])} rows but only {h['unexplained']} have no explanation (one DOT workflow, the November back-fill, daylight saving and timestamp precision explain the rest); "
+        f"the ZIP-prefix rule flags {num(i['count'])} rows, {num(i['count'] - i['remaining'])} of them real geography (Marble Hill, Rikers Island); "
+        f"a keyword rule for status vs resolution text flags {num(k['breakdown']['keyword_rule_hits'])} rows, of which {k['count']} are real contradictions "
+        f"({k['breakdown']['keyword_rule_precision_pct']}% precision). That last check needs meaning, not keywords, so it is the one place an LLM earns its cost; "
+        f"because the text is templated ({num(k['breakdown']['distinct_resolution_texts'])} distinct texts), each template needs judging only once.\n\n"
+        f"The PII check shows the same pattern: a phone regex matches {num(pii['phone_rows'])} rows, but those are **{pii['distinct_numbers']} distinct numbers, all agency or referral hotlines** "
+        "repeated inside templates. A regex-only PII rule would flood the team with false alarms, so the PII check uses a frequency-derived allow-list (a statistic that becomes a rule).\n\n"
+        f"The largest single defect is not among the 12: **{num(bf['count'])} flood-period requests were keyed about six weeks late in one November back-fill** ({bf_agencies}). "
+        "It surfaces in four separate checks (HPD's change of spelling, the HPD and DEP null spikes, closed-before-created, the 29 Sep volume spike), "
+        "and only `unique_key` read as a clock ties them together. No rule or LLM looking at one row at a time can see it: it takes statistics across rows.\n\n"
+        "The evidence behind every verdict (examples, breakdowns, charts) is in `project_b/profiling/eda.ipynb`, which imports the same checks from `project_b/profiling/profile.py`.\n")
 
     llm_v = v.get("v2_targeted_confirmation", {}).get("llm", {})
     s = ["# RESULTS_B — Data-quality checks: rules, statistics or LLM review?\n",
          "Generated from `results/project_b_metrics.json`, `project_b_hybrid.json` and `project_b_profile.json` by `python -m scripts.build_reports`.\n",
          "## 1. Real issues in the 2023 data (Task B1)\n",
-         f"Profiled all **{P['rows']:,} rows** (verified complete against the server count) in {P['profile_seconds']} s.\n",
-         table(real),
-         "\nThe most useful finding: a regex for phone numbers matches 108,680 rows, but those are **53 distinct numbers, almost all agency hotlines** repeated thousands of times. "
-         "A regex-only PII rule would flood the team with false alarms, so the PII check uses a frequency-derived allowlist (a statistic that becomes a rule).\n",
+         f"Profiled all **{P['rows']:,} rows** (verified complete against the server count) in {P['profile_seconds']} s. "
+         "Verdicts: confirmed issue (the data contradicts itself), potential issue (suspicious, but the 12 downloaded columns cannot prove it), "
+         "legitimate behaviour (looks wrong, but is explained), not found.\n",
+         "### 1a. The 12 problem types from the brief, in the real data\n",
+         table(known_rows),
+         "\n### 1b. Issues found that are not among the 12\n",
+         table(found_rows),
+         takeaways,
          "## 2. Detection, false alarms, cost and throughput (Tasks B3/B4)\n",
          f"Setup: per problem type, {cfg['corrupted_batches_per_type']} corrupted batches of {cfg['batch_size']:,} rows at {pct(cfg['rate'], 0)} (schema problems corrupt the whole batch), "
          f"plus {cfg['clean_batches']} clean batches for the false-alarm rate. Reference profile fitted on {cfg['reference_rows']:,} clean rows that never appear in test batches. "

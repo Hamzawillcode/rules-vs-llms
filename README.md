@@ -9,6 +9,7 @@ where an LLM pays for itself, and where a hybrid works best.
 | Project A results, Task 5 change log, final design | [`RESULTS_A.md`](RESULTS_A.md) |
 | Project B code (profiler, injector, 3 detector families, hybrid) | [`project_b/`](project_b/) |
 | Project B results, real issues, scale design | [`RESULTS_B.md`](RESULTS_B.md) |
+| Project B data profile with evidence (EDA notebook) | [`project_b/profiling/eda.ipynb`](project_b/profiling/eda.ipynb) |
 | Decision matrix | [`DECISION_MATRIX.md`](DECISION_MATRIX.md) |
 | AI usage note (tools, and where the AI was wrong) | [`AI_USAGE.md`](AI_USAGE.md) |
 | Requirement checklist | [`docs/REQUIREMENTS_CHECKLIST.md`](docs/REQUIREMENTS_CHECKLIST.md) |
@@ -42,13 +43,14 @@ project_a/
   data/                     provisions text, golden cases, test suites, 50 descriptions
   evaluate.py, compare.py   Task A4 measurements; side-by-side comparison
 project_b/
-  profiling/profile.py      Task B1 profile of the full 2023 data
+  profiling/profile.py      Task B1 profile of the full 2023 data: the 12 problem types + issues found beyond them
+  profiling/eda.ipynb       the same checks with the evidence (examples, breakdowns, charts); run_all re-executes it
   corruption_injector/      Task B2, 12 problem types with ground-truth labels
   detectors/{rules,statistical,llm}/   Task B3, one detector per type per family
   hybrid/pipeline.py        Task B5, rules -> stats -> LLM on candidates only (fails safe)
   evaluate.py               Task B4 measurements
 shared/                     config, Gemini client (retry, timeout, throttle, cache, budget), metrics
-scripts/                    download_nyc311, run_all, build_reports, check_gemini
+scripts/                    download_nyc311, run_all, run_notebook, build_reports, check_gemini
 results/                    every measured number (*.json), LLM cache, usage ledger
 ```
 

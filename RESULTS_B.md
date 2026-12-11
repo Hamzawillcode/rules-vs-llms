@@ -4,33 +4,55 @@ Generated from `results/project_b_metrics.json`, `project_b_hybrid.json` and `pr
 
 ## 1. Real issues in the 2023 data (Task B1)
 
-Profiled all **3,224,723 rows** (verified complete against the server count) in 29.9 s.
+Profiled all **3,224,723 rows** (verified complete against the server count) in 56.2 s. Verdicts: confirmed issue (the data contradicts itself), potential issue (suspicious, but the 12 downloaded columns cannot prove it), legitimate behaviour (looks wrong, but is explained), not found.
 
-| Issue found in the real 2023 data | Count | % of rows | Example / note |
-|---|---|---|---|
-| closed_before_created | 4,313 | 0.134% | closed_date earlier than created_date (negative resolution time) e.g. {"unique_key": "56426495", "created_date": "2023-01-03T09:34:00.000", "closed_date": "2022-12-30T09:34:00.000" |
-| closed_equals_created | 62,611 | 1.942% | closed at the exact same second as created (often auto-closed / placeholder) e.g. {"unique_key": "56412696", "created_date": "2023-01-01T22:26:23.000", "closed_date": "2023-01-01T22:26:23.000" |
-| closed_far_future | 1,708 | 0.053% | closed_date years in the future e.g. {"unique_key": "56416054", "created_date": "2023-01-01T14:26:00.000", "closed_date": "2026-07-16T10:00:00.000" |
-| created_exactly_midnight | 2,439 | 0.076% | created at exactly 00:00:00 - likely date-only timestamps (time unknown) e.g. {"unique_key": "56416396", "created_date": "2023-01-01T00:00:00.000", "agency": "DOHMH", "complaint_type": "Fo |
-| status_closed_no_closed_date | 20,251 | 0.628% | status Closed but no closed_date e.g. {"unique_key": "56686328", "status": "Closed", "closed_date": NaN, "agency": "DSNY"} |
-| status_open_with_closed_date | 5,477 | 0.17% | open-type status but a closed_date is set e.g. {"unique_key": "56420192", "status": "Open", "closed_date": "2023-01-02T18:03:44.000", "agency": "DOB"} |
-| missing_coordinates | 48,579 | 1.506% | latitude/longitude missing e.g. {"unique_key": "56408061", "incident_zip": NaN, "borough": "BROOKLYN", "agency": "DOT"} |
-| coordinates_outside_nyc | 0 | 0.0% | coordinates outside the NYC bounding box |
-| zip_bad_format | 3 | 0.0% | incident_zip not a 5-digit code e.g. {"unique_key": "56867722", "incident_zip": "N/A", "borough": "Unspecified"} |
-| zip_outside_nyc | 240 | 0.007% | valid 5-digit ZIP but not an NYC ZIP range e.g. {"unique_key": "56460952", "incident_zip": "07740", "borough": "Unspecified"} |
-| zip_borough_mismatch | 1,614 | 0.05% | ZIP prefix belongs to a different borough (prefix rule; some ZIPs legitimately straddle boroughs) e.g. {"unique_key": "56413505", "incident_zip": "10463", "borough": "MANHATTAN"} |
-| borough_unspecified | 5,994 | 0.186% | borough Unspecified or missing e.g. {"unique_key": "56414169", "borough": "Unspecified", "incident_zip": NaN, "agency": "DOT"} |
-| exact_duplicates_except_key | 20,227 | 0.627% | rows identical in every column except unique_key e.g. {"unique_key": "56411233", "created_date": "2023-01-01T00:18:00.000", "complaint_type": "Traffic Signal Condit |
-| mojibake_text | 75,829 | 2.351% | double-encoded UTF-8 (e.g. a right quote stored as a-circumflex + control chars) e.g. {"unique_key": "56408061", "resolution_description": "Service Request status for this request is available on  |
-| pii_phone_in_text | 108,680 | 3.37% | phone-number-like pattern inside resolution_description e.g. {"unique_key": "56412539", "resolution_description": "The Department of Buildings reviewed this complaint and  |
-| pii_email_in_text | 4,621 | 0.143% | email address inside resolution_description e.g. {"unique_key": "56418215", "resolution_description": "The NYC Health Department has responded to your service  |
-| pii_phone_frequency_analysis | 30 |  | phone-like matches are overwhelmingly a few institutional hotlines repeated thousands of times; 'count' = matches of numbers seen <5 times (the only candidates for personal data). A regex-only PII rule would raise every match as a false alarm. |
-| pii_phone_in_descriptor | 0 | 0.0% | phone-like pattern in descriptor |
-| complaint_type_case_variants | 13 |  | complaint_type values differing only by letter case e.g. ["APPLIANCE", "Appliance"] |
-| open_status_but_resolution_says_closed | 1,325 | 0.041% | status is open-type but resolution text says the request was closed/resolved e.g. {"unique_key": "56427366", "status": "In Progress", "resolution_description": "NYC Parks will inspect the site |
+### 1a. The 12 problem types from the brief, in the real data
+
+| Problem type (from the brief) | In the 2023 data? | Rows | % of rows | What it really is | Best check |
+|---|---|---|---|---|---|
+| a) Renamed or dropped column | no | 0 | 0.0% | All 365 daily files carry exactly the 12 expected columns. | Rule (schema) |
+| b) Column type change | no | 3 | 0.0% | Every value parses as its column's type. The only exceptions are 3 ZIPs written as 'N/A', 'NA' and 'na', which are placeholders (see new issues), not a type change. | Rule (schema / parse) |
+| c) Date format switch | no | 0 | 0.0% | One timestamp format throughout. What does vary is precision: some sources store dates only or whole minutes (see new issues). | Rule (format) |
+| d) Latitude and longitude swapped | no | 0 | 0.0% | No swapped pairs and no coordinates outside the NYC bounding box; latitude and longitude are always missing together. | Rule (bounding box) |
+| e) Exact duplicates | no | 0 | 0.0% | No row repeats in full and every unique_key is distinct. | Rule |
+| f) Near-duplicates | yes: potential issue | 20,227 | 0.627% | Rows identical in all 11 other columns, down to the second. 91% are HPD and their keys were issued hours apart, so most look like separate requests the system created together, not double submissions. | Rule (candidates); needs more columns to confirm |
+| g) Null spike in one agency | yes: confirmed issue | 29,131 | 0.903% | Three agencies spike. HPD's and DEP's missing resolution text is the November back-fill of flood-period requests, which arrived without it (a real defect). EDC's helicopter-noise requests are still In Progress for whole weeks, so their missing closing data is correct. | Statistics (per-agency weekly null rate) |
+| h) Closed date earlier than created date | yes: confirmed issue | 4,313 | 0.134% | 4,313 rows, but only 39 have no explanation: 3,802 are one DOT workflow, 319 HPD rows of the November back-fill, the rest daylight saving or timestamp precision. | Rule, with the exceptions built in |
+| i) ZIP code inconsistent with borough | yes: potential issue | 1,614 | 0.05% | The prefix rule flags 1,614 rows, but 1,596 are real geography (Marble Hill, Rikers Island). 18 border-ZIP rows remain. | Rule + reference table with exceptions |
+| j) Complaint type inconsistent with descriptor | yes: potential issue | 172 | 0.005% | 82 combinations are very rare within a well-populated type (P < 0.1%, at most 5 rows). Most are real but rare sub-categories; a few look mis-filed. Deciding which needs meaning, not counts. | Statistics (candidates) + LLM (judgement) |
+| k) Resolution description contradicting status | yes: confirmed issue | 8 | 0.0% | A keyword rule flags 1,777 open requests whose text says closed/resolved/completed; only 8 really say the request is closed. The rest are future tense, conditionals or 'the completed form'. | LLM on candidates (keyword rule is ~0.5% precise) |
+| l) Personal data in free text | no | 0 | 0.0% | Phone patterns match 108,680 rows, but these are 53 numbers, all agency or referral hotlines repeated inside templates; e-mails are 3 government addresses; the name pattern's 4 hits are 'contact National Grid' and 'contact Con Ed'. No personal data. | Rule + frequency allow-list |
 
 
-The most useful finding: a regex for phone numbers matches 108,680 rows, but those are **53 distinct numbers, almost all agency hotlines** repeated thousands of times. A regex-only PII rule would flood the team with false alarms, so the PII check uses a frequency-derived allowlist (a statistic that becomes a rule).
+### 1b. Issues found that are not among the 12
+
+| Issue found beyond the 12 | Rows | % of rows | Verdict | What it is | Best check | Example |
+|---|---|---|---|---|---|---|
+| Mojibake: UTF-8 text decoded as Latin-1 | 136,097 | 4.22% | Confirmed issue | 14 template texts, each repaired exactly by re-encoding as Latin-1 and decoding as UTF-8. | Rule (signature regex) + exact repair | `…nt of Transportation\xe2\x80\x99s website…` → “…nt of Transportation’s website…” |
+| Placeholder strings instead of missing values | 72,565 | 2.25% | Confirmed issue | 'N/A' descriptors (NYPD, DHS), 'N/A' resolutions (DSNY) and dummy ZIPs such as '12345'. A null check sees none of them as missing. | Rule (placeholder list) | unique_key=56412518, agency=NYPD, descriptor=N/A, incident_zip=10456 |
+| Status Closed but no closed_date | 20,251 | 0.628% | Confirmed issue | Almost all DHS 'Homeless Person Assistance': about half of that type's closed requests have no closing time. | Rule + per-agency rate | unique_key=57896350, agency=DHS, complaint_type=Homeless Person Assistance, status=Closed |
+| November back-fill of flood-period requests | 17,060 | 0.529% | Confirmed issue | 17,060 requests, almost all created 28 Sep to 6 Oct 2023 (the flash flood and the week after), were keyed 13 to 16 Nov 2023, about six weeks late: 13,612 HPD, 3,195 DEP, 253 DOB. None of them has resolution text, and HPD's arrived in Title Case (every other HPD row is UPPER CASE) with closing dates without a time. | Statistics (unique_key as a clock) + format mix per agency | unique_key=59435179, agency=HPD, created_date=2023-09-28T23:01:07.000, complaint_type=Plumbing, descriptor=Water Supply, closed_date=2023-10-06T00:00:00.000 |
+| Test records in production data | 2 | 0.0% | Confirmed issue | DEP '311 Integration Test' records. | Rule | unique_key=56588939, agency=DEP, complaint_type=ZTESTINT, resolution_description=The Department of Environmental Protecti |
+| Date-only timestamps (time stored as 00:00:00) | 102,419 | 3.176% | Potential issue | The date is right but the time of day is unknown, so durations and hour-of-day analysis are off by up to a day. | Statistics (share of midnight values per agency) | unique_key=56412539, agency=DOB, created_date=2023-01-01T13:09:51.000, closed_date=2023-01-11T00:00:00.000 |
+| Closed in the same second as created | 62,611 | 1.942% | Potential issue | Concentrated in inspection-type complaints (DOHMH rodents, DOT street lights) whose texts state an outcome: likely records entered after the work, so their durations are meaningless. | Rule + per-agency share | unique_key=56412696, agency=DOHMH, complaint_type=Rodent, created_date=2023-01-01T22:26:23.000 |
+| Missing coordinates | 48,579 | 1.506% | Potential issue | Structural for Highway Condition (no single address); a geocoding gap for Street Condition and others. | Rule + per-type baseline | unique_key=56408061, agency=DOT, complaint_type=Traffic Signal Condition |
+| Default or masked coordinates (Queens 'Drug Activity') | 13,973 | 0.433% | Potential issue | Most Drug Activity complaints sit on a few exact points, almost all in Queens, while elsewhere they are spread normally: the location looks replaced by a fixed point. | Statistics (exact-point frequency) | unique_key=56414071, complaint_type=Drug Activity, borough=QUEENS, latitude=40.73009934988612, longitude=-73.81090754397326 |
+| Borough 'Unspecified' | 5,994 | 0.186% | Potential issue | A placeholder; part of these rows still have coordinates, so the borough could be recovered. | Rule | unique_key=56414169, agency=DOT, complaint_type=Ferry Complaint, incident_zip=nan |
+| Open status but a closed_date is set (outside the street-light workflow) | 1,691 | 0.052% | Potential issue | Every open DOB request has a closed_date, usually its creation day: 311 closes its own ticket when it hands the case to DOB, while status follows DOB. | Rule + documentation | unique_key=56420192, agency=DOB, status=Open, closed_date=2023-01-02T18:03:44.000 |
+| Status 'Unspecified' | 1,414 | 0.044% | Potential issue | Mostly DSNY; nearly all have a closed_date and a text describing finished work. | Rule (+ the text tells the real status) | unique_key=56421800, agency=DSNY, closed_date=2023-01-12T14:34:53.000, resolution_description=The Department of Sanitation investigate |
+| Other rows entered more than 30 days after created_date | 263 | 0.008% | Potential issue | Outside the back-fill, 263 rows were keyed more than 30 days after their created_date, mostly DOT and OTI, some a year late. created_date records when the problem was reported, not when the record arrived. | Statistics (unique_key as a clock) | unique_key=61759317, agency=DOT, complaint_type=Street Condition, created_date=2023-06-02T23:41:51.000 |
+| Minute-precision timestamps | 307,382 | 9.532% | Legitimate behaviour | Some sources record time to the minute (1.7% of times would end in :00 by chance). Not an error, but duplicate and duration checks must allow for it. | Statistics (share of :00 seconds per agency) | unique_key=56408061, agency=DOT, created_date=2023-01-01T00:32:00.000 |
+| Daily volume spike | 31,365 | 0.973% | Legitimate behaviour | 29 Sep 2023, New York's flash flood, and the Monday after it. 5,930 of the 17,962 requests on 29 Sep arrived in the November back-fill; without them it is still the busiest day of the year, but its robust z drops from 8.4 to 3.0. | Statistics (robust z-score of daily volume) |  |
+| Bulk administrative closure | 3,600 | 0.112% | Legitimate behaviour | Thousands of requests created across the year, closed within two seconds by a batch job. Their durations measure the batch, not the work. | Statistics (rows per closing second) | unique_key=56421749, agency=DSNY, complaint_type=Graffiti, created_date=2023-01-02T07:06:22.000, closed_date=2023-12-20T11:07:09.000 |
+
+
+**What the profile says about rules vs LLMs.** 6 of the 12 problem types (a, b, c, d, e, l) never occur in the 2023 data, which is why detection is measured on injected corruption (section 2). Where a type does occur, the raw rule count overstates it: closed-before-created flags 4,313 rows but only 39 have no explanation (one DOT workflow, the November back-fill, daylight saving and timestamp precision explain the rest); the ZIP-prefix rule flags 1,614 rows, 1,596 of them real geography (Marble Hill, Rikers Island); a keyword rule for status vs resolution text flags 1,777 rows, of which 8 are real contradictions (0.5% precision). That last check needs meaning, not keywords, so it is the one place an LLM earns its cost; because the text is templated (794 distinct texts), each template needs judging only once.
+
+The PII check shows the same pattern: a phone regex matches 108,680 rows, but those are **53 distinct numbers, all agency or referral hotlines** repeated inside templates. A regex-only PII rule would flood the team with false alarms, so the PII check uses a frequency-derived allow-list (a statistic that becomes a rule).
+
+The largest single defect is not among the 12: **17,060 flood-period requests were keyed about six weeks late in one November back-fill** (13,612 HPD, 3,195 DEP, 253 DOB). It surfaces in four separate checks (HPD's change of spelling, the HPD and DEP null spikes, closed-before-created, the 29 Sep volume spike), and only `unique_key` read as a clock ties them together. No rule or LLM looking at one row at a time can see it: it takes statistics across rows.
+
+The evidence behind every verdict (examples, breakdowns, charts) is in `project_b/profiling/eda.ipynb`, which imports the same checks from `project_b/profiling/profile.py`.
 
 ## 2. Detection, false alarms, cost and throughput (Tasks B3/B4)
 

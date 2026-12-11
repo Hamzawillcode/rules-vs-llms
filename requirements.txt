@@ -14,5 +14,11 @@ python-dotenv>=1.0
 # Testing
 pytest>=8.0
 
+# EDA notebook (project_b/profiling/eda.ipynb), executed by scripts/run_notebook.py
+matplotlib>=3.8
+ipykernel>=6.29
+nbclient>=0.10
+nbformat>=5.10
+
 # Revision-document PDF generation (docs/revision/*.pdf)
 reportlab>=4.0

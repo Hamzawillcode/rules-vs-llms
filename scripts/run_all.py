@@ -28,6 +28,7 @@ STEPS: list[tuple[str, list[str], str]] = [
     ("A: measure LLM at query time + parser", [PY, "-m", "project_a.evaluate", "--part", "llm", "parser"], ""),
     ("A: official calculator sheet status", [PY, "-m", "project_a.testsuite.official_check", "compare"], "optional"),
     ("B: profile raw 2023 data", [PY, "-m", "project_b.profiling.profile"], ""),
+    ("B: execute the EDA notebook (same checks, with evidence)", [PY, "-m", "scripts.run_notebook"], ""),
     ("B: evaluate rule / stats / LLM detectors", [PY, "-m", "project_b.evaluate"], ""),
     ("B: hybrid pipeline end to end", [PY, "-m", "project_b.hybrid.pipeline"], ""),
     ("render RESULTS_A / RESULTS_B / DECISION_MATRIX", [PY, "-m", "scripts.build_reports"], ""),
